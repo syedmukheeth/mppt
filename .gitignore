@@ -15,3 +15,5 @@ Thumbs.db
 exports/*.pptx
 exports/qa/
 exports/slide-notes.json
+exports/qa-tg/
+exports/slide-notes-tg.json

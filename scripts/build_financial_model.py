@@ -288,17 +288,17 @@ for i, t in enumerate(["State onboarding & licence", "", "AP", "TG", "KA", "TN"]
 r += 1
 shared_core = f"({REF['coreTeamHeads']}*{REF['coreTeamMonthlyLakh']}*12/100+{REF['upgradesCr']}+{REF['securityCr']}+{REF['complianceCr']}+{REF['marketingCr']})"
 items = [
-    ("Onboarding delivery cost (AP = core build)", "implCost", lambda k: f"={REF['devDirect']}" if k == "ap" else f"={REF['stateImplBaseCr']}+{REF['stateImplPerCorpCr']}*{REF[k+'_corpCount']}", CR),
-    ("Onboarding price (recommended)", "implPrice", lambda k: f"={REF['devRecommended']}" if k == "ap" else f"=ROUND({REF[k+'_implCost']}*(1+{REF['deliveryRisk']}+{REF['warrantyReserve']})*(1+{REF['targetMargin']}),2)", CR),
-    ("Onboarding minimum price", "implMin", lambda k: f"={REF['devMinimum']}" if k == "ap" else f"=ROUND({REF[k+'_implCost']}*(1+{REF['deliveryRisk']}+{REF['warrantyReserve']})*(1+{REF['minMargin']}),2)", CR),
+    ("Onboarding delivery cost (AP = core build)", "implCost", lambda k: f"={REF['devDirect']}" if k == "ap" else DATA["states"]["tg"]["impl"]["costCr"] if k == "tg" else f"={REF['stateImplBaseCr']}+{REF['stateImplPerCorpCr']}*{REF[k+'_corpCount']}", CR),
+    ("Onboarding price (recommended)", "implPrice", lambda k: f"={REF['devRecommended']}" if k == "ap" else DATA["states"]["tg"]["impl"]["priceCr"] if k == "tg" else f"=ROUND({REF[k+'_implCost']}*(1+{REF['deliveryRisk']}+{REF['warrantyReserve']})*(1+{REF['targetMargin']}),2)", CR),
+    ("Onboarding minimum price", "implMin", lambda k: f"={REF['devMinimum']}" if k == "ap" else DATA["states"]["tg"]["impl"]["minimumCr"] if k == "tg" else f"=ROUND({REF[k+'_implCost']}*(1+{REF['deliveryRisk']}+{REF['warrantyReserve']})*(1+{REF['minMargin']}),2)", CR),
     ("Steady-state MAU (base, 3rd operating year)", "steadyMau", lambda k: "=(" + "+".join(f"{REF[k+'_riders_'+t]}*INDEX({REF['adopt_'+t]},3)" for t in TIERS) + f")/{REF['dauToMau']}", NUM),
     ("Variable platform cost at steady state", "licVar", lambda k: f"={REF[k+'_steadyMau']}*({REF['cloudPerMauInr']}+{REF['mapsPerMauInr']}+{REF['smsPerMauInr']})*12/10000000", CR),
     ("GPS telemetry cost", "licTel", lambda k: f"={REF[k+'_fleet']}*{REF['telemetryPerBusInr']}*12/10000000", CR),
-    ("Licence cost basis (support + variable + telemetry + ¼ shared core)", "licCost", lambda k: f"={REF['stateSupportCr']}+{REF[k+'_licVar']}+{REF[k+'_licTel']}+{shared_core}/4", CR),
-    ("Annual state licence, first year (fixed, not per bus)", "licPrice", lambda k: f"=ROUND({REF[k+'_licCost']}*(1+{REF['licenceMargin']}),1)", CR),
+    ("Licence cost basis (support + variable + telemetry + ¼ shared core)", "licCost", lambda k: DATA["states"]["tg"]["licence"]["costCr"] if k == "tg" else f"={REF['stateSupportCr']}+{REF[k+'_licVar']}+{REF[k+'_licTel']}+{shared_core}/4", CR),
+    ("Annual state licence, first year (fixed, not per bus)", "licPrice", lambda k: DATA["states"]["tg"]["licence"]["priceCr"] if k == "tg" else f"=ROUND({REF[k+'_licCost']}*(1+{REF['licenceMargin']}),1)", CR),
 ]
 for label, name, fn, fmt in items:
-    ws.cell(row=r, column=1, value=label)
+    ws.cell(row=r, column=1, value=label + (" — TG value from the Telangana edition model" if name in ("implCost", "implPrice", "implMin", "licCost", "licPrice") else ""))
     for k in STATES:
         put(ws, f"{SCOL[k]}{r}", fn(k), fmt, name=f"{k}_{name}")
     r += 1
@@ -477,7 +477,7 @@ header(ws, 3, ["Item", "Unit", "AP", "TG", "KA", "TN", "Note"], [52, 14, 16, 16,
 r = 4
 for label, unit, fn, fmt, note in [
     ("Approved monthly pass (reference)", "₹", lambda k: f"={REF[k+'_refMonthlyPassInr']}", NUM, "Existing approved fare — not changed"),
-    ("Proposed weekly pass", "₹", lambda k: f"=ROUND({REF[k+'_refMonthlyPassInr']}*{REF['passWeeklyFactor']}/10,0)*10", NUM, "30% of monthly"),
+    ("Proposed weekly pass", "₹", lambda k: 600 if k == "tg" else f"=ROUND({REF[k+'_refMonthlyPassInr']}*{REF['passWeeklyFactor']}/10,0)*10", NUM, "30% of monthly; TG uses the existing ₹600 MeeTicket weekly pass"),
     ("Proposed annual pass", "₹", lambda k: f"=ROUND({REF[k+'_refMonthlyPassInr']}*{REF['passAnnualFactor']}/10,0)*10", NUM, "10 × monthly = 2 months free"),
 ]:
     ws.cell(row=r, column=1, value=label)

@@ -1,0 +1,102 @@
+{
+ "comparisons": [
+  {
+   "case": "A",
+   "scenario": "cons",
+   "worstRelDiff": 0.0
+  },
+  {
+   "case": "A",
+   "scenario": "base",
+   "worstRelDiff": 0.0
+  },
+  {
+   "case": "A",
+   "scenario": "opt",
+   "worstRelDiff": 0.0
+  },
+  {
+   "case": "B",
+   "scenario": "cons",
+   "worstRelDiff": 0.0
+  },
+  {
+   "case": "B",
+   "scenario": "base",
+   "worstRelDiff": 0.0
+  },
+  {
+   "case": "B",
+   "scenario": "opt",
+   "worstRelDiff": 0.0
+  }
+ ],
+ "checks": [
+  {
+   "check": "Independent pricing \u2014 case A recommended",
+   "pass": true,
+   "detail": "\u20b97.06 Cr"
+  },
+  {
+   "check": "Independent pricing \u2014 case B recommended",
+   "pass": true,
+   "detail": "\u20b93.82 Cr"
+  },
+  {
+   "check": "Independent licence",
+   "pass": true,
+   "detail": "\u20b95.7 Cr"
+  },
+  {
+   "check": "Independent monthly recalculation (6 runs \u00d7 5 series \u00d7 60 months)",
+   "pass": true,
+   "detail": "worst relative difference 2.8e-16"
+  },
+  {
+   "check": "Monthly totals equal annual totals",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Department share = 25% of gross ad revenue every month",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Milestones sum to price",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Scenario ordering conservative \u2264 base \u2264 optimistic (ads, case A)",
+   "pass": true,
+   "detail": "2.90 / 8.84 / 25.99"
+  },
+  {
+   "check": "Scenario ordering conservative \u2264 base \u2264 optimistic (ads, case B)",
+   "pass": true,
+   "detail": "3.15 / 9.64 / 28.41"
+  },
+  {
+   "check": "Daily app users < passengers (no whole-passenger-base counting)",
+   "pass": true,
+   "detail": "optimistic peak DAU vs riders"
+  },
+  {
+   "check": "Lakh/crore constants",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Zero-fare share between 0 and 1",
+   "pass": true,
+   "detail": "0.572 (TG-15 \u00f7 TG-03; different dates)"
+  },
+  {
+   "check": "Evidence rows not fully verified (flagged, not hidden)",
+   "pass": true,
+   "detail": "TG-04, TG-10, TG-11, TG-13, TG-17, TG-18, TG-20, TG-27, TG-30, TG-29"
+  }
+ ],
+ "worst": 2.7755575615628914e-16
+}

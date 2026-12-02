@@ -13,7 +13,8 @@ import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
 const review = process.argv.includes('--review')
-const out = resolve('exports', review ? 'transit-deck-review.pdf' : 'transit-deck.pdf')
+const tg = process.env.EDITION === 'tg'
+const out = resolve('exports', tg ? (review ? 'transit-telangana-review.pdf' : 'transit-telangana.pdf') : review ? 'transit-deck-review.pdf' : 'transit-deck.pdf')
 
 async function launch() {
   if (process.env.CHROME_PATH) return chromium.launch({ executablePath: process.env.CHROME_PATH })
@@ -35,7 +36,7 @@ const base = server.resolvedUrls?.local[0] ?? 'http://localhost:4317/'
 const browser = await launch()
 try {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } })
-  await page.goto(`${base}?print${review ? '&review' : ''}`, { waitUntil: 'networkidle' })
+  await page.goto(`${base}?print${review ? '&review' : ''}${tg ? '&edition=tg' : ''}`, { waitUntil: 'networkidle' })
   await page.waitForSelector('body[data-ready="1"]', { timeout: 30_000 })
   await page.waitForTimeout(400)
   mkdirSync('exports', { recursive: true })

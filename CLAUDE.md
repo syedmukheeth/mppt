@@ -21,6 +21,7 @@ npm run export:pdf        # exports/transit-deck.pdf           (-- --review keep
 npm run export:pptx       # exports/transit-deck.pptx (dev server must be running)
 npm run model:xlsx        # docs/financial-model.xlsx, verified against model.ts
 npm run docs:proposal     # docs/revised-transport-department-proposal.md + change-summary.md
+npm run tg:all            # Telangana edition: register, model JSON, verified xlsx, independent validation, number audit, doc
 ```
 URL flags: `?review` show DRAFT marks · `?clean` hide them · `?print` all slides stacked for PDF.
 
@@ -50,6 +51,10 @@ scripts/                ← audit-content.ts, export-pdf.mjs
   After any number change run `npm run model:xlsx` and `npm run docs:proposal` so the
   spreadsheet and proposal document stay in step with the deck.
 - No per-bus fees. `govAdShare` (25% of gross ad revenue to the department) is a fixed baseline.
+- **Telangana edition** (`?edition=tg`, `src/content/telangana/`): every input lives in `evidence.ts` (TG-xx,
+  with classification and verification) or `model.ts` `TA` (A-xx). Run `npm run tg:all` after any change; it must
+  report 0 unmatched numbers and all checks PASS. Never present a press figure as official, never equate
+  Mahalakshmi passenger savings with TGSRTC losses, and mark gaps “Requires confirmation from TGSRTC”.
 
 ## Project skills (`.claude/skills/`)
 | Skill | When |

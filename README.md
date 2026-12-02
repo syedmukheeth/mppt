@@ -34,6 +34,14 @@ Requires Node 22.12+ (Vite 8). PDF export uses your installed Chrome or Edge.
 | `npm run export:pptx` | PowerPoint (slide images + speaker notes) → `exports/transit-deck.pptx` (needs `npm run dev` running) |
 | `npm run model:xlsx` | Rebuild `docs/financial-model.xlsx` from `model.ts` and verify its formulas |
 | `npm run docs:proposal` | Regenerate the proposal Markdown and change summary from the model and slides |
+| `npm run tg:all` | **Telangana edition:** evidence register, monthly model JSON, verified workbook, independent validation, number audit and `docs/telangana-proposal.md` |
+
+### Telangana edition
+Open `http://localhost:5173/?edition=tg` (31 slides for TGSRTC). Every figure traces to
+[`docs/telangana-financial-evidence-register.md`](docs/telangana-financial-evidence-register.md);
+model in `src/content/telangana/`, workbook [`docs/telangana-financial-model.xlsx`](docs/telangana-financial-model.xlsx),
+write-up and audit results in [`docs/telangana-proposal.md`](docs/telangana-proposal.md).
+Exports: `EDITION=tg npm run export:pdf`, `EDITION=tg npm run export:pptx`.
 | `npm run check` | typecheck + audit + build |
 
 ## Presenting

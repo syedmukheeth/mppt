@@ -15,7 +15,11 @@
     "model:dump": "tsx scripts/dump-model.ts",
     "model:xlsx": "tsx scripts/dump-model.ts && python scripts/build_financial_model.py --verify",
     "docs:proposal": "tsx scripts/build-proposal-doc.ts",
-    "export:pptx": "node scripts/qa-slides.mjs && tsx scripts/dump-notes.ts && python scripts/export-pptx.py"
+    "export:pptx": "node scripts/qa-slides.mjs && tsx scripts/dump-notes.ts && python scripts/export-pptx.py",
+    "tg:build": "tsx scripts/build-telangana.ts",
+    "tg:audit": "tsx scripts/audit-telangana.ts",
+    "tg:all": "tsx scripts/build-telangana.ts && python scripts/build_telangana_workbook.py --verify && python scripts/validate_telangana.py && tsx scripts/audit-telangana.ts && tsx scripts/build-telangana-doc.ts",
+    "tg:doc": "tsx scripts/build-telangana-doc.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

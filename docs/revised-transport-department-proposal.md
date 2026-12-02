@@ -33,7 +33,7 @@
 
 **How it is paid for (revised).**
 - A one-time **implementation contract** for the AP core build: recommended **₹7.15 Cr**, minimum commercially viable **₹6.57 Cr**, derived from a bottom-up cost of ₹5.72 Cr.
-- A fixed **annual state platform licence** from go-live: AP **₹3.7 Cr** a year (TG ₹5.2 Cr, KA ₹8.3 Cr, TN ₹10.2 Cr). **No per-bus, per-ticket or per-passenger fee.**
+- A fixed **annual state platform licence** from go-live: AP **₹3.7 Cr** a year (TG ₹5.7 Cr, KA ₹8.3 Cr, TN ₹10.2 Cr). **No per-bus, per-ticket or per-passenger fee.**
 - **Advertising** becomes a main revenue stream: ₹17.8 Cr a year across four states by Year 5 in the base case (conservative ₹5.1 Cr, optimistic ₹49 Cr). **25% of gross ad revenue goes to the transport department** (the v1 baseline, preserved).
 - **Weekly, monthly and annual passes** sold in the app. Pass revenue is RTC fare revenue; we count only the genuinely new part: ₹29.8 Cr a year by Year 5 (base).
 
@@ -47,11 +47,11 @@
 |---|---|---|---|
 | Gross advertising revenue, Year 5 | ₹5.1 Cr | ₹17.8 Cr | ₹49 Cr |
 | Monthly app users, Year 5 | 29.4 lakh | 49 lakh | 63.6 lakh |
-| Operator revenue, 3 years | ₹43.5 Cr | ₹46.2 Cr | ₹52.3 Cr |
-| Operator revenue, 5 years | ₹108 Cr | ₹128 Cr | ₹174 Cr |
-| Operator operating profit, 5 years | ₹44 Cr | ₹53 Cr | ₹82 Cr |
-| Government net cash, 5 years | −₹78 Cr | −₹29 Cr | ₹73 Cr |
-| Programme surplus (operator + government), 5 years | −₹35 Cr | ₹23 Cr | ₹156 Cr |
+| Operator revenue, 3 years | ₹45 Cr | ₹47.7 Cr | ₹53.8 Cr |
+| Operator revenue, 5 years | ₹111 Cr | ₹131 Cr | ₹176 Cr |
+| Operator operating profit, 5 years | ₹46 Cr | ₹55 Cr | ₹84 Cr |
+| Government net cash, 5 years | −₹81 Cr | −₹32 Cr | ₹71 Cr |
+| Programme surplus (operator + government), 5 years | −₹35 Cr | ₹23 Cr | ₹155 Cr |
 
 **Key findings.** (1) Advertising can fund the platform, but it cannot pay for free travel: Year-5 ads plus new pass revenue equal about 0.27% of the ₹17,676 Cr the four states spend on free travel each year. (2) Metro cities matter: Bengaluru, Hyderabad and Chennai produce most of the ad revenue; Andhra Pradesh has no metro-class bus market, so AP’s case rests on verification and efficiency. (3) The v1 development fee (₹4–6 Cr) was close to or below cost; the revised floor is ₹6.57 Cr. (4) In the conservative case the government side stays net-negative for five years; pass uptake and app adoption are the biggest drivers (§15).
 
@@ -244,7 +244,7 @@ The v1 deck spelled the AP scheme “Shree Shakti” and named the product “Sr
 | State | Scheme cost / yr | Year-5 ads + new passes (base) | Share of scheme cost | Verification gain that covers first-year net cost |
 |---|---|---|---|---|
 | Andhra Pradesh | ₹3,095 Cr | ₹3.6 Cr | 0.12% | 0.098% |
-| Telangana | ₹4,305 Cr | ₹11.5 Cr | 0.27% | 0.049% |
+| Telangana | ₹4,305 Cr | ₹11.5 Cr | 0.27% | 0.061% |
 | Karnataka | ₹6,676 Cr | ₹15.6 Cr | 0.23% | 0.06% |
 | Tamil Nadu | ₹3,600 Cr | ₹17 Cr | 0.47% | 0.08% |
 
@@ -278,7 +278,7 @@ Formula: conductor-hours/day = [digital trips × (1 − zero-fare share) × 18 s
 | State | Reference monthly pass (approved) | Source | Proposed weekly | Proposed annual |
 |---|---|---|---|---|
 | Andhra Pradesh | ₹1,010 | [APSRTC bus pass tariff (rates of 14.04.2022)](https://apsrtc.ap.gov.in/PDFDOCS/BUS%20PASSES%20ELIGIBILITY%20CRITERIA2024.pdf) | ₹300 | ₹10,100 |
-| Telangana | ₹1,400 | [Siasat, Jun 2025 (pass revision)](https://www.siasat.com/telangana-tgsrtc-hikes-bus-fare-by-20-percent-3230740) | ₹420 | ₹14,000 |
+| Telangana | ₹1,400 | [Siasat, Jun 2025 (pass revision)](https://www.siasat.com/telangana-tgsrtc-hikes-bus-fare-by-20-percent-3230740) | ₹600 | ₹14,000 |
 | Karnataka | ₹1,200 | [The South First, Jan 2025 (BMTC passes)](https://thesouthfirst.com/karnataka/karnataka-a-day-after-fare-hike-bmtc-bus-pass-rates-raised-by-up-to-25-bjp-stages-protest-at-majestic/) | ₹360 | ₹12,000 |
 | Tamil Nadu | ₹1,000 | [PTI via The Week, Nov 2025 (MTC passes)](https://www.theweek.in/wire-updates/national/2025/11/28/mds34-tn-chennai-digital-bus-pass.html) | ₹300 | ₹10,000 |
 
@@ -367,7 +367,7 @@ Premium scope: NCMC / open-loop card integration (₹0.8 Cr); Direct AIS-140 tel
 | State | Corporations | Onboarding cost | Minimum price | Recommended price |
 |---|---|---|---|---|
 | Andhra Pradesh | 1 | ₹4.76 Cr | ₹6.57 Cr | ₹7.15 Cr |
-| Telangana | 1 | ₹1.9 Cr | ₹2.62 Cr | ₹2.85 Cr |
+| Telangana | 1 | ₹2.54 Cr | ₹3.51 Cr | ₹3.82 Cr |
 | Karnataka | 4 | ₹3.1 Cr | ₹4.28 Cr | ₹4.65 Cr |
 | Tamil Nadu | 8 | ₹4.7 Cr | ₹6.49 Cr | ₹7.05 Cr |
 
@@ -389,7 +389,7 @@ Excluded: statewide validator hardware (procured by the RTC or via existing tick
 | State | Steady-state MAU (base) | Cost basis | Licence, first year | Year-5 licence (escalated) |
 |---|---|---|---|---|
 | Andhra Pradesh | 4.1 lakh | ₹3.12 Cr | ₹3.7 Cr | ₹4.28 Cr |
-| Telangana | 9.6 lakh | ₹4.34 Cr | ₹5.2 Cr | ₹5.73 Cr |
+| Telangana | 11.5 lakh | ₹4.78 Cr | ₹5.7 Cr | ₹6.28 Cr |
 | Karnataka | 17.4 lakh | ₹6.88 Cr | ₹8.3 Cr | ₹9.15 Cr |
 | Tamil Nadu | 25.6 lakh | ₹8.54 Cr | ₹10.2 Cr | ₹10.71 Cr |
 
@@ -476,12 +476,12 @@ Conservative / optimistic state net, 5 years: −₹20.5 Cr / −₹6.1 Cr. Year
 |   of which 25% to department | — | — | ₹0.3 Cr | ₹0.9 Cr | ₹1.1 Cr | ₹0.3 Cr | ₹2.2 Cr |
 | Digital pass sales (RTC) | — | — | ₹16.4 Cr | ₹31.2 Cr | ₹47 Cr | ₹16.4 Cr | ₹94.7 Cr |
 | New pass revenue (RTC) | — | — | ₹2.5 Cr | ₹4.7 Cr | ₹7 Cr | ₹2.5 Cr | ₹14.2 Cr |
-| Implementation fee | — | ₹2.9 Cr | — | — | — | ₹2.9 Cr | ₹2.9 Cr |
-| Licence | — | — | ₹5.2 Cr | ₹5.5 Cr | ₹5.7 Cr | ₹5.2 Cr | ₹16.4 Cr |
-| Operator platform cost in state (direct + helpdesk) | — | ₹1.9 Cr | ₹2 Cr | ₹3.3 Cr | ₹3.9 Cr | ₹3.9 Cr | ₹11.2 Cr |
-| **State net cash position** | — | −₹2.9 Cr | −₹2.1 Cr | ₹0.3 Cr | ₹3.4 Cr | −₹5 Cr | −₹1.3 Cr |
+| Implementation fee | — | ₹3.8 Cr | — | — | — | ₹3.8 Cr | ₹3.8 Cr |
+| Licence | — | — | ₹5.7 Cr | ₹6 Cr | ₹6.3 Cr | ₹5.7 Cr | ₹18 Cr |
+| Operator platform cost in state (direct + helpdesk) | — | ₹2.5 Cr | ₹2 Cr | ₹3.3 Cr | ₹3.9 Cr | ₹4.5 Cr | ₹11.8 Cr |
+| **State net cash position** | — | −₹3.8 Cr | −₹2.6 Cr | −₹0.3 Cr | ₹2.9 Cr | −₹6.4 Cr | −₹3.8 Cr |
 
-Conservative / optimistic state net, 5 years: −₹13.7 Cr / ₹25 Cr. Year-5 ads + new passes = 0.27% of scheme cost. Break-even verification gain (first live year): 0.049% of scheme spend.
+Conservative / optimistic state net, 5 years: −₹16.2 Cr / ₹22.4 Cr. Year-5 ads + new passes = 0.27% of scheme cost. Break-even verification gain (first live year): 0.061% of scheme spend.
 
 ### 13.3 Karnataka
 
@@ -544,21 +544,21 @@ Two ledgers, then the programme view. Fees paid by government to the operator ap
 ### 14.1 Platform operator P&L (base, ₹ Cr, pre-tax, excl. GST)
 | Line | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | 3-yr | 5-yr |
 |---|---|---|---|---|---|---|---|
-| Implementation fees | ₹7.2 Cr | ₹7.5 Cr | ₹7.1 Cr | — | — | ₹21.7 Cr | ₹21.7 Cr |
-| State licences | — | ₹3.7 Cr | ₹17.4 Cr | ₹28.5 Cr | ₹29.9 Cr | ₹21.1 Cr | ₹79.4 Cr |
+| Implementation fees | ₹7.2 Cr | ₹8.5 Cr | ₹7.1 Cr | — | — | ₹22.7 Cr | ₹22.7 Cr |
+| State licences | — | ₹3.7 Cr | ₹17.9 Cr | ₹29 Cr | ₹30.4 Cr | ₹21.6 Cr | ₹81 Cr |
 | Optional modules | — | — | ₹0.5 Cr | ₹1 Cr | ₹0.5 Cr | ₹0.5 Cr | ₹2 Cr |
 | Advertising (75% share) | — | ₹0.1 Cr | ₹2.8 Cr | ₹8.6 Cr | ₹13.3 Cr | ₹2.9 Cr | ₹24.9 Cr |
-| **Revenue** | ₹7.2 Cr | ₹11.3 Cr | ₹27.7 Cr | ₹38.1 Cr | ₹43.7 Cr | ₹46.2 Cr | ₹128 Cr |
-| Onboarding delivery | −₹4.8 Cr | −₹5 Cr | −₹4.7 Cr | — | — |  | −₹14.5 Cr |
+| **Revenue** | ₹7.2 Cr | ₹12.3 Cr | ₹28.2 Cr | ₹38.6 Cr | ₹44.3 Cr | ₹47.7 Cr | ₹130.5 Cr |
+| Onboarding delivery | −₹4.8 Cr | −₹5.6 Cr | −₹4.7 Cr | — | — |  | −₹15.1 Cr |
 | Cloud / maps / SMS / telemetry | — | −₹0.8 Cr | −₹4.9 Cr | −₹10.1 Cr | −₹14.5 Cr |  | −₹30.3 Cr |
 | Ad sales commission | — | — | −₹0.6 Cr | −₹1.7 Cr | −₹2.7 Cr |  | −₹5 Cr |
 | Module delivery | — | — | −₹0.3 Cr | −₹0.6 Cr | −₹0.3 Cr |  | −₹1.2 Cr |
-| **Gross profit** | ₹2.4 Cr | ₹5.5 Cr | ₹17.2 Cr | ₹25.6 Cr | ₹26.3 Cr | ₹25.1 Cr | ₹77.1 Cr |
-| Gross margin | 33% | 49% | 62% | 67% | 60% |  | 60% |
+| **Gross profit** | ₹2.4 Cr | ₹5.8 Cr | ₹17.7 Cr | ₹26.2 Cr | ₹26.9 Cr | ₹26 Cr | ₹79 Cr |
+| Gross margin | 33% | 47% | 63% | 68% | 61% |  | 61% |
 | Operating expenses | — | −₹4.9 Cr | −₹6.1 Cr | −₹6.7 Cr | −₹6.7 Cr | −₹10.9 Cr | −₹24.3 Cr |
-| **Operating profit** | ₹2.4 Cr | ₹0.7 Cr | ₹11.2 Cr | ₹19 Cr | ₹19.6 Cr | ₹14.2 Cr | ₹52.8 Cr |
-| Operating margin | 33% | 6% | 40% | 50% | 45% |  | 41% |
-| Cumulative operating profit | ₹2.4 Cr | ₹3 Cr | ₹14.2 Cr | ₹33.2 Cr | ₹52.8 Cr |  |  |
+| **Operating profit** | ₹2.4 Cr | ₹1 Cr | ₹11.7 Cr | ₹19.5 Cr | ₹20.2 Cr | ₹15 Cr | ₹54.7 Cr |
+| Operating margin | 33% | 8% | 41% | 51% | 46% |  | 42% |
+| Cumulative operating profit | ₹2.4 Cr | ₹3.4 Cr | ₹15 Cr | ₹34.5 Cr | ₹54.7 Cr |  |  |
 
 ### 14.2 Government ledger (four states, base, ₹ Cr)
 | Line | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | 3-yr | 5-yr |
@@ -566,16 +566,16 @@ Two ledgers, then the programme view. Fees paid by government to the operator ap
 | 25% ad share | — | — | ₹0.9 Cr | ₹2.9 Cr | ₹4.4 Cr | ₹1 Cr | ₹8.3 Cr |
 | New pass revenue | — | ₹0.5 Cr | ₹6.6 Cr | ₹18.2 Cr | ₹29.8 Cr | ₹7.1 Cr | ₹55.1 Cr |
 | Paper saving | — | ₹0.2 Cr | ₹1.5 Cr | ₹3.9 Cr | ₹6.4 Cr | ₹1.7 Cr | ₹12.1 Cr |
-| Fees to operator | −₹7.2 Cr | −₹11.2 Cr | −₹24.9 Cr | −₹29.5 Cr | −₹30.4 Cr | −₹43.3 Cr | −₹103.1 Cr |
+| Fees to operator | −₹7.2 Cr | −₹12.2 Cr | −₹25.4 Cr | −₹30 Cr | −₹30.9 Cr | −₹44.8 Cr | −₹105.7 Cr |
 | Payment-gateway cost | — | — | −₹0.2 Cr | −₹0.6 Cr | −₹1 Cr | −₹0.2 Cr | −₹1.8 Cr |
-| **Net to government** | −₹7.2 Cr | −₹10.5 Cr | −₹16.1 Cr | −₹5 Cr | ₹9.3 Cr | −₹33.8 Cr | −₹29.5 Cr |
+| **Net to government** | −₹7.2 Cr | −₹11.5 Cr | −₹16.6 Cr | −₹5.6 Cr | ₹8.8 Cr | −₹35.2 Cr | −₹32 Cr |
 
 ### 14.3 Programme view (operator + government)
 | Scenario | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | 3-yr | 5-yr |
 |---|---|---|---|---|---|---|---|
-| cons | −₹5.5 Cr | −₹11.1 Cr | −₹12.1 Cr | −₹4.5 Cr | −₹1.4 Cr | −₹28.6 Cr | −₹34.5 Cr |
-| base | −₹4.8 Cr | −₹9.9 Cr | −₹4.9 Cr | ₹13.9 Cr | ₹29 Cr | −₹19.6 Cr | ₹23.3 Cr |
-| opt | −₹4.8 Cr | −₹8.8 Cr | ₹10.7 Cr | ₹57.9 Cr | ₹100.6 Cr | −₹2.8 Cr | ₹155.7 Cr |
+| cons | −₹5.5 Cr | −₹11.8 Cr | −₹12.1 Cr | −₹4.5 Cr | −₹1.4 Cr | −₹29.3 Cr | −₹35.2 Cr |
+| base | −₹4.8 Cr | −₹10.5 Cr | −₹4.9 Cr | ₹13.9 Cr | ₹29 Cr | −₹20.2 Cr | ₹22.7 Cr |
+| opt | −₹4.8 Cr | −₹9.4 Cr | ₹10.7 Cr | ₹57.9 Cr | ₹100.6 Cr | −₹3.4 Cr | ₹155.1 Cr |
 
 Not included anywhere: savings from better-verified free-travel claims, fuel/route optimisation, conductor time, passenger time, peak-pricing scenarios.
 
@@ -587,10 +587,10 @@ Not included anywhere: savings from better-verified free-travel claims, fuel/rou
 | Monthly app users | 0 | 75,100 | 7 lakh | 18 lakh | 29.4 lakh |  |  |
 | Gross advertising | — | — | ₹0.9 Cr | ₹3.4 Cr | ₹5.1 Cr | ₹0.9 Cr | ₹9.4 Cr |
 | New pass revenue (RTC) | — | ₹0.1 Cr | ₹1.6 Cr | ₹4.6 Cr | ₹7.5 Cr | ₹1.8 Cr | ₹13.8 Cr |
-| Operator revenue | ₹7.2 Cr | ₹11.2 Cr | ₹25.1 Cr | ₹31 Cr | ₹33.7 Cr | ₹43.5 Cr | ₹108.1 Cr |
-| Operator operating profit | ₹1.7 Cr | −₹0.1 Cr | ₹9.7 Cr | ₹16.4 Cr | ₹16.3 Cr | ₹11.3 Cr | ₹43.9 Cr |
-| Government net | −₹7.2 Cr | −₹11 Cr | −₹21.7 Cr | −₹20.9 Cr | −₹17.7 Cr | −₹39.9 Cr | −₹78.4 Cr |
-| Programme surplus | −₹5.5 Cr | −₹11.1 Cr | −₹12.1 Cr | −₹4.5 Cr | −₹1.4 Cr | −₹28.6 Cr | −₹34.5 Cr |
+| Operator revenue | ₹7.2 Cr | ₹12.2 Cr | ₹25.6 Cr | ₹31.5 Cr | ₹34.2 Cr | ₹45 Cr | ₹110.7 Cr |
+| Operator operating profit | ₹1.7 Cr | ₹0.2 Cr | ₹10.2 Cr | ₹16.9 Cr | ₹16.8 Cr | ₹12 Cr | ₹45.7 Cr |
+| Government net | −₹7.2 Cr | −₹11.9 Cr | −₹22.2 Cr | −₹21.5 Cr | −₹18.2 Cr | −₹41.3 Cr | −₹81 Cr |
+| Programme surplus | −₹5.5 Cr | −₹11.8 Cr | −₹12.1 Cr | −₹4.5 Cr | −₹1.4 Cr | −₹29.3 Cr | −₹35.2 Cr |
 
 **Base case**
 | Line (₹ Cr) | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | 3-yr | 5-yr |
@@ -598,10 +598,10 @@ Not included anywhere: savings from better-verified free-travel claims, fuel/rou
 | Monthly app users | 0 | 1.3 lakh | 11.6 lakh | 30 lakh | 49 lakh |  |  |
 | Gross advertising | — | ₹0.2 Cr | ₹3.7 Cr | ₹11.5 Cr | ₹17.8 Cr | ₹3.9 Cr | ₹33.2 Cr |
 | New pass revenue (RTC) | — | ₹0.5 Cr | ₹6.6 Cr | ₹18.2 Cr | ₹29.8 Cr | ₹7.1 Cr | ₹55.1 Cr |
-| Operator revenue | ₹7.2 Cr | ₹11.3 Cr | ₹27.7 Cr | ₹38.1 Cr | ₹43.7 Cr | ₹46.2 Cr | ₹128 Cr |
-| Operator operating profit | ₹2.4 Cr | ₹0.7 Cr | ₹11.2 Cr | ₹19 Cr | ₹19.6 Cr | ₹14.2 Cr | ₹52.8 Cr |
-| Government net | −₹7.2 Cr | −₹10.5 Cr | −₹16.1 Cr | −₹5 Cr | ₹9.3 Cr | −₹33.8 Cr | −₹29.5 Cr |
-| Programme surplus | −₹4.8 Cr | −₹9.9 Cr | −₹4.9 Cr | ₹13.9 Cr | ₹29 Cr | −₹19.6 Cr | ₹23.3 Cr |
+| Operator revenue | ₹7.2 Cr | ₹12.3 Cr | ₹28.2 Cr | ₹38.6 Cr | ₹44.3 Cr | ₹47.7 Cr | ₹130.5 Cr |
+| Operator operating profit | ₹2.4 Cr | ₹1 Cr | ₹11.7 Cr | ₹19.5 Cr | ₹20.2 Cr | ₹15 Cr | ₹54.7 Cr |
+| Government net | −₹7.2 Cr | −₹11.5 Cr | −₹16.6 Cr | −₹5.6 Cr | ₹8.8 Cr | −₹35.2 Cr | −₹32 Cr |
+| Programme surplus | −₹4.8 Cr | −₹10.5 Cr | −₹4.9 Cr | ₹13.9 Cr | ₹29 Cr | −₹20.2 Cr | ₹22.7 Cr |
 
 **Optimistic**
 | Line (₹ Cr) | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | 3-yr | 5-yr |
@@ -609,31 +609,31 @@ Not included anywhere: savings from better-verified free-travel claims, fuel/rou
 | Monthly app users | 0 | 1.6 lakh | 15.1 lakh | 38.9 lakh | 63.6 lakh |  |  |
 | Gross advertising | — | ₹0.6 Cr | ₹10.7 Cr | ₹31.4 Cr | ₹49 Cr | ₹11.3 Cr | ₹91.7 Cr |
 | New pass revenue (RTC) | — | ₹1.3 Cr | ₹17.2 Cr | ₹47.3 Cr | ₹77.6 Cr | ₹18.4 Cr | ₹143.3 Cr |
-| Operator revenue | ₹7.2 Cr | ₹11.7 Cr | ₹33.5 Cr | ₹54 Cr | ₹67.6 Cr | ₹52.3 Cr | ₹173.9 Cr |
-| Operator operating profit | ₹2.4 Cr | ₹0.8 Cr | ₹14.8 Cr | ₹29.3 Cr | ₹35.2 Cr | ₹18 Cr | ₹82.5 Cr |
-| Government net | −₹7.2 Cr | −₹9.6 Cr | −₹4 Cr | ₹28.7 Cr | ₹65.4 Cr | −₹20.8 Cr | ₹73.2 Cr |
-| Programme surplus | −₹4.8 Cr | −₹8.8 Cr | ₹10.7 Cr | ₹57.9 Cr | ₹100.6 Cr | −₹2.8 Cr | ₹155.7 Cr |
+| Operator revenue | ₹7.2 Cr | ₹12.6 Cr | ₹34 Cr | ₹54.5 Cr | ₹68.2 Cr | ₹53.8 Cr | ₹176.5 Cr |
+| Operator operating profit | ₹2.4 Cr | ₹1.2 Cr | ₹15.3 Cr | ₹29.8 Cr | ₹35.8 Cr | ₹18.8 Cr | ₹84.4 Cr |
+| Government net | −₹7.2 Cr | −₹10.6 Cr | −₹4.5 Cr | ₹28.1 Cr | ₹64.8 Cr | −₹22.3 Cr | ₹70.7 Cr |
+| Programme surplus | −₹4.8 Cr | −₹9.4 Cr | ₹10.7 Cr | ₹57.9 Cr | ₹100.6 Cr | −₹3.4 Cr | ₹155.1 Cr |
 
 **Sensitivity — base case, Year 5 (one input changed at a time):**
 | Input | Operator profit (low → high) | Programme surplus (low → high) |
 |---|---|---|
-| Digital adoption ±25% | ₹20.5 Cr → ₹18.8 Cr | ₹20.2 Cr → ₹37.7 Cr |
-| Effective CPM ±25% | ₹17.7 Cr → ₹21.6 Cr | ₹26.3 Cr → ₹31.7 Cr |
-| Ad fill rate 50% / 80% | ₹17.9 Cr → ₹21.4 Cr | ₹26.5 Cr → ₹31.5 Cr |
-| Cloud cost per user ±25% | ₹17.4 Cr → ₹21.8 Cr | ₹26.8 Cr → ₹31.2 Cr |
-| Team cost ±25% | ₹19.1 Cr → ₹20.1 Cr | ₹28.5 Cr → ₹29.5 Cr |
-| Pass uptake 5% / 12% | ₹19.6 Cr → ₹19.6 Cr | ₹18.2 Cr → ₹43.4 Cr |
-| New-revenue share of passes 10% / 20% | ₹19.6 Cr → ₹19.6 Cr | ₹19 Cr → ₹38.9 Cr |
+| Digital adoption ±25% | ₹21.1 Cr → ₹19.3 Cr | ₹20.2 Cr → ₹37.7 Cr |
+| Effective CPM ±25% | ₹18.3 Cr → ₹22.1 Cr | ₹26.3 Cr → ₹31.7 Cr |
+| Ad fill rate 50% / 80% | ₹18.4 Cr → ₹22 Cr | ₹26.5 Cr → ₹31.5 Cr |
+| Cloud cost per user ±25% | ₹18 Cr → ₹22.4 Cr | ₹26.8 Cr → ₹31.2 Cr |
+| Team cost ±25% | ₹19.7 Cr → ₹20.7 Cr | ₹28.5 Cr → ₹29.5 Cr |
+| Pass uptake 5% / 12% | ₹20.2 Cr → ₹20.2 Cr | ₹18.2 Cr → ₹43.4 Cr |
+| New-revenue share of passes 10% / 20% | ₹20.2 Cr → ₹20.2 Cr | ₹19 Cr → ₹38.9 Cr |
 
-Base Year-5 values: operator profit ₹19.6 Cr; programme surplus ₹29 Cr. Pass uptake and adoption move the result most. Higher adoption slightly *reduces* operator profit, because the fixed licence does not grow with users while cloud cost does — hence the licence re-basing at renewal.
+Base Year-5 values: operator profit ₹20.2 Cr; programme surplus ₹29 Cr. Pass uptake and adoption move the result most. Higher adoption slightly *reduces* operator profit, because the fixed licence does not grow with users while cloud cost does — hence the licence re-basing at renewal.
 The client’s Q7 benchmark of 4.2 million users is reached in Year 5 (base), Year 5 (optimistic) and not within 5 years (conservative).
 
 ## 16. Break-even analysis
 
-- **Operator:** cumulative operating profit is positive from Year 1 in the base case, because the AP implementation fee (₹7.15 Cr) exceeds its direct cost (₹4.76 Cr). Year 2 is the thinnest year (₹0.66 Cr base; −₹0.08 Cr conservative). At the *minimum* price (₹6.57 Cr) the Year-1 margin over direct cost is ₹1.81 Cr.
-- **Government (four states, cash basis):** net-positive from Year 5 in the base case; five-year total −₹29.5 Cr (conservative −₹78.4 Cr, optimistic ₹73.2 Cr).
-- **Government (per state, Year 5, base):** Andhra Pradesh −₹1.1 Cr; Telangana ₹3.4 Cr; Karnataka ₹3.6 Cr; Tamil Nadu ₹3.4 Cr.
-- **Verification break-even:** the share of scheme spend that better-verified claims must recover to cover each state’s first-live-year net cost: Andhra Pradesh 0.098%; Telangana 0.049%; Karnataka 0.06%; Tamil Nadu 0.08%.
+- **Operator:** cumulative operating profit is positive from Year 1 in the base case, because the AP implementation fee (₹7.15 Cr) exceeds its direct cost (₹4.76 Cr). Year 2 is the thinnest year (₹0.98 Cr base; ₹0.15 Cr conservative). At the *minimum* price (₹6.57 Cr) the Year-1 margin over direct cost is ₹1.81 Cr.
+- **Government (four states, cash basis):** net-positive from Year 5 in the base case; five-year total −₹32 Cr (conservative −₹81 Cr, optimistic ₹70.7 Cr).
+- **Government (per state, Year 5, base):** Andhra Pradesh −₹1.1 Cr; Telangana ₹2.9 Cr; Karnataka ₹3.6 Cr; Tamil Nadu ₹3.4 Cr.
+- **Verification break-even:** the share of scheme spend that better-verified claims must recover to cover each state’s first-live-year net cost: Andhra Pradesh 0.098%; Telangana 0.061%; Karnataka 0.06%; Tamil Nadu 0.08%.
 
 ## 17. Risks, compliance and regulatory considerations
 
@@ -657,7 +657,7 @@ The client’s Q7 benchmark of 4.2 million users is reached in Year 5 (base), Ye
 | 0–2 | Approvals & contract: work order, ad policy, MeitY hosting, DLT, data-access MoU | — |
 | 2–12 | Core build (8 months) and AP pilot on city routes (Kurnool/Vijayawada), with boarding-time measurement | ₹7.15 Cr milestones |
 | 12–15 | APSRTC statewide roll-out, depot training, helpdesk | Licence ₹3.7 Cr/yr from go-live |
-| 13–24 | Telangana onboarding (Telugu reuse, Hyderabad) | ₹2.85 Cr |
+| 13–24 | Telangana onboarding (Telugu reuse, Hyderabad) | ₹3.82 Cr |
 | 15–24 | Karnataka onboarding (4 RTCs, BMTC) | ₹4.65 Cr |
 | 25–36 | Tamil Nadu onboarding (8 corporations) | ₹7.05 Cr |
 
@@ -753,11 +753,11 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Main message:** One build fee plus a fixed state licence — no per-bus charges
 - **Intro line:** Three things the department pays for, and one it earns. Nothing is charged per bus, per ticket or per passenger.
 - **Content to display:**
-  - Implementation contract — ₹7.15 Cr (AP core build · later states from ₹2.85 Cr): Build, integration, pilot, training and 12-month warranty. Milestone payments via e-procurement or GeM.
-  - State platform licence — ₹3.7 Cr (AP, first year · others from ₹5.2 Cr): Fixed annual fee: hosting, security, helpdesk, maintenance and upgrades. 3-year term, 5% escalation.
+  - Implementation contract — ₹7.15 Cr (AP core build · later states from ₹3.82 Cr): Build, integration, pilot, training and 12-month warranty. Milestone payments via e-procurement or GeM.
+  - State platform licence — ₹3.7 Cr (AP, first year · others from ₹5.7 Cr): Fixed annual fee: hosting, security, helpdesk, maintenance and upgrades. 3-year term, 5% escalation.
   - Optional modules — ₹0.5 Cr (per state, base-case assumption): NCMC cards, AIS-140 telematics, subsidy-audit analytics. Priced separately; only if the state asks.
   - Advertising share — 25% (of gross ad revenue (v1 baseline, kept)): The operator sells advertising and carries the sales risk. The department receives a fixed share of gross ad revenue.
-- **Presenter explanation:** What changed from v1: the per-bus SaaS fee (₹200 per bus per month, about ₹2.4 Cr a year on v1's figure of 9,978 buses, ₹2.6 Cr on APSRTC's 10,689) and the per-ticket fee are removed completely. A per-bus charge rises every time the RTC adds buses, is hard to budget, and makes the department pay more for growth. The v1 development fee (₹4–6 Cr, base ₹5 Cr) was below or close to its own build cost estimate of ₹4.27 Cr, leaving no room for delivery risk or warranty. The new structure: a one-time implementation contract priced from a bottom-up cost build-up; a fixed annual licence per state priced from that state's actual running cost plus a 20% margin (AP ₹3.7 Cr, TG ₹5.2 Cr, KA ₹8.3 Cr, TN ₹10.2 Cr); optional modules only if requested. The licence replaces a separate AMC, so there is no double charge for maintenance. All prices exclude GST.
+- **Presenter explanation:** What changed from v1: the per-bus SaaS fee (₹200 per bus per month, about ₹2.4 Cr a year on v1's figure of 9,978 buses, ₹2.6 Cr on APSRTC's 10,689) and the per-ticket fee are removed completely. A per-bus charge rises every time the RTC adds buses, is hard to budget, and makes the department pay more for growth. The v1 development fee (₹4–6 Cr, base ₹5 Cr) was below or close to its own build cost estimate of ₹4.27 Cr, leaving no room for delivery risk or warranty. The new structure: a one-time implementation contract priced from a bottom-up cost build-up; a fixed annual licence per state priced from that state's actual running cost plus a 20% margin (AP ₹3.7 Cr, TG ₹5.7 Cr, KA ₹8.3 Cr, TN ₹10.2 Cr); optional modules only if requested. The licence replaces a separate AMC, so there is no double charge for maintenance. All prices exclude GST.
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
 - **Assumptions:** items marked as proposal assumptions on this slide — Implementation contract; State platform licence; Optional modules; Advertising share. See §20.
 
@@ -773,7 +773,7 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - Minimum viable price | 15% margin. Below this the contract is loss-making | ₹6.57 Cr
   - Recommended price | 25% margin. Funds risk, warranty and the shared core | ₹7.15 Cr
   - Premium package | Adds NCMC, AIS-140, subsidy-audit analytics, +6 months hypercare | ₹10.15 Cr
-- **Presenter explanation:** Bottom-up cost: 21 people for 8 months plus a 3-month pilot, then a 15% delivery-risk contingency, a 5% warranty reserve and a margin. Prices exclude GST and statewide validator hardware (procured by the RTC or via existing ticket machines); proposal pricing that needs approval. How to explain it: we did not pick a number. We costed the team month by month, added the third-party costs, then added two buffers every government software contract needs: a 15% contingency for delivery risk (integration with RTC systems, approvals) and a 5% reserve for the 12-month warranty we must honour. That gives a cost basis of ₹5.72 Cr. A 15% margin gives the floor (₹6.57 Cr) and a 25% margin the recommended price (₹7.15 Cr). The premium package adds ₹3 Cr of optional scope. Team salaries are planning estimates (fully loaded Indian market rates) and should be checked against the developer's payroll. Later states pay a smaller onboarding fee because they reuse the core: TG ₹2.85 Cr, KA ₹4.65 Cr (4 RTCs), TN ₹7.05 Cr (8 corporations).
+- **Presenter explanation:** Bottom-up cost: 21 people for 8 months plus a 3-month pilot, then a 15% delivery-risk contingency, a 5% warranty reserve and a margin. Prices exclude GST and statewide validator hardware (procured by the RTC or via existing ticket machines); proposal pricing that needs approval. How to explain it: we did not pick a number. We costed the team month by month, added the third-party costs, then added two buffers every government software contract needs: a 15% contingency for delivery risk (integration with RTC systems, approvals) and a 5% reserve for the 12-month warranty we must honour. That gives a cost basis of ₹5.72 Cr. A 15% margin gives the floor (₹6.57 Cr) and a 25% margin the recommended price (₹7.15 Cr). The premium package adds ₹3 Cr of optional scope. Team salaries are planning estimates (fully loaded Indian market rates) and should be checked against the developer's payroll. Later states pay a smaller onboarding fee because they reuse the core: TG ₹3.82 Cr, KA ₹4.65 Cr (4 RTCs), TN ₹7.05 Cr (8 corporations).
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
 - **Assumptions:** items marked as proposal assumptions on this slide — Engineering, pilot & PMO | Team of 21 (₹33.3 lakh/month) × 8 months; pilot at half team; PMO, documents, approvals | ₹3.36 Cr; Infrastructure, security & integrations | MeitY cloud for build/pilot, CERT-In audit, payment gateway, SMS DLT, maps | ₹0.75 Cr; Devices, training & legal | 300 pilot QR validators, depot training, app stores, insurance | ₹0.65 Cr; Cost basis | Direct ₹4.76 Cr + 15% risk + 5% warranty | ₹5.72 Cr; Minimum viable price | 15% margin. Below this the contract is loss-making | ₹6.57 Cr; Recommended price | 25% margin. Funds risk, warranty and the shared core | ₹7.15 Cr; Premium package | Adds NCMC, AIS-140, subsidy-audit analytics, +6 months hypercare | ₹10.15 Cr. See §20.
 
@@ -891,7 +891,7 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Content to display:**
   - Shared core (~80%): State → depot → route → trip data model; Dynamic QR ticketing & sub-2-second validation; Tariff, pass & concession engine (no code changes); GPS tracking & arrival times; Nightly financial and route reports; Ad server with category controls; MeitY-empanelled Indian cloud hosting
   - State configuration (~20%): Free-travel rules (TN: town buses only); Telugu, Kannada, Tamil interfaces; Tenants: 1 corp in AP/TG, 4 in KA, 8 in TN; Metro, NCMC, Chennai One links; Fare stages, pass prices, rosters
-- **Presenter explanation:** The 80/20 split is the team’s estimate from the value cases, not a measured figure. It is why later states pay a smaller onboarding fee (TG ₹2.85 Cr, KA ₹4.65 Cr, TN ₹7.05 Cr) than AP’s core build (₹7.15 Cr): onboarding cost = ₹1.5 Cr base + ₹0.4 Cr per corporation, plus the same risk, warranty and margin rules as AP.
+- **Presenter explanation:** The 80/20 split is the team’s estimate from the value cases, not a measured figure. It is why later states pay a smaller onboarding fee (TG ₹3.82 Cr, KA ₹4.65 Cr, TN ₹7.05 Cr) than AP’s core build (₹7.15 Cr): onboarding cost = ₹1.5 Cr base + ₹0.4 Cr per corporation, plus the same risk, warranty and margin rules as AP.
 - **Sources:** AP value case (team), Oct 2026 (`docs/source/AP_TransitOS_Executive_Value_Case.pdf`); KA value case (team), Nov 2026 (`docs/source/KA-TransitOS-Value-Case.pdf`)
 - **Assumptions:** no proposal assumptions on this slide beyond those cited.
 
@@ -932,12 +932,12 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - 10,221 — buses · 61.1 lakh trips a day (TGSRTC · Hyderabad 26 lakh/day)
   - ₹4,305 Cr — Mahalakshmi cost a year (reported) (35 lakh free trips/day · 57% of trips · ₹34 per trip)
   - ₹4.4 Cr — advertising, Year 5 (base) (Range ₹1.3–11.8 Cr · Hyderabad ₹3.4 Cr)
-  - ₹2.85 Cr — onboarding contract (Licence ₹5.2 Cr a year from go-live · minimum ₹2.62 Cr)
+  - ₹3.82 Cr — onboarding contract (Licence ₹5.7 Cr a year from go-live · minimum ₹3.51 Cr)
   - ₹7 Cr — new pass revenue to RTC, Year 5 (Reference monthly pass ₹1,400 · 32,700 app pass holders)
-  - ₹3.4 Cr — state net cash position, Year 5 (Five-year total −₹1.3 Cr · live from Year 3)
-- **Presenter explanation:** Telangana. Data basis: fleet and ridership are official/official figures (TGSRTC buses as on 31-10-2026 (6,633 own + 3,588 hired); TGSRTC passengers per day, up to Oct 2026). Digital today: Gamyam tracking app (10 lakh+ downloads); UPI/cards via i-TIMS machines. Free-travel scheme: Mahalakshmi, since 9 Dec 2023. Allocation 2025-26: ₹4,305.49 Cr; monthly reimbursement ₹358.79 Cr — ETV Bharat, Jul 2025. Other reports cite ~₹250 Cr/month; official monthly actuals not found. Cumulative reimbursement ~₹6,700 Cr by Jul 2025 (Minister). 200 crore free journeys by Jul 2025. Per bus per day the scheme is worth about ₹11,539 across the whole fleet. Platform offset (Year-5 ads + new pass revenue) is ₹11.5 Cr, about 0.27% of scheme cost, so advertising helps fund the platform but cannot replace the scheme's cost. Tier-2 cities assumed: Warangal, Karimnagar, Nizamabad, Khammam (15% of non-metro trips; assumption to validate with route data). State cash position = 25% ad share + new pass revenue + paper saving − implementation, licence and module fees − payment-gateway cost. Year-by-year (base): Y1 —, Y2 −₹2.9 Cr, Y3 −₹2.1 Cr, Y4 ₹0.3 Cr, Y5 ₹3.4 Cr. Break-even test: a 0.049% improvement in verified scheme claims covers the first-year net cost.
+  - ₹2.9 Cr — state net cash position, Year 5 (Five-year total −₹3.8 Cr · live from Year 3)
+- **Presenter explanation:** Telangana. Data basis: fleet and ridership are official/official figures (TGSRTC buses as on 31-10-2026 (6,633 own + 3,588 hired); TGSRTC passengers per day, up to Oct 2026). Digital today: Gamyam tracking app (10 lakh+ downloads); UPI/cards via i-TIMS machines. Free-travel scheme: Mahalakshmi, since 9 Dec 2023. Allocation 2025-26: ₹4,305.49 Cr; monthly reimbursement ₹358.79 Cr — ETV Bharat, Jul 2025. Other reports cite ~₹250 Cr/month; official monthly actuals not found. Cumulative reimbursement ~₹6,700 Cr by Jul 2025 (Minister). 200 crore free journeys by Jul 2025. Per bus per day the scheme is worth about ₹11,539 across the whole fleet. Platform offset (Year-5 ads + new pass revenue) is ₹11.5 Cr, about 0.27% of scheme cost, so advertising helps fund the platform but cannot replace the scheme's cost. Tier-2 cities assumed: Warangal, Karimnagar, Nizamabad, Khammam (15% of non-metro trips; assumption to validate with route data). State cash position = 25% ad share + new pass revenue + paper saving − implementation, licence and module fees − payment-gateway cost. Year-by-year (base): Y1 —, Y2 −₹3.8 Cr, Y3 −₹2.6 Cr, Y4 −₹0.3 Cr, Y5 ₹2.9 Cr. Break-even test: a 0.061% improvement in verified scheme claims covers the first-year net cost.
 - **Sources:** [TGSRTC website, Oct 2026](https://tgsrtc.telangana.gov.in/about-the-corporation); [ETV Bharat, Jul 2025](https://www.etvbharat.com/en/!state/mahalakshmi-scheme-crosses-200-crore-mark-in-free-bus-travel-enn25072302415); [Telangana Today, 2026](https://telanganatoday.com/commuters-request-for-increase-in-rtc-buses-in-hyderabad)
-- **Assumptions:** items marked as proposal assumptions on this slide — ₹4.4 Cr; ₹2.85 Cr; ₹7 Cr; ₹3.4 Cr. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — ₹4.4 Cr; ₹3.82 Cr; ₹7 Cr; ₹2.9 Cr. See §20.
 
 ### Slide 24 — Tamil Nadu: highest volume, eight corporations as tenants
 
@@ -969,21 +969,21 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Sources:** [KA Minister reply in Council, Aug 2026](https://organiser.org/2026/08/29/377682/bharat/karnataka-transport-corporation-crisis-deepens-rs-5650cr-shakti-scheme-due-unpaid-rs-20956cr-spent-on-free-journeys/); KA value case (team), Nov 2026 (`docs/source/KA-TransitOS-Value-Case.pdf`); [MotorIndia (BMTC ridership 2025)](https://www.motorindiaonline.in/how-bmtc-is-leading-indias-urban-mobility-revolution/)
 - **Assumptions:** items marked as proposal assumptions on this slide — ₹6.5 Cr; ₹4.65 Cr; ₹9.1 Cr; ₹3.6 Cr. See §20.
 
-### Slide 26 — Four states together: −₹29.5 Cr net to government over five years (base)
+### Slide 26 — Four states together: −₹32 Cr net to government over five years (base)
 
-- **Main message:** Four states together: −₹29.5 Cr net to government over five years (base)
+- **Main message:** Four states together: −₹32 Cr net to government over five years (base)
 - **Intro line:** Fees paid versus what each state gets back from its ad share, new pass revenue and paper savings. Base case, ₹ crore.
 - **Content to display:**
   - Table columns: State | One-time fee | Licence (first year) | Ads Year 5 (state share) | Net Year 5 | Net 5-year total
   - Andhra Pradesh | ₹7.15 Cr | ₹3.7 Cr | ₹1.4 Cr (₹0.3 Cr) | −₹1.1 Cr | −₹15.9 Cr
-  - Telangana | ₹2.85 Cr | ₹5.2 Cr | ₹4.4 Cr (₹1.1 Cr) | ₹3.4 Cr | −₹1.3 Cr
+  - Telangana | ₹3.82 Cr | ₹5.7 Cr | ₹4.4 Cr (₹1.1 Cr) | ₹2.9 Cr | −₹3.8 Cr
   - Karnataka | ₹4.65 Cr | ₹8.3 Cr | ₹6.5 Cr (₹1.6 Cr) | ₹3.6 Cr | −₹5.8 Cr
   - Tamil Nadu | ₹7.05 Cr | ₹10.2 Cr | ₹5.5 Cr (₹1.4 Cr) | ₹3.4 Cr | −₹6.5 Cr
-  - Four states | ₹21.7 Cr | ₹27.4 Cr | ₹17.8 Cr (₹4.4 Cr) | ₹9.3 Cr | −₹29.5 Cr
-  - Footnote: Conservative five-year total −₹78.4 Cr; optimistic ₹73.2 Cr. Excludes any saving from better-verified free-travel claims.
+  - Four states | ₹22.67 Cr | ₹27.9 Cr | ₹17.8 Cr (₹4.4 Cr) | ₹8.8 Cr | −₹32 Cr
+  - Footnote: Conservative five-year total −₹81 Cr; optimistic ₹70.7 Cr. Excludes any saving from better-verified free-travel claims.
 - **Presenter explanation:** Separating state and consolidated views: each state row stands alone (its own fee, licence, ads and passes). The four-state row is the simple sum; the shared-core cost is carried by the operator and recovered through the licences, so it is not charged twice. Government is net-negative in the early years everywhere, because fees come before the ad and pass revenue builds up. AP stays net-negative through Year 5 because it has no metro ad market. Its justification is verification of a ₹3,095 Cr scheme and operational savings, which are not counted in this table.
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
-- **Assumptions:** items marked as proposal assumptions on this slide — Andhra Pradesh | ₹7.15 Cr | ₹3.7 Cr | ₹1.4 Cr (₹0.3 Cr) | −₹1.1 Cr | −₹15.9 Cr; Telangana | ₹2.85 Cr | ₹5.2 Cr | ₹4.4 Cr (₹1.1 Cr) | ₹3.4 Cr | −₹1.3 Cr; Karnataka | ₹4.65 Cr | ₹8.3 Cr | ₹6.5 Cr (₹1.6 Cr) | ₹3.6 Cr | −₹5.8 Cr; Tamil Nadu | ₹7.05 Cr | ₹10.2 Cr | ₹5.5 Cr (₹1.4 Cr) | ₹3.4 Cr | −₹6.5 Cr; Four states | ₹21.7 Cr | ₹27.4 Cr | ₹17.8 Cr (₹4.4 Cr) | ₹9.3 Cr | −₹29.5 Cr. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — Andhra Pradesh | ₹7.15 Cr | ₹3.7 Cr | ₹1.4 Cr (₹0.3 Cr) | −₹1.1 Cr | −₹15.9 Cr; Telangana | ₹3.82 Cr | ₹5.7 Cr | ₹4.4 Cr (₹1.1 Cr) | ₹2.9 Cr | −₹3.8 Cr; Karnataka | ₹4.65 Cr | ₹8.3 Cr | ₹6.5 Cr (₹1.6 Cr) | ₹3.6 Cr | −₹5.8 Cr; Tamil Nadu | ₹7.05 Cr | ₹10.2 Cr | ₹5.5 Cr (₹1.4 Cr) | ₹3.4 Cr | −₹6.5 Cr; Four states | ₹22.67 Cr | ₹27.9 Cr | ₹17.8 Cr (₹4.4 Cr) | ₹8.8 Cr | −₹32 Cr. See §20.
 
 ### Slide 27 — 06 · Revenue model
 
@@ -997,8 +997,8 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Content to display:**
   - Advertising & sponsorship — ₹17.8 Cr (Year 5, range ₹5.1–49 Cr): Ticket banners, local offers, sponsorships. Metro cities earn most.
   - Weekly, monthly & annual passes — ₹29.8 Cr (new revenue, Year 5 · ₹199 Cr sold digitally): Bought in-app, paid upfront. Only genuinely new revenue is counted.
-  - Implementation contracts — ₹21.7 Cr (four states, Years 1–3): AP core build, then onboarding for TG, KA and TN.
-  - State platform licences — ₹29.9 Cr (Year 5, all four states live): Fixed per state; includes maintenance, hosting and support.
+  - Implementation contracts — ₹22.7 Cr (four states, Years 1–3): AP core build, then onboarding for TG, KA and TN.
+  - State platform licences — ₹30.4 Cr (Year 5, all four states live): Fixed per state; includes maintenance, hosting and support.
 - **Presenter explanation:** How to read the streams. The operator (platform company) earns implementation fees, licences, optional modules and 75% of advertising. The transport department earns 25% of advertising and keeps all pass revenue, which is RTC fare revenue. The ₹199 Cr of passes sold digitally in Year 5 is not new money: most of it would have been sold at counters anyway. We count only 15% (base) as genuinely new, from new or retained riders. Optional modules (₹2 Cr over five years, base) are a minor fifth stream. Peak-hour pricing is a scenario only and never added to totals. No tobacco, alcohol or gambling revenue appears anywhere.
 - **Sources:** [FICCI-EY M&E report, Mar 2026](https://www.ey.com/en_in/newsroom/2026/03/india-s-media-and-entertainment-sector-grew-9-percent-to-inr-2-point-78-trillion-in-2025-driven-by-digital-and-live-experiences-ficci-ey-report); [eGov magazine, Mar 2025 (BMTC)](https://egov.eletsonline.com/2025/03/bmtcs-vision-for-digital-and-sustainable-public-transport/)
 - **Assumptions:** items marked as proposal assumptions on this slide — Advertising & sponsorship; Weekly, monthly & annual passes; Implementation contracts; State platform licences. See §20.
@@ -1009,13 +1009,13 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Intro line:** Monthly passes stay at today’s approved prices. Weekly and annual passes are new proposals built from them, and need fare approval.
 - **Content to display:**
   - Table columns: Pass | Who it serves | Price: AP · TG · KA · TN | Saving for the commuter | For the RTC
-  - Weekly | Short-term workers, visitors, new users trying the bus | ₹300 · ₹420 · ₹360 · ₹300 | Cheaper than daily tickets for 5+ trips a week | Converts occasional riders
+  - Weekly | Short-term workers, visitors, new users trying the bus | ₹300 · ₹600 · ₹360 · ₹300 | Cheaper than daily tickets for 5+ trips a week | Converts occasional riders
   - Monthly | Daily commuters, students (concession rules unchanged) | ₹1,010 · ₹1,400 · ₹1,200 · ₹1,000 | Existing approved price; no counter queue | Paid on day 1 of the month
   - Annual | Regular commuters, employers buying for staff | ₹10,100 · ₹14,000 · ₹12,000 · ₹10,000 | 17% off 12 monthly passes (2 months free) | A year of cash upfront; strong retention
   - Footnote: Weekly = 30% of monthly (30% dearer per day than monthly); annual = 10 × monthly. Base case: 8% of paying app users hold a pass; 15% of that revenue is new.
-- **Presenter explanation:** Reference monthly passes (existing, approved): AP Vijayawada/Visakhapatnam city ordinary ₹1,010 (APSRTC tariff of 2022, to be confirmed against today's rates); Hyderabad ordinary ₹1,400 (June 2025 revision; one report says ₹1,300); BMTC ₹1,200 (January 2025; a later report of ₹1,500 was clarified by BMTC as a wider-area pass); MTC Gold ₹1,000 (also ₹2,000 Diamond incl. AC). We do not change any approved fare. The weekly and annual passes are derived from the monthly pass and need the state’s fare notification. Pricing method: a monthly pass replaces about 48 single trips (2 a day × 24 working days), so it already gives the regular commuter a large discount; the annual pass adds two free months to reward commitment; the weekly pass is priced above the monthly per-day rate so it does not cannibalise monthly sales. Revenue model: app pass holders = monthly app users × share not travelling free × 8% uptake (base; 5%–12% range). In Year 5 that is 1.9 lakh pass holders buying ₹199 Cr a year digitally, of which ₹29.8 Cr is counted as new. Annual passes also improve cash flow, because a year's fare arrives upfront.
+- **Presenter explanation:** Reference monthly passes (existing, approved): AP Vijayawada/Visakhapatnam city ordinary ₹1,010 (APSRTC tariff of 2022, to be confirmed against today's rates); Hyderabad ordinary ₹1,400 (June 2025 revision; one report says ₹1,300); BMTC ₹1,200 (January 2025; a later report of ₹1,500 was clarified by BMTC as a wider-area pass); MTC Gold ₹1,000 (also ₹2,000 Diamond incl. AC). We do not change any approved fare. Telangana already sells a ₹600 digital weekly pass through MeeTicket (Oct 2026), so the TG weekly figure is that existing pass, not a proposal. Elsewhere the weekly and annual passes are derived from the monthly pass and need the state’s fare notification. Pricing method: a monthly pass replaces about 48 single trips (2 a day × 24 working days), so it already gives the regular commuter a large discount; the annual pass adds two free months to reward commitment; the weekly pass is priced above the monthly per-day rate so it does not cannibalise monthly sales. Revenue model: app pass holders = monthly app users × share not travelling free × 8% uptake (base; 5%–12% range). In Year 5 that is 1.9 lakh pass holders buying ₹199 Cr a year digitally, of which ₹29.8 Cr is counted as new. Annual passes also improve cash flow, because a year's fare arrives upfront.
 - **Sources:** [APSRTC bus pass tariff (rates of 14.04.2022)](https://apsrtc.ap.gov.in/PDFDOCS/BUS%20PASSES%20ELIGIBILITY%20CRITERIA2024.pdf); [Siasat, Jun 2025 (pass revision)](https://www.siasat.com/telangana-tgsrtc-hikes-bus-fare-by-20-percent-3230740); [The South First, Jan 2025 (BMTC passes)](https://thesouthfirst.com/karnataka/karnataka-a-day-after-fare-hike-bmtc-bus-pass-rates-raised-by-up-to-25-bjp-stages-protest-at-majestic/); [PTI via The Week, Nov 2025 (MTC passes)](https://www.theweek.in/wire-updates/national/2025/11/28/mds34-tn-chennai-digital-bus-pass.html)
-- **Assumptions:** items marked as proposal assumptions on this slide — Weekly | Short-term workers, visitors, new users trying the bus | ₹300 · ₹420 · ₹360 · ₹300 | Cheaper than daily tickets for 5+ trips a week | Converts occasional riders; Annual | Regular commuters, employers buying for staff | ₹10,100 · ₹14,000 · ₹12,000 · ₹10,000 | 17% off 12 monthly passes (2 months free) | A year of cash upfront; strong retention. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — Weekly | Short-term workers, visitors, new users trying the bus | ₹300 · ₹600 · ₹360 · ₹300 | Cheaper than daily tickets for 5+ trips a week | Converts occasional riders; Annual | Regular commuters, employers buying for staff | ₹10,100 · ₹14,000 · ₹12,000 · ₹10,000 | 17% off 12 monthly passes (2 months free) | A year of cash upfront; strong retention. See §20.
 
 ### Slide 30 — Peak-hour pricing: approved differentials, not surge pricing
 
@@ -1031,38 +1031,38 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Sources:** [Motor Vehicles Act 1988, s.67 (MoRTH)](https://morth.gov.in/sites/default/files/MV-Act-1988-Chapter-5.pdf); [Telangana Today, 2026](https://telanganatoday.com/commuters-request-for-increase-in-rtc-buses-in-hyderabad); [MotorIndia (BMTC ridership 2025)](https://www.motorindiaonline.in/how-bmtc-is-leading-indias-urban-mobility-revolution/); [DT Next, Jun 2026 (MTC study)](https://www.dtnext.in/news/chennai/61-live-near-public-transport-in-chennai-but-only-36-have-access-to-frequent-bus-services-mtc-study)
 - **Assumptions:** items marked as proposal assumptions on this slide — A. Off-peak digital incentive | ₹2 off paid off-peak app trips to spread crowding | −(₹8.8 Cr · ₹12.3 Cr · ₹18.2 Cr) | High: a promotion, easy to approve; B. Approved peak differential | ₹2 extra on paid peak trips, notified by the state | ₹25.9 Cr · ₹36.1 Cr · ₹53.5 Cr | Medium: needs fare notification; A + B together | Revenue-raising, crowd-spreading package | ₹17.1 Cr · ₹23.8 Cr · ₹35.3 Cr | Medium: politically easier as a pair. See §20.
 
-### Slide 31 — Operator revenue grows to ₹43.7 Cr a year by Year 5
+### Slide 31 — Operator revenue grows to ₹44.3 Cr a year by Year 5
 
-- **Main message:** Operator revenue grows to ₹43.7 Cr a year by Year 5
+- **Main message:** Operator revenue grows to ₹44.3 Cr a year by Year 5
 - **Intro line:** Base case. AP live from Year 2; Telangana and Karnataka Year 3; Tamil Nadu Year 4.
 - **Content to display:**
-  - Implementation contracts: ₹7.2 Cr, ₹7.5 Cr, ₹7.1 Cr, ₹0 Cr, ₹0 Cr
-  - State licences: ₹0 Cr, ₹3.7 Cr, ₹17.4 Cr, ₹28.5 Cr, ₹29.9 Cr
+  - Implementation contracts: ₹7.2 Cr, ₹8.5 Cr, ₹7.1 Cr, ₹0 Cr, ₹0 Cr
+  - State licences: ₹0 Cr, ₹3.7 Cr, ₹17.9 Cr, ₹29 Cr, ₹30.4 Cr
   - Advertising (operator 75%): ₹0 Cr, ₹0.1 Cr, ₹2.8 Cr, ₹8.6 Cr, ₹13.3 Cr
   - Optional modules: ₹0 Cr, ₹0 Cr, ₹0.5 Cr, ₹1 Cr, ₹0.5 Cr
-  - Takeaway — ₹46.2 Cr: three-year operator revenue (Five-year ₹128 Cr)
-  - Takeaway — ₹53 Cr: five-year operating profit (pre-tax) (Conservative ₹44 Cr · optimistic ₹82 Cr)
-  - Takeaway — 31%: of Year-5 revenue from advertising (Licences remain the stable base)
-- **Presenter explanation:** Year by year (base, ₹ Cr): Y1 ₹7.2 Cr, Y2 ₹11.3 Cr, Y3 ₹27.7 Cr, Y4 ₹38.1 Cr, Y5 ₹43.7 Cr. Implementation fees fall away after Year 3; licences and advertising carry the business from then on. The advertising line is the operator's 75% share only. The department's 25% is on the government slides, so nothing is counted twice.
+  - Takeaway — ₹47.7 Cr: three-year operator revenue (Five-year ₹131 Cr)
+  - Takeaway — ₹55 Cr: five-year operating profit (pre-tax) (Conservative ₹46 Cr · optimistic ₹84 Cr)
+  - Takeaway — 30%: of Year-5 revenue from advertising (Licences remain the stable base)
+- **Presenter explanation:** Year by year (base, ₹ Cr): Y1 ₹7.2 Cr, Y2 ₹12.3 Cr, Y3 ₹28.2 Cr, Y4 ₹38.6 Cr, Y5 ₹44.3 Cr. Implementation fees fall away after Year 3; licences and advertising carry the business from then on. The advertising line is the operator's 75% share only. The department's 25% is on the government slides, so nothing is counted twice.
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
-- **Assumptions:** items marked as proposal assumptions on this slide — Implementation contracts: ₹7.2 Cr, ₹7.5 Cr, ₹7.1 Cr, ₹0 Cr, ₹0 Cr; State licences: ₹0 Cr, ₹3.7 Cr, ₹17.4 Cr, ₹28.5 Cr, ₹29.9 Cr; Advertising (operator 75%): ₹0 Cr, ₹0.1 Cr, ₹2.8 Cr, ₹8.6 Cr, ₹13.3 Cr; Optional modules: ₹0 Cr, ₹0 Cr, ₹0.5 Cr, ₹1 Cr, ₹0.5 Cr; Takeaway. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — Implementation contracts: ₹7.2 Cr, ₹8.5 Cr, ₹7.1 Cr, ₹0 Cr, ₹0 Cr; State licences: ₹0 Cr, ₹3.7 Cr, ₹17.9 Cr, ₹29 Cr, ₹30.4 Cr; Advertising (operator 75%): ₹0 Cr, ₹0.1 Cr, ₹2.8 Cr, ₹8.6 Cr, ₹13.3 Cr; Optional modules: ₹0 Cr, ₹0 Cr, ₹0.5 Cr, ₹1 Cr, ₹0.5 Cr; Takeaway. See §20.
 
-### Slide 32 — Operator margin 45% by Year 5; profitable every base-case year
+### Slide 32 — Operator margin 46% by Year 5; profitable every base-case year
 
-- **Main message:** Operator margin 45% by Year 5; profitable every base-case year
+- **Main message:** Operator margin 46% by Year 5; profitable every base-case year
 - **Intro line:** Platform operator, base case, ₹ crore, before tax and excluding GST.
 - **Content to display:**
   - Table columns: Line | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | 5-year
-  - Revenue | ₹7.2 Cr | ₹11.3 Cr | ₹27.7 Cr | ₹38.1 Cr | ₹43.7 Cr | ₹128 Cr
-  - Direct costs | −₹4.8 Cr | −₹5.8 Cr | −₹10.5 Cr | −₹12.4 Cr | −₹17.4 Cr | −₹51 Cr
-  - Gross margin | 33% | 49% | 62% | 67% | 60% | 60%
+  - Revenue | ₹7.2 Cr | ₹12.3 Cr | ₹28.2 Cr | ₹38.6 Cr | ₹44.3 Cr | ₹131 Cr
+  - Direct costs | −₹4.8 Cr | −₹6.5 Cr | −₹10.5 Cr | −₹12.4 Cr | −₹17.4 Cr | −₹52 Cr
+  - Gross margin | 33% | 47% | 63% | 68% | 61% | 61%
   - Operating expenses | — | −₹4.9 Cr | −₹6.1 Cr | −₹6.7 Cr | −₹6.7 Cr | −₹24 Cr
-  - Operating profit | ₹2.4 Cr | ₹0.7 Cr | ₹11.2 Cr | ₹19 Cr | ₹19.6 Cr | ₹53 Cr
-  - Operating margin | 33% | 6% | 40% | 50% | 45% | 41%
-  - Footnote: Break-even: Year 1 (the AP implementation fee exceeds build cost). Conservative case dips to −₹0.08 Cr in Year 2.
-- **Presenter explanation:** Margins are high in Years 4–5 because licences are priced at cost plus 20% and advertising has little extra cost. That is the operator’s reward for carrying the build risk, the shared core and ad-sales risk. The department can negotiate the licence margin. Year 2 is the thinnest year: the shared maintenance team and security start once AP goes live, before other states pay licences. In the conservative case Year 2 is slightly loss-making (−₹0.08 Cr). Direct costs = onboarding delivery, cloud, maps, SMS, GPS telemetry, ad-sales commission and module delivery. Operating expenses = shared maintenance team, upgrades reserve, security, compliance, marketing and state helpdesks.
+  - Operating profit | ₹2.4 Cr | ₹1 Cr | ₹11.7 Cr | ₹19.5 Cr | ₹20.2 Cr | ₹55 Cr
+  - Operating margin | 33% | 8% | 41% | 51% | 46% | 42%
+  - Footnote: Break-even: Year 1 (the AP implementation fee exceeds build cost). Conservative case dips to ₹0.15 Cr in Year 2.
+- **Presenter explanation:** Margins are high in Years 4–5 because licences are priced at cost plus 20% and advertising has little extra cost. That is the operator’s reward for carrying the build risk, the shared core and ad-sales risk. The department can negotiate the licence margin. Year 2 is the thinnest year: the shared maintenance team and security start once AP goes live, before other states pay licences. In the conservative case Year 2 is slightly loss-making (₹0.15 Cr). Direct costs = onboarding delivery, cloud, maps, SMS, GPS telemetry, ad-sales commission and module delivery. Operating expenses = shared maintenance team, upgrades reserve, security, compliance, marketing and state helpdesks.
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
-- **Assumptions:** items marked as proposal assumptions on this slide — Revenue | ₹7.2 Cr | ₹11.3 Cr | ₹27.7 Cr | ₹38.1 Cr | ₹43.7 Cr | ₹128 Cr; Direct costs | −₹4.8 Cr | −₹5.8 Cr | −₹10.5 Cr | −₹12.4 Cr | −₹17.4 Cr | −₹51 Cr; Gross margin | 33% | 49% | 62% | 67% | 60% | 60%; Operating expenses |; Operating profit | ₹2.4 Cr | ₹0.7 Cr | ₹11.2 Cr | ₹19 Cr | ₹19.6 Cr | ₹53 Cr; Operating margin | 33% | 6% | 40% | 50% | 45% | 41%. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — Revenue | ₹7.2 Cr | ₹12.3 Cr | ₹28.2 Cr | ₹38.6 Cr | ₹44.3 Cr | ₹131 Cr; Direct costs | −₹4.8 Cr | −₹6.5 Cr | −₹10.5 Cr | −₹12.4 Cr | −₹17.4 Cr | −₹52 Cr; Gross margin | 33% | 47% | 63% | 68% | 61% | 61%; Operating expenses |; Operating profit | ₹2.4 Cr | ₹1 Cr | ₹11.7 Cr | ₹19.5 Cr | ₹20.2 Cr | ₹55 Cr; Operating margin | 33% | 8% | 41% | 51% | 46% | 42%. See §20.
 
 ### Slide 33 — Five-year results across scenarios: adoption decides the outcome
 
@@ -1070,16 +1070,16 @@ The deck has 50 slides (section dividers are generated automatically from the cl
 - **Intro line:** Same contract prices in every scenario; adoption, ad yield and pass uptake change.
 - **Content to display:**
   - Table columns: Measure (₹ crore) | Conservative | Base case | Optimistic
-  - Operator revenue, 3 years | ₹43.5 Cr | ₹46.2 Cr | ₹52.3 Cr
-  - Operator revenue, 5 years | ₹108 Cr | ₹128 Cr | ₹174 Cr
+  - Operator revenue, 3 years | ₹45 Cr | ₹47.7 Cr | ₹53.8 Cr
+  - Operator revenue, 5 years | ₹111 Cr | ₹131 Cr | ₹176 Cr
   - Gross advertising, 5 years | ₹9.4 Cr | ₹33.2 Cr | ₹91.7 Cr
-  - Government net, 5 years | −₹78 Cr | −₹29 Cr | ₹73 Cr
-  - Programme surplus, 5 years | −₹35 Cr | ₹23 Cr | ₹156 Cr
+  - Government net, 5 years | −₹81 Cr | −₹32 Cr | ₹71 Cr
+  - Programme surplus, 5 years | −₹35 Cr | ₹23 Cr | ₹155 Cr
   - Year app users pass 4.2 million | Not within 5 years | Year 5 | Year 5
   - Footnote: Programme surplus = operator profit + government net (fees cancel). Excludes savings from better-verified free-travel claims and time saved.
-- **Presenter explanation:** Sensitivity on the base Year-5 programme surplus (₹29 Cr): Digital adoption ±25%: ₹20.2 Cr to ₹37.7 Cr; Effective CPM ±25%: ₹26.3 Cr to ₹31.7 Cr; Ad fill rate 50% / 80%: ₹26.5 Cr to ₹31.5 Cr; Cloud cost per user ±25%: ₹26.8 Cr to ₹31.2 Cr; Team cost ±25%: ₹28.5 Cr to ₹29.5 Cr; Pass uptake 5% / 12%: ₹18.2 Cr to ₹43.4 Cr; New-revenue share of passes 10% / 20%: ₹19 Cr to ₹38.9 Cr. Pass uptake and adoption move the result most; cloud and team costs matter less. One counter-intuitive result: higher adoption slightly reduces the operator's own Year-5 profit (operator ₹20.5 Cr at −25% vs ₹18.8 Cr at +25%), because a fixed licence does not grow with users while cloud cost does. That is why the licence is re-based at the 3-year renewal.
+- **Presenter explanation:** Sensitivity on the base Year-5 programme surplus (₹29 Cr): Digital adoption ±25%: ₹20.2 Cr to ₹37.7 Cr; Effective CPM ±25%: ₹26.3 Cr to ₹31.7 Cr; Ad fill rate 50% / 80%: ₹26.5 Cr to ₹31.5 Cr; Cloud cost per user ±25%: ₹26.8 Cr to ₹31.2 Cr; Team cost ±25%: ₹28.5 Cr to ₹29.5 Cr; Pass uptake 5% / 12%: ₹18.2 Cr to ₹43.4 Cr; New-revenue share of passes 10% / 20%: ₹19 Cr to ₹38.9 Cr. Pass uptake and adoption move the result most; cloud and team costs matter less. One counter-intuitive result: higher adoption slightly reduces the operator's own Year-5 profit (operator ₹21.1 Cr at −25% vs ₹19.3 Cr at +25%), because a fixed licence does not grow with users while cloud cost does. That is why the licence is re-based at the 3-year renewal.
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
-- **Assumptions:** items marked as proposal assumptions on this slide — Operator revenue, 3 years | ₹43.5 Cr | ₹46.2 Cr | ₹52.3 Cr; Operator revenue, 5 years | ₹108 Cr | ₹128 Cr | ₹174 Cr; Gross advertising, 5 years | ₹9.4 Cr | ₹33.2 Cr | ₹91.7 Cr; Government net, 5 years | −₹78 Cr | −₹29 Cr | ₹73 Cr; Programme surplus, 5 years | −₹35 Cr | ₹23 Cr | ₹156 Cr; Year app users pass 4.2 million | Not within 5 years | Year 5 | Year 5. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — Operator revenue, 3 years | ₹45 Cr | ₹47.7 Cr | ₹53.8 Cr; Operator revenue, 5 years | ₹111 Cr | ₹131 Cr | ₹176 Cr; Gross advertising, 5 years | ₹9.4 Cr | ₹33.2 Cr | ₹91.7 Cr; Government net, 5 years | −₹81 Cr | −₹32 Cr | ₹71 Cr; Programme surplus, 5 years | −₹35 Cr | ₹23 Cr | ₹155 Cr; Year app users pass 4.2 million | Not within 5 years | Year 5 | Year 5. See §20.
 
 ### Slide 34 — 07 · Government benefits
 
@@ -1140,13 +1140,13 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - 25% advertising share | — | — | ₹0.9 Cr | ₹2.9 Cr | ₹4.4 Cr | ₹8.3 Cr
   - New pass revenue | — | ₹0.5 Cr | ₹6.6 Cr | ₹18.2 Cr | ₹29.8 Cr | ₹55.1 Cr
   - Paper saving | — | ₹0.2 Cr | ₹1.5 Cr | ₹3.9 Cr | ₹6.4 Cr | ₹12.1 Cr
-  - Fees to operator | −₹7.2 Cr | −₹11.2 Cr | −₹24.9 Cr | −₹29.5 Cr | −₹30.4 Cr | −₹103.1 Cr
+  - Fees to operator | −₹7.2 Cr | −₹12.2 Cr | −₹25.4 Cr | −₹30 Cr | −₹30.9 Cr | −₹105.7 Cr
   - Payment-gateway cost | — | — | −₹0.2 Cr | −₹0.6 Cr | −₹1 Cr | −₹1.8 Cr
-  - Net to government | −₹7.2 Cr | −₹10.5 Cr | −₹16.1 Cr | −₹5 Cr | ₹9.3 Cr | −₹29.5 Cr
-  - Footnote: Conservative Year 5 −₹17.7 Cr; optimistic ₹65.4 Cr. Not included: better-verified free-travel claims, fuel and route savings, conductor time.
-- **Presenter explanation:** Answering Q7 directly. At about 4.2 million monthly users (Year 5, base), the four governments receive ₹4.4 Cr a year as their 25% ad share and ₹29.8 Cr of new pass revenue, against ₹30.4 Cr of licence fees. That leaves ₹9.3 Cr net in that year. Over five years the base case is −₹29.5 Cr net, because the build and onboarding fees come first. Savings from reduced misuse of benefits are deliberately not booked. No state has published a leakage rate, and inventing one would not survive audit. Instead, each state slide shows the break-even test: the claim-accuracy gain needed to cover the net cost. It is a small fraction of 1% in every state. The v1 deck assumed 2–6% misuse reduction without a source; that assumption has been removed from the totals.
+  - Net to government | −₹7.2 Cr | −₹11.5 Cr | −₹16.6 Cr | −₹5.6 Cr | ₹8.8 Cr | −₹32 Cr
+  - Footnote: Conservative Year 5 −₹18.2 Cr; optimistic ₹64.8 Cr. Not included: better-verified free-travel claims, fuel and route savings, conductor time.
+- **Presenter explanation:** Answering Q7 directly. At about 4.2 million monthly users (Year 5, base), the four governments receive ₹4.4 Cr a year as their 25% ad share and ₹29.8 Cr of new pass revenue, against ₹30.9 Cr of licence fees. That leaves ₹8.8 Cr net in that year. Over five years the base case is −₹32 Cr net, because the build and onboarding fees come first. Savings from reduced misuse of benefits are deliberately not booked. No state has published a leakage rate, and inventing one would not survive audit. Instead, each state slide shows the break-even test: the claim-accuracy gain needed to cover the net cost. It is a small fraction of 1% in every state. The v1 deck assumed 2–6% misuse reduction without a source; that assumption has been removed from the totals.
 - **Sources:** Client brief, Q7 (`docs/brief/client-questions.md`)
-- **Assumptions:** items marked as proposal assumptions on this slide — 25% advertising share |; New pass revenue |; Paper saving |; Fees to operator | −₹7.2 Cr | −₹11.2 Cr | −₹24.9 Cr | −₹29.5 Cr | −₹30.4 Cr | −₹103.1 Cr; Payment-gateway cost |; Net to government | −₹7.2 Cr | −₹10.5 Cr | −₹16.1 Cr | −₹5 Cr | ₹9.3 Cr | −₹29.5 Cr. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — 25% advertising share |; New pass revenue |; Paper saving |; Fees to operator | −₹7.2 Cr | −₹12.2 Cr | −₹25.4 Cr | −₹30 Cr | −₹30.9 Cr | −₹105.7 Cr; Payment-gateway cost |; Net to government | −₹7.2 Cr | −₹11.5 Cr | −₹16.6 Cr | −₹5.6 Cr | ₹8.8 Cr | −₹32 Cr. See §20.
 
 ### Slide 39 — 08 · Development cost
 
@@ -1183,10 +1183,10 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - Security, compliance & administration | SOC, WAF, CERT-In re-audit, DPDP compliance, legal, insurance | ₹85 L
   - State helpdesks & account managers | Grievance desk and an account manager per state | ₹2.4 Cr
   - Marketing, ad sales & business development | Advertiser sales (15% of ad revenue) and government BD | ₹3.3 Cr
-  - Total running cost | Plus onboarding delivery in the year each state joins (₹14.5 Cr over Years 1–3) | ₹23.8 Cr
-- **Presenter explanation:** Unit costs (all assumptions): cloud ₹1.50, maps ₹0.30 and SMS ₹0.10 per monthly user per month; GPS telemetry ₹40 per bus per month (a cost we absorb, not a fee); helpdesk and account manager ₹0.6 Cr per state; shared maintenance team 12 people at ₹1.4 lakh a month. Payment-gateway charges sit with the RTC as merchant (UPI person-to-merchant has zero MDR; cards about 1–2%) and are counted on the government side at 0.5% of digital pass sales. Year-5 running cost (₹23.8 Cr) is covered by Year-5 licence income (₹29.9 Cr) alone. Advertising is upside on top.
+  - Total running cost | Plus onboarding delivery in the year each state joins (₹15.1 Cr over Years 1–3) | ₹23.8 Cr
+- **Presenter explanation:** Unit costs (all assumptions): cloud ₹1.50, maps ₹0.30 and SMS ₹0.10 per monthly user per month; GPS telemetry ₹40 per bus per month (a cost we absorb, not a fee); helpdesk and account manager ₹0.6 Cr per state; shared maintenance team 12 people at ₹1.4 lakh a month. Payment-gateway charges sit with the RTC as merchant (UPI person-to-merchant has zero MDR; cards about 1–2%) and are counted on the government side at 0.5% of digital pass sales. Year-5 running cost (₹23.8 Cr) is covered by Year-5 licence income (₹30.4 Cr) alone. Advertising is upside on top.
 - **Sources:** v1 deck model (draft) (`src/content/model.ts (v1, commit 6bc49f5)`)
-- **Assumptions:** items marked as proposal assumptions on this slide — Cloud hosting, database, CDN & bandwidth | MeitY-empanelled hosting, scaled to monthly users | ₹8.8 Cr; Maps, SMS / OTP & GPS telemetry | Location APIs, DLT-registered OTP, bus GPS ingestion | ₹5.6 Cr; Maintenance team & upgrades | 12 engineers on the shared core; new-feature reserve | ₹2.8 Cr; Security, compliance & administration | SOC, WAF, CERT-In re-audit, DPDP compliance, legal, insurance | ₹85 L; State helpdesks & account managers | Grievance desk and an account manager per state | ₹2.4 Cr; Marketing, ad sales & business development | Advertiser sales (15% of ad revenue) and government BD | ₹3.3 Cr; Total running cost | Plus onboarding delivery in the year each state joins (₹14.5 Cr over Years 1–3) | ₹23.8 Cr. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — Cloud hosting, database, CDN & bandwidth | MeitY-empanelled hosting, scaled to monthly users | ₹8.8 Cr; Maps, SMS / OTP & GPS telemetry | Location APIs, DLT-registered OTP, bus GPS ingestion | ₹5.6 Cr; Maintenance team & upgrades | 12 engineers on the shared core; new-feature reserve | ₹2.8 Cr; Security, compliance & administration | SOC, WAF, CERT-In re-audit, DPDP compliance, legal, insurance | ₹85 L; State helpdesks & account managers | Grievance desk and an account manager per state | ₹2.4 Cr; Marketing, ad sales & business development | Advertiser sales (15% of ad revenue) and government BD | ₹3.3 Cr; Total running cost | Plus onboarding delivery in the year each state joins (₹15.1 Cr over Years 1–3) | ₹23.8 Cr. See §20.
 
 ### Slide 42 — 09 · Data accuracy
 
@@ -1237,7 +1237,7 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - M0–M2 Approvals & contract: Work order, ad policy, MeitY hosting, DLT SMS, data-access MoU
   - M2–M12 Core build & AP pilot (₹7.15 Cr): App, scanner, admin & MIS, payments, ad server; pilot on city routes
   - M12–M15 APSRTC statewide (₹3.7 Cr/yr): 10,689 buses, depot training, helpdesk
-  - M13–M24 Telangana (TGSRTC) (₹2.85 Cr): Telugu reuse, Hyderabad city services, i-TIMS link
+  - M13–M24 Telangana (TGSRTC) (₹3.82 Cr): Telugu reuse, Hyderabad city services, i-TIMS link
   - M15–M24 Karnataka (4 RTCs) (₹4.65 Cr): Kannada, BMTC & Namma BMTC links, Shakti card
   - M25–M36 Tamil Nadu (8 corporations) (₹7.05 Cr): Tamil, town-bus eligibility, Chennai One & NCMC
   - Milestone M10: Core ready
@@ -1247,7 +1247,7 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - Milestone M36: TN live
 - **Presenter explanation:** Matches the financial model: AP earns from Year 2, TG and KA from Year 3, TN from Year 4. The v1 deck promised four states in 24 months. We now plan 36 months, because each state needs its own procurement, fare notifications for new passes and data-access agreements with its corporations, and Tamil Nadu has eight. Onboarding fees are paid against milestones in the year each state joins. The AP build is the only phase that needs upfront funding; later states are funded by their own onboarding contracts.
 - **Sources:** AP value case (team), Oct 2026 (`docs/source/AP_TransitOS_Executive_Value_Case.pdf`); KA value case (team), Nov 2026 (`docs/source/KA-TransitOS-Value-Case.pdf`); TN value case (team), Nov 2026 (`docs/source/TN-TransitOS-Value-Case.pdf`)
-- **Assumptions:** items marked as proposal assumptions on this slide — M0–M2 Approvals & contract: Work order, ad policy, MeitY hosting, DLT SMS, data-access MoU; M2–M12 Core build & AP pilot (₹7.15 Cr): App, scanner, admin & MIS, payments, ad server; pilot on city routes; M12–M15 APSRTC statewide (₹3.7 Cr/yr): 10,689 buses, depot training, helpdesk; M13–M24 Telangana (TGSRTC) (₹2.85 Cr): Telugu reuse, Hyderabad city services, i-TIMS link; M15–M24 Karnataka (4 RTCs) (₹4.65 Cr): Kannada, BMTC & Namma BMTC links, Shakti card; M25–M36 Tamil Nadu (8 corporations) (₹7.05 Cr): Tamil, town-bus eligibility, Chennai One & NCMC. See §20.
+- **Assumptions:** items marked as proposal assumptions on this slide — M0–M2 Approvals & contract: Work order, ad policy, MeitY hosting, DLT SMS, data-access MoU; M2–M12 Core build & AP pilot (₹7.15 Cr): App, scanner, admin & MIS, payments, ad server; pilot on city routes; M12–M15 APSRTC statewide (₹3.7 Cr/yr): 10,689 buses, depot training, helpdesk; M13–M24 Telangana (TGSRTC) (₹3.82 Cr): Telugu reuse, Hyderabad city services, i-TIMS link; M15–M24 Karnataka (4 RTCs) (₹4.65 Cr): Kannada, BMTC & Namma BMTC links, Shakti card; M25–M36 Tamil Nadu (8 corporations) (₹7.05 Cr): Tamil, town-bus eligibility, Chennai One & NCMC. See §20.
 
 ### Slide 47 — Four approval workstreams run in parallel with the build
 
@@ -1287,8 +1287,8 @@ The deck has 50 slides (section dividers are generated automatically from the cl
   - 03 Advertising: Ticket banners, local offers, sponsorships; metro cities earn most — ₹17.8 Cr Y5
   - 04 Scalability: Multi-tenant core, zero-code tariffs, Indian cloud — 70,000 buses
   - 05 Four states: AP → TG & KA → TN; 80% shared core, state rules in admin — 68,491 buses
-  - 06 Revenue model: Ads (25% to dept), passes, contracts, licences; peak pricing as option only — ₹43.7 Cr Y5
-  - 07 Government benefits: Free travel costs ₹17,676 Cr/yr; platform makes every free trip auditable — ₹9.3 Cr Y5
+  - 06 Revenue model: Ads (25% to dept), passes, contracts, licences; peak pricing as option only — ₹44.3 Cr Y5
+  - 07 Government benefits: Free travel costs ₹17,676 Cr/yr; platform makes every free trip auditable — ₹8.8 Cr Y5
   - 08 Development cost: 21 people, 8 months + pilot; buffers for risk and warranty — ₹5.72 Cr
   - 09 Data accuracy: 3-second dynamic QR, single-device lock, nightly reconciliation — 3s QR
   - 10 Implementation: AP live in 15 months; four states in 36 months — 36 months

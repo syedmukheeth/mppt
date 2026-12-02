@@ -11,9 +11,18 @@ import q08 from './sections/08-development-cost'
 import q09 from './sections/09-data-accuracy'
 import q10 from './sections/10-implementation'
 import closing from './sections/99-closing'
+import { telanganaSections } from './telangana/sections'
+
+/** Which deck to show: four-state (default) or the Telangana edition (?edition=tg, or EDITION=tg in scripts). */
+export const edition: 'four-state' | 'tg' = (() => {
+  const fromUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('edition') : null
+  const fromEnv = typeof process !== 'undefined' ? process.env?.EDITION : undefined
+  return (fromUrl ?? fromEnv) === 'tg' ? 'tg' : 'four-state'
+})()
 
 /** Deck order. Reorder or insert sections here. */
-export const sections: Section[] = [opening, q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, closing]
+export const sections: Section[] =
+  edition === 'tg' ? telanganaSections : [opening, q01, q02, q03, q04, q05, q06, q07, q08, q09, q10, closing]
 
 export type DeckSlide = SlideSpec & { section: SectionId; sectionNum: string; sectionTitle: string }
 

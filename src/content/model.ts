@@ -17,6 +17,8 @@
  */
 import type { Source } from './types'
 import { toCr } from './format'
+import { team } from './team'
+import { PRICING as TG_PRICING, licence as tgLicence } from './telangana/model'
 
 // ── Sources ──────────────────────────────────────────────────────────────────────────────
 export const SRC = {
@@ -315,19 +317,7 @@ export const STATES: Record<StateKey, StateData> = {
 export const TN_EXPANDED_SCHEME_CR = fact(6_000, '₹ Cr/yr', 'Vettri Payanam expanded scheme estimate', 'reported', SRC.tnVettri)
 
 // ── Development team (unchanged composition from v1) ─────────────────────────────────────
-/** monthlyLakh = fully loaded cost per person per month (₹ lakh). Assumption. */
-export const team = [
-  { role: 'Product & delivery manager', count: 1, monthlyLakh: 2.5 },
-  { role: 'Solution architect', count: 1, monthlyLakh: 3.0 },
-  { role: 'Backend engineers', count: 5, monthlyLakh: 1.6 },
-  { role: 'Mobile engineers (Android / iOS / PWA)', count: 4, monthlyLakh: 1.5 },
-  { role: 'Web / admin portal engineers', count: 2, monthlyLakh: 1.3 },
-  { role: 'QA & test automation', count: 3, monthlyLakh: 1.0 },
-  { role: 'DevOps / SRE', count: 2, monthlyLakh: 1.8 },
-  { role: 'Security engineer', count: 1, monthlyLakh: 2.0 },
-  { role: 'UI/UX designer', count: 1, monthlyLakh: 1.4 },
-  { role: 'Data & GIS analyst', count: 1, monthlyLakh: 1.2 },
-]
+export { team }
 
 const A = (k: keyof typeof ASSUMPTIONS) => ASSUMPTIONS[k].value
 export type AssumptionKey = keyof typeof ASSUMPTIONS
@@ -378,6 +368,8 @@ export const devContract = {
 /** Onboarding cost and price for a state that reuses the core (TG, KA, TN). AP pays the core build. */
 export const stateImpl = (k: StateKey) => {
   if (k === 'ap') return { costCr: devDirectCr, priceCr: devContract.recommendedCr, minimumCr: devContract.minimumCr }
+  // Telangana is priced bottom-up from hours in the Telangana edition (case B: core already built)
+  if (k === 'tg') return { costCr: TG_PRICING.B.directCr, priceCr: TG_PRICING.B.recommended.price, minimumCr: TG_PRICING.B.minimum.price }
   const cost = A('stateImplBaseCr') + A('stateImplPerCorpCr') * STATES[k].corpCount
   const basis = cost * (1 + A('deliveryRisk') + A('warrantyReserve'))
   return { costCr: cost, priceCr: r2(basis * (1 + A('targetMargin'))), minimumCr: r2(basis * (1 + A('minMargin'))) }
@@ -411,6 +403,11 @@ const steadyMau = (k: StateKey) => {
 }
 /** Fixed annual state platform licence (₹ Cr, first licence year). Cost-based, NOT per bus. */
 export const licenceFor = (k: StateKey) => {
+  if (k === 'tg') {
+    // Same licence as the Telangana edition (its user model includes smartphone eligibility)
+    const t = tgLicence()
+    return { costCr: t.costCr, priceCr: t.priceCr, steadyMau: t.steadyMau }
+  }
   const mau = steadyMau(k)
   const variable = toCr(mau * (A('cloudPerMauInr') + A('mapsPerMauInr') + A('smsPerMauInr')) * 12)
   const telemetry = toCr(STATES[k].fleet.value * A('telemetryPerBusInr') * 12)
@@ -750,7 +747,8 @@ export const passPricing = STATE_KEYS.map((k) => {
     key: k,
     state: STATES[k].name,
     monthly: m,
-    weekly: round10(m * A('passWeeklyFactor')),
+    // Telangana already sells a ₹600 digital weekly pass (MeeTicket, Oct 2026) — use it, do not propose another
+    weekly: k === 'tg' ? 600 : round10(m * A('passWeeklyFactor')),
     annual: round10(m * A('passAnnualFactor')),
     annualSaving: 1 - A('passAnnualFactor') / 12,
     weeklyPremium: (m * A('passWeeklyFactor') * (52 / 12)) / m - 1,

@@ -9,7 +9,9 @@ import { mkdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
 const base = process.argv[2] ?? 'http://localhost:5173/'
-mkdirSync('exports/qa', { recursive: true })
+const edition = process.env.EDITION === 'tg' ? 'tg' : ''
+const dir = edition ? 'exports/qa-tg' : 'exports/qa'
+mkdirSync(dir, { recursive: true })
 
 let browser
 for (const channel of ['chrome', 'msedge']) {
@@ -23,7 +25,7 @@ for (const channel of ['chrome', 'msedge']) {
 if (!browser) throw new Error('No Chrome/Edge found')
 
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } })
-await page.goto(`${base}?print&clean`, { waitUntil: 'networkidle' })
+await page.goto(`${base}?print&clean${edition ? '&edition=tg' : ''}`, { waitUntil: 'networkidle' })
 await page.waitForSelector('body[data-ready="1"]', { timeout: 30_000 })
 await page.waitForTimeout(500)
 
@@ -61,7 +63,7 @@ const report = await page.evaluate(() => {
 
 const frames = await page.$$('div[style*="break-after"]')
 for (let i = 0; i < frames.length; i++) {
-  await frames[i].screenshot({ path: `exports/qa/${String(i + 1).padStart(2, '0')}.png` })
+  await frames[i].screenshot({ path: `${dir}/${String(i + 1).padStart(2, '0')}.png` })
 }
 await browser.close()
 

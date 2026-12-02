@@ -6,8 +6,9 @@ const title = (s: (typeof slides)[number]) =>
   ('headline' in s ? s.headline : s.kind === 'cover' ? `${s.title} — ${s.titleAccent}` : s.kind === 'divider' ? `${s.num} · ${s.title}` : s.kind === 'statement' ? s.statement : (s as { id: string }).id).replace(/\*/g, '')
 
 mkdirSync('exports', { recursive: true })
+const out = process.env.EDITION === 'tg' ? 'exports/slide-notes-tg.json' : 'exports/slide-notes.json'
 writeFileSync(
-  'exports/slide-notes.json',
+  out,
   JSON.stringify(
     slides.map((s) => ({
       id: s.id,
@@ -20,4 +21,4 @@ writeFileSync(
     1,
   ),
 )
-console.log(`✓ exports/slide-notes.json (${slides.length} slides)`)
+console.log(`✓ ${out} (${slides.length} slides)`)

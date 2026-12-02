@@ -23,7 +23,7 @@ What changed from the v1 deck (commit `6bc49f5`) and why. All figures are base c
 | v1 | v2 |
 |---|---|
 | Dev contract ₹4–6 Cr (draft) | ₹6.57 Cr minimum / ₹7.15 Cr recommended, from a ₹5.72 Cr cost basis |
-| AMC 18% + per-bus SaaS ₹200/bus/month + ₹0.05/ticket | **Removed**; fixed state licence (AP ₹3.7 Cr, TG ₹5.2 Cr, KA ₹8.3 Cr, TN ₹10.2 Cr a year) |
+| AMC 18% + per-bus SaaS ₹200/bus/month + ₹0.05/ticket | **Removed**; fixed state licence (AP ₹3.7 Cr, TG ₹5.7 Cr, KA ₹8.3 Cr, TN ₹10.2 Cr a year) |
 | Ads: 100% fill, ₹40/80/150 CPM, 4.2M users × 30% DAU | Official ridership → tiered adoption; 50/65/80% fill; tiered eCPM; sponsorships. Year 5: ₹17.8 Cr (₹5.1–49 Cr) |
 | govAdShare 25% (draft) | **Unchanged** — 25% of gross ad revenue to the transport department |
 | Misuse reduction 2–6%, fuel saving 2.5% (unsourced) | Removed from totals; break-even verification test instead |
@@ -40,5 +40,5 @@ What changed from the v1 deck (commit `6bc49f5`) and why. All figures are base c
 ## Key findings
 - Advertising pays for the platform, not for free travel: Year-5 ads + new passes ≈ 0.27% of the ₹17,676 Cr four-state scheme cost.
 - AP has no metro ad market; its net position stays negative through Year 5 (−₹1.1 Cr) — its case is verification of a ₹3,095 Cr scheme.
-- Government five-year net: −₹78.4 Cr / −₹29.5 Cr / ₹73.2 Cr (cons / base / opt).
-- Operator five-year operating profit: ₹43.9 Cr / ₹52.8 Cr / ₹82.5 Cr.
+- Government five-year net: −₹81 Cr / −₹32 Cr / ₹70.7 Cr (cons / base / opt).
+- Operator five-year operating profit: ₹45.7 Cr / ₹54.7 Cr / ₹84.4 Cr.
