@@ -35,10 +35,10 @@ export const TA = {
   eligHyd: a('A-05', 'Riders with a smartphone + data — Hyderabad', 'ratio', [0.6, 0.7, 0.8], 'No state figure read (MoSPI CAMS state tables could not be accessed); national internet use ~58% of 15+', true),
   eligTier2: a('A-06', 'Riders with a smartphone + data — tier-2 cities', 'ratio', [0.45, 0.55, 0.65], 'As A-05; lower than Hyderabad', true),
   eligRural: a('A-07', 'Riders with a smartphone + data — towns & rural', 'ratio', [0.3, 0.4, 0.5], 'As A-05; lowest access', true),
-  capHyd: a('A-08', 'Peak adoption among eligible riders — Hyderabad', 'ratio', 0.4, 'Share of eligible riders who use the app on a given day after 36 months (base)'),
-  capTier2: a('A-09', 'Peak adoption among eligible riders — tier-2', 'ratio', 0.3, 'As A-08'),
-  capRural: a('A-10', 'Peak adoption among eligible riders — towns & rural', 'ratio', 0.2, 'As A-08'),
-  adoptMult: a('A-11', 'Scenario multiplier on adoption', 'x', [0.6, 1, 1.3], 'Captures competition with MeeTicket/MeeSeva and integration success'),
+  capHyd: a('A-08', 'Peak adoption among eligible riders — Hyderabad', 'ratio', 0.4, 'Share of eligible riders who use the app on a given day after 36 months (base); no TGSRTC app-usage data available', true),
+  capTier2: a('A-09', 'Peak adoption among eligible riders — tier-2', 'ratio', 0.3, 'As A-08', true),
+  capRural: a('A-10', 'Peak adoption among eligible riders — towns & rural', 'ratio', 0.2, 'As A-08', true),
+  adoptMult: a('A-11', 'Scenario multiplier on adoption', 'x', [0.6, 1, 1.3], 'Captures competition with MeeTicket/MeeSeva and integration success', true),
   rampMonths: a('A-12', 'Months from go-live to peak adoption', 'months', 36, 'Linear ramp'),
   dauToMau: a('A-13', 'Daily ÷ monthly active users', 'ratio', 0.45, 'Commuter apps are used on most working days'),
   ticketImp: a('A-14', 'Ticket-screen ad impressions per paying daily user', 'per day', [1.5, 2, 2.5], 'Ticket opened at activation and inspection (team value case: 2 views/trip)'),
@@ -68,6 +68,14 @@ export const TA = {
   zeroFareSec: a('A-38', 'Conductor time saved per zero-fare ticket shown as QR', 'seconds', 6, 'Not measured', true),
   milestones: a('A-39', 'Implementation payment milestones', '% at contract / core ready / go-live', 0, '20% / 40% / 40%'),
   validatorInr: a('A-40', 'QR validator per bus, if i-TIMS machines cannot scan QR', '₹/bus', 10_000, 'Outside all totals; disclosed only', true),
+  tier2Offset: a('A-41', 'Tier-2 city launch after Hyderabad go-live', 'months', 6, 'Phased roll-out: Hyderabad first'),
+  ruralOffset: a('A-42', 'Towns & rural launch after Hyderabad go-live', 'months', 12, 'Phased roll-out: wider TGSRTC network last'),
+  passUptake: a('A-43', 'Paying app users who buy a pass in the app', 'ratio', [0.05, 0.08, 0.12], 'No TGSRTC data on digital pass penetration', true),
+  passIncremental: a('A-44', 'Share of app pass sales that is new revenue (not migrated from counters, MeeSeva or MeeTicket)', 'ratio', [0.1, 0.15, 0.2], 'Most app pass sales would otherwise happen through existing channels', true),
+  tier2PassFactor: a('A-45', 'Average pass value in tier-2 cities vs Hyderabad City Ordinary pass', 'x', 0.75, 'No published tier-2 pass tariff found', true),
+  ruralPassFactor: a('A-46', 'Average pass value in towns & rural vs Hyderabad City Ordinary pass', 'x', 0.5, 'No published district pass tariff found', true),
+  pgRate: a('A-47', 'Payment-gateway cost on incremental pass sales', 'ratio', 0.005, 'UPI person-to-merchant has zero MDR; cards ~1–2%'),
+  annualPassFactor: a('A-48', 'Proposed annual pass price as a multiple of the monthly pass', 'x', 10, 'Two months free; a proposal requiring fare approval — not an approved fare'),
 }
 const v = (k: keyof typeof TA, s: Scn = 'base') => {
   const x = TA[k].value
@@ -217,6 +225,9 @@ export function runTG(s: Scn, c: Case = 'A') {
     support: z(),
     core: z(),
     paper: z(),
+    passGross: z(),
+    passIncr: z(),
+    passPg: z(),
     trips: z(),
     conductorHours: z(),
     mauTotal: z(),
@@ -235,8 +246,11 @@ export function runTG(s: Scn, c: Case = 'A') {
     const op = m >= goLive ? m - goLive + 1 : 0
     out.op[i] = op
     if (op) {
-      const ramp = Math.min(1, op / v('rampMonths'))
       for (const t of TIERS) {
+        // Phased roll-out: Hyderabad at go-live, tier-2 cities and towns later (A-41, A-42)
+        const tierLaunch = goLive + (t === 'hyd' ? 0 : t === 'tier2' ? v('tier2Offset') : v('ruralOffset'))
+        const opT = m >= tierLaunch ? m - tierLaunch + 1 : 0
+        const ramp = Math.min(1, opT / v('rampMonths'))
         const dau = rd.riders[t] * elig(t, s) * cap(t) * v('adoptMult', s) * ramp
         const mau = dau / v('dauToMau')
         const imp = dau * (v('ticketImp', s) * (1 - rd.zeroShare) + v('otherImp', s)) * D
@@ -246,11 +260,13 @@ export function runTG(s: Scn, c: Case = 'A') {
         out.mau[t][i] = mau
         out.soldImp[t][i] = sold
         out.display[t][i] = (sold / 1000) * price / 1e7
+        const passValue = E.passOrdinary.value * (t === 'hyd' ? 1 : t === 'tier2' ? v('tier2PassFactor') : v('ruralPassFactor'))
+        out.passGross[i] += (mau * (1 - rd.zeroShare) * v('passUptake', s) * passValue) / 1e7
       }
-      if (op >= 13) {
-        out.sponsorHyd[i] = v('sponsorHyd', s) / 12
-        out.sponsorRest[i] = v('sponsorRest', s) / 12
-      }
+      if (op >= 13) out.sponsorHyd[i] = v('sponsorHyd', s) / 12
+      if (op >= 13 + v('tier2Offset')) out.sponsorRest[i] = v('sponsorRest', s) / 12
+      out.passIncr[i] = out.passGross[i] * v('passIncremental', s)
+      out.passPg[i] = out.passIncr[i] * v('pgRate')
       out.mauTotal[i] = TIERS.reduce((x, t) => x + out.mau[t][i], 0)
       out.dauTotal[i] = TIERS.reduce((x, t) => x + out.dau[t][i], 0)
       out.licenceFee[i] = (lic / 12) * (1 + v('licenceEsc')) ** Math.floor((op - 1) / 12)
@@ -276,7 +292,7 @@ export function runTG(s: Scn, c: Case = 'A') {
       out.buildCost[i] + out.cloud[i] + out.maps[i] + out.sms[i] + out.telemetry[i] + out.support[i] + out.core[i] + out.commission[i] + out.adServing[i]
     out.opNet[i] = out.opRevenue[i] - out.opCost[i]
     out.opCum[i] = (i ? out.opCum[i - 1] : 0) + out.opNet[i]
-    out.govNet[i] = out.deptShare[i] + out.paper[i] - out.implFee[i] - out.licenceFee[i]
+    out.govNet[i] = out.deptShare[i] + out.passIncr[i] - out.passPg[i] + out.paper[i] - out.implFee[i] - out.licenceFee[i]
     out.govCum[i] = (i ? out.govCum[i - 1] : 0) + out.govNet[i]
   }
   return out

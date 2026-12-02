@@ -73,15 +73,18 @@ def run(s, case):
     o = {k: [] for k in ["adGross", "adHyd", "opNet", "govNet", "mauTotal", "dept", "impl"]}
     for m in range(1, 61):
         op = m - gl + 1 if m >= gl else 0
-        ramp = min(1.0, op / A("rampMonths")) if op else 0.0
-        disp, mau = {}, 0.0
+        disp, mau, pgross = {}, 0.0, 0.0
         for t in riders:
+            launch = gl + {"hyd": 0, "tier2": A("tier2Offset"), "rural": A("ruralOffset")}[t]
+            ramp = min(1.0, (m - launch + 1) / A("rampMonths")) if (op and m >= launch) else 0.0
             dau = riders[t] * A(ELIG[t], s) * A(CAP[t]) * A("adoptMult", s) * ramp
             mau += dau / A("dauToMau")
             sold = dau * (A("ticketImp", s) * (1 - zero) + A("otherImp", s)) * days * (1 - A("psaReserve")) * A("fill", s)
             disp[t] = sold / 1000 * A(ECPM[t], s) * (A("consent", s) + (1 - A("consent", s)) * A("contextual")) / 1e7
+            factor = {"hyd": 1.0, "tier2": A("tier2PassFactor"), "rural": A("ruralPassFactor")}[t]
+            pgross += dau / A("dauToMau") * (1 - zero) * A("passUptake", s) * E["passOrdinary"] * factor / 1e7
         spH = A("sponsorHyd", s) / 12 if op >= 13 else 0.0
-        spR = A("sponsorRest", s) / 12 if op >= 13 else 0.0
+        spR = A("sponsorRest", s) / 12 if op >= 13 + A("tier2Offset") else 0.0
         adH = disp["hyd"] + spH
         ad = adH + disp["tier2"] + disp["rural"] + spR
         impl = sum(rec * sh for mm, sh in MS[case] if mm == m)
@@ -92,7 +95,8 @@ def run(s, case):
         dept = ad * A("deptShare")
         op_net = impl + licf + ad - dept - (build + platform + ad * (A("commission") + A("adServing")))
         paper = dau_tot * tpr * days * A("paperInr") / 1e7
-        gov = dept + paper - impl - licf
+        pinc = pgross * A("passIncremental", s)
+        gov = dept + pinc * (1 - A("pgRate")) + paper - impl - licf
         for k, x in [("adGross", ad), ("adHyd", adH), ("opNet", op_net), ("govNet", gov), ("mauTotal", mau), ("dept", dept), ("impl", impl)]:
             o[k].append(x)
     return o

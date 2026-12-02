@@ -231,6 +231,8 @@ export function Split({ s }: { s: Of<'split'> }) {
 export function Table({ s }: { s: Of<'table'> }) {
   const widths = s.widths ?? s.columns.map(() => 1)
   const grid = { gridTemplateColumns: widths.map((w) => `${w}fr`).join(' ') }
+  // Long financial tables (9+ rows) use tighter rows so the whole table fits the 1080px canvas
+  const compact = s.rows.length > 8
   return (
     <SlideFrame headline={s.headline} intro={s.intro}>
       <div className="flex h-full flex-col">
@@ -247,7 +249,7 @@ export function Table({ s }: { s: Of<'table'> }) {
           {s.rows.map((r, i) => (
             <Reveal key={r.cells[0] + i} delay={0.15 + i * 0.05}>
               <div
-                className={`grid items-start gap-8 border-b border-line py-[22px] ${r.highlight ? '-mx-6 rounded-2xl border-transparent bg-marigold/[0.07] px-6' : ''}`}
+                className={`grid items-start gap-8 border-b border-line ${compact ? 'py-[14px]' : 'py-[22px]'} ${r.highlight ? '-mx-6 rounded-2xl border-transparent bg-marigold/[0.07] px-6' : ''}`}
                 style={grid}
               >
                 {r.cells.map((cell, j) => (

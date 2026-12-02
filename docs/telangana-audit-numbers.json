@@ -1,4 +1,79 @@
 {
- "numbersScanned": 388,
- "unmatched": []
+ "slideCount": 10,
+ "sections": 10,
+ "limits": [
+  {
+   "n": 1,
+   "id": "tg-1-title",
+   "kind": "cover",
+   "words": 22,
+   "points": 0
+  },
+  {
+   "n": 2,
+   "id": "tg-2-landscape",
+   "kind": "table",
+   "words": 0,
+   "points": 0
+  },
+  {
+   "n": 3,
+   "id": "tg-3-platform",
+   "kind": "cards",
+   "words": 37,
+   "points": 5
+  },
+  {
+   "n": 4,
+   "id": "tg-4-advertising",
+   "kind": "table",
+   "words": 28,
+   "points": 0
+  },
+  {
+   "n": 5,
+   "id": "tg-5-additional",
+   "kind": "table",
+   "words": 16,
+   "points": 0
+  },
+  {
+   "n": 6,
+   "id": "tg-6-mahalakshmi",
+   "kind": "kpis",
+   "words": 36,
+   "points": 5
+  },
+  {
+   "n": 7,
+   "id": "tg-7-model",
+   "kind": "table",
+   "words": 0,
+   "points": 0
+  },
+  {
+   "n": 8,
+   "id": "tg-8-contract",
+   "kind": "table",
+   "words": 19,
+   "points": 0
+  },
+  {
+   "n": 9,
+   "id": "tg-9-roadmap",
+   "kind": "timeline",
+   "words": 18,
+   "points": 4
+  },
+  {
+   "n": 10,
+   "id": "tg-10-conclusion",
+   "kind": "closing",
+   "words": 43,
+   "points": 4
+  }
+ ],
+ "numbersScanned": 373,
+ "unmatched": [],
+ "fails": []
 }

@@ -51,9 +51,10 @@ scripts/                ← audit-content.ts, export-pdf.mjs
   After any number change run `npm run model:xlsx` and `npm run docs:proposal` so the
   spreadsheet and proposal document stay in step with the deck.
 - No per-bus fees. `govAdShare` (25% of gross ad revenue to the department) is a fixed baseline.
-- **Telangana edition** (`?edition=tg`, `src/content/telangana/`): every input lives in `evidence.ts` (TG-xx,
+- **Telangana edition** (`?edition=tg`, `src/content/telangana/`) is fixed at **exactly 10 slides** (no dividers,
+  appendices or source slides; ≤ 5 points and ≤ 45 explanatory words per slide). Every input lives in `evidence.ts` (TG-xx,
   with classification and verification) or `model.ts` `TA` (A-xx). Run `npm run tg:all` after any change; it must
-  report 0 unmatched numbers and all checks PASS. Never present a press figure as official, never equate
+  report 10 slides, 0 untraceable numbers and all checks PASS. Never present a press figure as official, never equate
   Mahalakshmi passenger savings with TGSRTC losses, and mark gaps “Requires confirmation from TGSRTC”.
 
 ## Project skills (`.claude/skills/`)

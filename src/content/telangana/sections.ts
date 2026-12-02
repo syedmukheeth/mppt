@@ -1,496 +1,232 @@
 /**
- * Telangana edition (open with ?edition=tg). Every number comes from src/content/telangana/evidence.ts
- * (register IDs TG-xx) or src/content/telangana/model.ts (assumptions A-xx and calculations).
+ * Telangana edition — EXACTLY 10 slides (open with ?edition=tg). No divider, agenda, source,
+ * assumption or appendix slides: detail lives in speaker notes and docs/telangana-transport-proposal.md.
+ *
+ * Every number comes from src/content/telangana/evidence.ts (TG-xx) or src/content/telangana/model.ts
+ * (assumptions A-xx and calculations). `npm run tg:all` checks traceability, word limits and slide count.
  */
-import type { Section, Source } from '../types'
+import type { Section, SectionId, SlideSpec, Source } from '../types'
 import { cr, crRange, crSigned, inr, lakhs, money, pct, people } from '../format'
 import { EVIDENCE as E, TS } from './evidence'
-import { PRICING, SCNS, TA, SCN_NAME, TG, TIERS, TIER_NAME, WBS, blendedRate, breakEvenMonth, licence, riders, standaloneLicence, sum, teamHeads, tv, validatorCr, yearly } from './model'
+import { PRICING, SCNS, TA, TG, blendedRate, breakEvenMonth, licence, sum, tv, validatorCr, yearly } from './model'
 
-const base = TG.A.base
-const Y = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5']
+const b = TG.A.base
 const y5 = (x: number[]) => yearly(x)[4]
-const steadyNet = (r: typeof base) => -(yearly(r.govNet)[2] + yearly(r.govNet)[3] + yearly(r.govNet)[4]) / 3
-const rd = riders()
 const lic = licence()
 const pA = PRICING.A
 const pB = PRICING.B
-const verifyBE = steadyNet(base) / E.mahalaxmiBE.value
 const src = (...s: Source[]) => s
-const ev = (k: keyof typeof E) => E[k].source
 const confirm = 'Requires confirmation from TGSRTC'
-const wbsArea = (areas: string[], c: 'A' | 'B') => WBS.filter((w) => areas.includes(w.area)).reduce((x, w) => x + w.baseHours * w.complexity * (c === 'A' ? 1 : w.reuseB), 0)
-const peakDau = (t: (typeof TIERS)[number]) => Math.max(...base.dau[t])
-const tierY5 = (t: (typeof TIERS)[number]) => y5(base.display[t])
+const tgsrtcInflowY5 = (r: typeof b) => y5(r.deptShare) + y5(r.passIncr) - y5(r.passPg)
+const infra = (r: typeof b) => r.cloud.map((x, i) => x + r.maps[i] + r.sms[i] + r.telemetry[i])
+const opsCost = (r: typeof b) => r.support.map((x, i) => x + r.core[i] + r.commission[i] + r.adServing[i])
+const display = (r: typeof b) => r.display.hyd.map((x, i) => x + r.display.tier2[i] + r.display.rural[i])
+const sponsor = (r: typeof b) => r.sponsorHyd.map((x, i) => x + r.sponsorRest[i])
+const one = (id: SectionId, num: string, title: string, slide: SlideSpec): Section => ({ id, num, title, question: '', divider: false, slides: [slide] })
+const optionalRate = blendedRate * 1.25
+const sc = { cons: TG.A.cons, base: TG.A.base, opt: TG.A.opt }
 
-const opening: Section = {
-  id: 'opening',
-  num: '00',
-  title: 'Overview',
-  question: '',
-  slides: [
-    {
-      kind: 'cover',
-      id: 'tg-cover',
-      eyebrow: 'Proposal · Government of Telangana & TGSRTC · December 2026',
-      title: 'Transit',
-      titleAccent: 'for TGSRTC',
-      subtitle: 'A proposal to integrate and extend TGSRTC’s existing digital services. Every figure is traceable to a source, a disclosed calculation, or a clearly labelled commercial proposal.',
-      meta: [
-        { label: 'Prepared for', value: 'TGSRTC & Transport Department, Telangana' },
-        { label: 'TGSRTC today (official)', value: `${inr(E.fleet.value)} buses · ${lakhs(E.passengers.value, 2)}/day` },
-        { label: 'Status', value: 'Proposal & forecast — not approved prices' },
-        { label: 'Evidence', value: `Register: ${Object.keys(E).length} observed inputs · ${Object.keys(TA).length} assumptions` },
-      ],
-      notes: 'This is the Telangana edition. It is built for questioning by TGSRTC finance, operations, IT and procurement. Three rules: official figures are labelled official; press figures are labelled reported; anything we estimate is labelled an assumption and, where it matters, “Requires confirmation from TGSRTC”. Prices are our quotation, not an approved procurement price. Advertising is a forecast, not secured revenue.',
-    },
-    {
-      kind: 'kpis',
-      id: 'tg-summary',
-      headline: `On cash, the platform costs TGSRTC about *${crRange(steadyNet(TG.A.opt), steadyNet(TG.A.cons))} a year net*`,
-      sources: src(TS.tgsrtc, TS.budget, TS.model),
-      metrics: [
-        { value: cr(pA.recommended.price, 2), label: 'quotation if Telangana is the first state (case A)', sub: `Range ${crRange(pA.floor.price, pA.upper.price, 2)} · ${inr(pA.hours)} hours`, draft: true },
-        { value: cr(pB.recommended.price, 2), label: 'quotation if the core is already built (case B)', sub: `Range ${crRange(pB.floor.price, pB.upper.price, 2)} · ${inr(pB.hours)} hours`, accent: 'teal', draft: true },
-        { value: cr(lic.priceCr), label: 'fixed annual licence (not per bus)', sub: `${cr(standaloneLicence.priceCr)} if no other state shares the core`, accent: 'sky', draft: true },
-        { value: cr(y5(base.adGross)), label: 'advertising forecast, Year 5 (gross)', sub: `Range ${crRange(y5(TG.A.cons.adGross), y5(TG.A.opt.adGross))} · TGSRTC receives 25%`, accent: 'marigold', draft: true },
-        { value: pct(verifyBE, 2), label: 'of the Mahalaxmi budget: the break-even test', sub: `Verified claims must improve by this share of ₹${inr(E.mahalaxmiBE.value)} Cr (BE 2026-27) to cover the net cost`, accent: 'rose', draft: true },
-        { value: inr(Math.round(y5(base.conductorHours) / 12 / 100) * 100), label: 'conductor-hours freed per day, Year 5 (estimate)', sub: 'Not measured on TGSRTC buses — pilot must confirm', accent: 'teal', draft: true },
-      ],
-      notes: `The honest headline: advertising and paper savings do not cover the licence. In the base case (case A) TGSRTC pays about ${cr(steadyNet(base))} a year more than it receives once the build is paid for. The platform is justified only if it produces operational value that TGSRTC can verify: more accurate Mahalakshmi claims (the break-even test is ${pct(verifyBE, 2)} of the ₹4,305 Cr budget estimate), conductor time, and one integrated passenger app. If those cannot be demonstrated in the pilot, TGSRTC should not proceed to statewide roll-out.`,
-    },
-    { kind: 'agenda', id: 'tg-agenda', headline: 'Nine questions TGSRTC *will ask*', notes: 'Each section opens with the question a TGSRTC department is likely to ask.' },
+// ── Slide 1 ─────────────────────────────────────────────────────────────────────────────
+const s1 = one('opening', '01', 'Proposal', {
+  kind: 'cover',
+  id: 'tg-1-title',
+  eyebrow: 'Proposal to the Government of Telangana & TGSRTC · December 2026',
+  title: 'Integrated Digital',
+  titleAccent: 'Public Transport Platform for Telangana',
+  subtitle: 'Vision: one connected service for every TGSRTC passenger — tickets, passes, live buses and verified free travel — built on TGSRTC’s existing digital services.',
+  meta: [
+    { label: 'Prepared for', value: 'TGSRTC & Transport Department' },
+    { label: 'TGSRTC scale (official)', value: `${inr(E.fleet.value)} buses · ${lakhs(E.passengers.value, 2)}/day` },
+    { label: 'Status', value: 'Proposal — forecasts, not approved prices' },
+    { label: 'Evidence', value: `${Object.keys(E).length} sourced inputs · ${Object.keys(TA).length} assumptions` },
   ],
-}
+  notes: `Value proposition in one line: integrate what TGSRTC already runs (MeeTicket, MeeSeva MeTicket, OPRS, UPI on i-TIMS, Gamyam) into one passenger service, add a trip-level record of Mahalakshmi journeys, and fund part of it through advertising and new pass sales. Scale figures are TGSRTC’s own: ${inr(E.fleet.value)} buses as on 31-10-2026 and ${lakhs(E.passengers.value, 2)} passengers a day (operational data up to October 2026). Every figure in this deck is official (TGSRTC or Government of Telangana), reported (attributed press figure), or a labelled assumption; the full register is docs/telangana-financial-evidence-register.md. Prices are our quotation, not an approved procurement price. Advertising and pass revenue are forecasts.`,
+})
 
-const q01: Section = {
-  id: 'q01',
-  num: '01',
-  title: 'TGSRTC today',
-  question: 'What does TGSRTC operate today, and what do its own published figures show?',
-  slides: [
-    {
-      kind: 'kpis',
-      id: 'tg-baseline',
-      headline: `TGSRTC: *${inr(E.fleet.value)} buses*, ${lakhs(E.passengers.value, 2)} passengers a day`,
-      intro: 'All six figures are from TGSRTC’s own website (operational data up to October 2026; provisional, not audited).',
-      sources: src(TS.tgsrtc),
-      metrics: [
-        { value: inr(E.fleet.value), label: 'buses (6,633 own + 3,588 hired)', sub: E.fleet.period, source: ev('fleet') },
-        { value: lakhs(E.passengers.value, 2), label: 'passengers per day', sub: E.passengers.period, accent: 'teal', source: ev('passengers') },
-        { value: `${E.occupancy.value}%`, label: 'occupancy ratio', sub: E.occupancy.period, source: ev('occupancy') },
-        { value: cr(E.dailyEarnings.value / 100, 2), label: 'average daily earnings', sub: `₹${E.dailyEarnings.value.toLocaleString('en-IN')} lakh · ${E.dailyEarnings.period}`, accent: 'marigold', source: ev('dailyEarnings') },
-        { value: `₹${E.gepk.value} vs ₹${E.cpk.value}`, label: 'earnings vs cost per km', sub: 'Apr–Oct 2026; cost per km was ₹64.32 a year earlier', accent: 'rose', source: ev('cpk') },
-        { value: crSigned(E.ytdLoss.value, 2), label: 'profit/loss, Apr–Oct 2026 (provisional)', sub: '−₹249.55 Cr in the same period of 2025', accent: 'rose', source: ev('ytdLoss') },
-      ],
-      notes: 'These are TGSRTC’s published operational indicators (website, “The Corporation”, October 2026). They are provisional monthly figures, not audited accounts. Press reports describe a ₹1,059.2 Cr surplus for FY 2025-26 (The Hans India, Aug 2026); that has not been reconciled with audited accounts and is not used in any calculation. Daily earnings: ₹2,089.13 lakh = ₹20.89 Cr.',
-    },
-    {
-      kind: 'table',
-      id: 'tg-existing',
-      headline: 'TGSRTC already sells *QR tickets, passes and UPI fares* digitally',
-      sources: src(TS.siasatMeeseva, TS.hansPass, TS.ttUpi, TS.gamyam),
-      columns: ['Existing service', 'What it does today', 'Gap we see', 'Our proposal'],
-      widths: [1.2, 2.2, 1.7, 1.4],
-      rows: [
-        { cells: ['MeeTicket app (Oct 2026)', `Dynamic-QR city tickets; ₹${E.weeklyPass.value} weekly pass; bus–Metro common pass (₹${inr(E.commonPass.value)}/30 days)`, 'Separate from tracking and reservations', 'Integrate (API), not replace'], source: ev('weeklyPass') },
-        { cells: ['MeeSeva MeTicket Mobile (Feb 2026)', `OPRS bookings (${inr(E.oprs.value)} services); 5 monthly passes (₹${inr(E.passOrdinary.value)}–₹5,000); T-24 (${inr(E.t24Daily.value)}/day)`, 'Run by MeeSeva; no live bus location', 'Integrate (API)'], source: ev('oprs') },
-        { cells: ['UPI on i-TIMS machines', `${cr(E.upi11m.value, 2)} collected in 11 months; ${lakhs(E.digitalTicketsMonth.value, 2)} digital tickets in June 2026`, 'Paper ticket still issued; no trip-level app record', 'Add QR scan on i-TIMS'], source: ev('upi11m') },
-        { cells: ['Gamyam tracking app', 'Live tracking (express & above, airport buses at launch); SOS', `Rated ${E.gamyamRating.value}/5; city ordinary coverage unclear`, 'Replace data source; keep or merge app'], source: ev('gamyamRating') },
-        { cells: ['Mahalakshmi zero-fare tickets', `${lakhs(E.womenPerDay.value, 0)}+ women a day; zero-fare tickets issued by conductors`, 'Claims based on ticket counts', 'Digital zero-fare QR (optional for passengers)'], source: ev('womenPerDay') },
-      ],
-      notes: 'We do not claim to introduce QR tickets, digital passes, a weekly pass, UPI payments or live tracking. TGSRTC already has them. What is missing is integration: tickets, passes, reservations and live location are in three separate apps run by different bodies, and free-travel claims are not recorded trip by trip in one auditable ledger. Our proposal integrates through APIs, which TGSRTC (and ESD/ITE&C for MeeSeva) must approve. T-24 tariff: ₹150 adults, ₹120 women and seniors, ₹100 children from 1 March 2026 (Telangana Today); an earlier report gives ₹130, so this requires confirmation from TGSRTC. A cut in the common pass to ₹4,000 from 8 November 2026 is reported but unconfirmed.',
-    },
+// ── Slide 2 ─────────────────────────────────────────────────────────────────────────────
+const s2 = one('q01', '02', 'Telangana transport landscape', {
+  kind: 'table',
+  id: 'tg-2-landscape',
+  headline: `TGSRTC carries *${lakhs(E.passengers.value, 2)} passengers a day* — its digital services are fragmented`,
+  sources: src(TS.tgsrtc, TS.hansPass, TS.siasatMeeseva, TS.ttUpi),
+  columns: ['Indicator', 'Figure', 'Date', 'Source'],
+  widths: [1.2, 2.6, 0.9, 1.1],
+  rows: [
+    { cells: ['Operational scale', `${inr(E.fleet.value)} buses (6,633 own, 3,588 hired); ${E.depots.value} depots`, '31-10-2026', 'TGSRTC (official)'], source: E.fleet.source },
+    { cells: ['Passenger demand', `${lakhs(E.passengers.value, 2)} passengers/day; occupancy ${E.occupancy.value}%`, 'Apr–Oct 2026', 'TGSRTC (official)'], source: E.passengers.source },
+    { cells: ['Existing digital services', `MeeTicket QR tickets, ₹${E.weeklyPass.value} weekly pass; MeeSeva MeTicket (OPRS, monthly passes, T-24); UPI ${cr(E.upi11m.value, 2)} in 11 months`, 'Feb–Oct 2026', 'TGSRTC via press (reported)'], source: E.upi11m.source },
+    { cells: ['Key challenge', `Cost ₹${E.cpk.value}/km vs earnings ₹${E.gepk.value}/km; ${crSigned(E.ytdLoss.value, 2)} Apr–Oct 2026`, 'Apr–Oct 2026', 'TGSRTC (official, provisional)'], highlight: true, source: E.cpk.source },
+    { cells: ['Digital opportunity', 'Tickets, passes, reservations and tracking sit in separate apps; free-travel claims are not recorded trip by trip', '2026', 'Our assessment'] },
   ],
-}
+  notes: `All operational figures are from TGSRTC’s website (“The Corporation”, operational data up to October 2026; provisional, not audited). Daily earnings average ₹${E.dailyEarnings.value.toLocaleString('en-IN')} lakh (= ${cr(E.dailyEarnings.value / 100, 2)}). Cost per km rose from ₹64.32 (Apr–Oct 2025) to ₹${E.cpk.value}; the cumulative result moved from −₹249.55 Cr to ${crSigned(E.ytdLoss.value, 2)}. Existing digital services: MeeTicket (launched Oct 2026 with the bus–Metro common pass: dynamic-QR tickets and a ₹${E.weeklyPass.value} weekly pass); MeeSeva MeTicket Mobile (Feb 2026: ${inr(E.oprs.value)} OPRS services, five monthly passes ₹${inr(E.passOrdinary.value)}–₹5,000, T-24 at ${inr(E.t24Daily.value)} tickets a day); UPI on i-TIMS machines (${cr(E.upi11m.value, 2)} over 11 months, ${lakhs(E.digitalTicketsMonth.value, 2)} digital tickets in June 2026); Gamyam tracking (rated ${E.gamyamRating.value}/5). These are reported in the press from TGSRTC statements. A FY 2025-26 surplus of ₹${inr(E.fy26Surplus.value)} Cr is reported in the press but not reconciled with audited accounts — ${confirm}.`,
+})
 
-const q02: Section = {
-  id: 'q02',
-  num: '02',
-  title: 'What we add',
-  question: 'What does the platform add that TGSRTC does not already have, and what access would it need?',
-  slides: [
-    {
-      kind: 'cards',
-      id: 'tg-adds',
-      headline: 'Four additions — each *subject to TGSRTC approval*',
-      intro: 'Integration, not duplication. Nothing here assumes API access or approval has been given.',
-      sources: src(TS.hansPass, TS.siasatMeeseva),
-      columns: 4,
-      cards: [
-        { icon: 'phone', tag: 'Integrate', title: 'One passenger app', body: 'MeeTicket tickets, MeeSeva passes and OPRS in one place, with live bus location from GPS feeds.' },
-        { icon: 'fileCheck', tag: 'Audit', title: 'Trip-level Mahalakshmi record', body: 'Optional digital zero-fare QR, scanned on board, giving a trip-by-trip ledger for reimbursement claims.', accent: 'rose' },
-        { icon: 'ticket', tag: 'Operations', title: 'QR scan on i-TIMS', body: 'Conductors validate app tickets and passes on existing i-TIMS machines where they can scan QR.', accent: 'teal' },
-        { icon: 'database', tag: 'Finance', title: 'Unified reconciliation', body: 'Nightly reconciliation of app, UPI and cash collections by depot and route.', accent: 'sky' },
-      ],
-      notes: `Whether existing i-TIMS machines can scan QR codes is unknown. If they cannot, one handheld validator per bus at ₹10,000 would cost about ${cr(validatorCr)} (outside every total in this deck). The digital zero-fare QR must remain optional: women must still be able to travel with the existing process.`,
-    },
-    {
-      kind: 'table',
-      id: 'tg-access',
-      headline: 'Seven integrations need *data access TGSRTC must grant*',
-      sources: src(TS.siasatMeeseva, TS.hansPass),
-      columns: ['System', 'Data needed', 'Access type', 'Approval from'],
-      widths: [1.3, 2.2, 1.2, 1.5],
-      rows: [
-        { cells: ['i-TIMS ticket machines', 'Ticket, pass and QR validation events; settlement', 'API / SDK on device', 'TGSRTC IT'] },
-        { cells: ['MeeSeva MeTicket Mobile', 'OPRS bookings, monthly passes, T-24', 'Partner API', 'TGSRTC + ESD (MeeSeva), ITE&C'] },
-        { cells: ['MeeTicket', 'QR tickets, weekly pass, common pass', 'Partner API', 'TGSRTC'] },
-        { cells: ['Bus GPS / AIS-140', 'Live location by bus and trip', 'Data feed', 'TGSRTC / vehicle tracking vendor'] },
-        { cells: ['Mahalakshmi eligibility', 'Eligibility status only (no Aadhaar storage)', 'Verification API', 'Transport Dept / TGSRTC'] },
-        { cells: ['HMRL common pass', 'Pass validity', 'Partner API', 'TGSRTC + Hyderabad Metro Rail'] },
-        { cells: ['Payment gateway', 'Payment confirmation and refunds', 'RBI-regulated aggregator', 'TGSRTC finance'] },
-      ],
-      notes: 'Integration hours in the pricing assume these interfaces exist and are documented. If any system has no API, effort and cost rise; that is part of the 15–20% delivery-risk allowance, but a missing interface could exceed it. Data ownership: TGSRTC owns all passenger, trip and financial data; the operator processes it under a data processing agreement.',
-    },
+// ── Slide 3 ─────────────────────────────────────────────────────────────────────────────
+const s3 = one('q02', '03', 'Platform & passenger benefits', {
+  kind: 'cards',
+  id: 'tg-3-platform',
+  headline: 'Five passenger benefits that *connect TGSRTC’s existing apps*',
+  intro: 'Integrates MeeTicket, MeeSeva, OPRS and i-TIMS through approved APIs.',
+  sources: src(TS.hansPass, TS.siasatMeeseva, TS.gigw),
+  columns: 5,
+  cards: [
+    { icon: 'ticket', tag: 'Faster', title: 'QR ticketing', body: 'Ticket in seconds; validated on i-TIMS.' },
+    { icon: 'card', tag: 'Passes', title: 'Weekly, monthly, annual', body: 'Existing passes; annual proposed for approval.', accent: 'teal' },
+    { icon: 'pin', tag: 'Information', title: 'Live buses', body: 'All buses tracked; arrivals and alerts.', accent: 'sky' },
+    { icon: 'rupee', tag: 'Payments', title: 'Digital payments', body: 'UPI and cards via TGSRTC’s gateway.', accent: 'marigold' },
+    { icon: 'users', tag: 'Access', title: 'Accessibility', body: 'Telugu, English, Urdu; GIGW 3.0.', accent: 'rose' },
   ],
-}
+  notes: `How it complements TGSRTC services: MeeTicket already issues dynamic-QR city tickets and the ₹${E.weeklyPass.value} weekly pass; MeeSeva MeTicket already handles OPRS bookings, five monthly passes and T-24; i-TIMS machines already take UPI. We do not duplicate these. The platform brings them into one passenger app through APIs that TGSRTC (and ESD/ITE&C for MeeSeva, HMRL for the common pass) must approve — no API access is assumed. New elements: live location for all buses from GPS feeds (replacing Gamyam’s data source), QR validation of app tickets on i-TIMS (if the machines can scan QR; otherwise handhelds costing up to ${cr(validatorCr)} would be needed, outside all totals), an optional digital zero-fare QR for Mahalakshmi passengers with a trip-level record, and an annual pass proposal that needs fare approval. Ticket time: a cash ticket takes about 20 seconds versus about 2 seconds to scan a QR (team estimate, not measured on TGSRTC buses). Accessibility follows GIGW 3.0 (WCAG 2.1 AA) and the RPwD Act 2016.`,
+})
 
-const q03: Section = {
-  id: 'q03',
-  num: '03',
-  title: 'Mahalakshmi',
-  question: 'What is the Mahalakshmi scheme’s financial position, stated without misrepresentation?',
-  slides: [
-    {
-      kind: 'kpis',
-      id: 'tg-mahalakshmi',
-      headline: `Mahalakshmi: *${(E.freeJourneys.value / 1e7).toFixed(0)} crore free tickets*, ₹${inr(E.mahalaxmiBE.value)} Cr budgeted`,
-      intro: 'Passenger savings, free journeys and budgeted reimbursement are different things. None of them is a TGSRTC loss.',
-      sources: src(TS.air, TS.budget),
-      metrics: [
-        { value: `${(E.freeJourneys.value / 1e7).toFixed(0)} crore`, label: 'zero-fare tickets issued', sub: `${E.freeJourneys.period} (TGSRTC)`, accent: 'rose', source: ev('freeJourneys') },
-        { value: `${lakhs(E.womenPerDay.value, 0)}+`, label: 'women travelling free per day', sub: 'TGSRTC, March 2026', source: ev('womenPerDay') },
-        { value: cr(E.mahalaxmiBE.value, 0), label: 'Mahalaxmi (RTC) budget estimate 2026-27', sub: 'Budget in Brief, p.15, Table 10 (official)', accent: 'marigold', source: ev('mahalaxmiBE') },
-        { value: cr(E.passengerSavings.value, 0), label: 'travel cost saved by women (cumulative)', sub: 'A benefit to passengers — not a loss to TGSRTC', accent: 'teal', source: ev('passengerSavings') },
-        { value: `₹${((E.mahalaxmiBE.value * 1e7) / (E.womenPerDay.value * 365)).toFixed(1)}`, label: 'budgeted reimbursement per free journey', sub: 'Derived: BE ÷ (35 lakh × 365); not an actual payment', accent: 'sky', draft: true },
-        { value: `${E.womenShare.value}%`, label: 'women’s share of passengers', sub: 'Up from 40% before the scheme (reported)', source: ev('womenShare') },
-      ],
-      notes: 'How to read this. Passenger savings (₹10,000 Cr) is what women did not have to pay; it is not money TGSRTC lost, because the state reimburses TGSRTC for zero-fare tickets. The budget estimate (₹4,305 Cr for 2026-27) is the reimbursement the state has provided for, not necessarily what has been paid. The per-journey figure is derived from the budget and the reported daily ridership (two different dates), so it is indicative only. Hans India reports 320 crore free journeys up to June 2026 (newspaper figure).',
-    },
-    {
-      kind: 'table',
-      id: 'tg-reimbursement',
-      headline: 'Reimbursement received and outstanding: *requires confirmation from TGSRTC*',
-      sources: src(TS.etv, TS.dcDues, TS.tgsrtc, TS.hansLoss),
-      columns: ['Item', 'Best available figure', 'Basis', 'Status'],
-      widths: [1.5, 2.2, 1.2, 1.2],
-      rows: [
-        { cells: ['Reimbursement entitlement (budget)', `₹${inr(E.mahalaxmiBE.value)} Cr (BE 2026-27); ₹4,305.49 Cr allocated 2025-26`, 'Official / reported', 'Verified (BE)'], source: ev('mahalaxmiBE') },
-        { cells: ['Monthly reimbursement', `₹${E.mahalaxmi2526.value} Cr per month (2025-26); other reports ~₹250 Cr`, 'Reported', confirm], source: ev('mahalaxmi2526') },
-        { cells: ['Reimbursement actually received', '“₹8,000 Cr assistance” to RTC (Chief Minister, May 2026)', 'Reported', confirm] },
-        { cells: ['Outstanding reimbursement', `~${E.duesMgmt.value}% paid (management) vs ~₹2,700 Cr pending (unions)`, 'Reported, conflicting', confirm], source: ev('duesMgmt') },
-        { cells: ['Effect on TGSRTC results', `FY 2025-26 surplus ₹${inr(E.fy26Surplus.value)} Cr (press); Apr–Oct 2026 loss ₹575.30 Cr (TGSRTC, provisional)`, 'Reported / official', 'Not attributed to the scheme'], source: ev('ytdLoss') },
-        { cells: ['Operating cost of higher ridership', `Cost per km ₹${E.cpk.value} vs ₹64.32 a year earlier`, 'Official', 'Cause not attributed'], source: ev('cpk') },
-      ],
-      notes: 'We do not describe Mahalakshmi as loss-making. The available evidence does not separate the scheme’s effect from fuel, wages, fleet expansion and fare changes. The platform’s relevance is narrower: a trip-level, tamper-evident record of zero-fare journeys can support full and timely reimbursement claims and reduce disputes. We do not claim a leakage rate; none is published.',
-    },
+// ── Slide 4 ─────────────────────────────────────────────────────────────────────────────
+const s4 = one('q03', '04', 'Advertising revenue', {
+  kind: 'table',
+  id: 'tg-4-advertising',
+  headline: `Advertising: *${crRange(y5(sc.cons.adGross), y5(sc.opt.adGross))} a year* by Year 5 (forecast)`,
+  intro: `In-app banners, sponsored placements, brand partnerships. Hyderabad is ${pct(y5(b.adHyd) / y5(b.adGross), 0)} (base). No tobacco, alcohol or gambling.`,
+  sources: src(TS.tgsrtc, TS.hansPass, TS.adCpm, TS.model),
+  columns: ['Year 5 (forecast)', 'Conservative', 'Base', 'Optimistic'],
+  widths: [2, 1, 1, 1],
+  rows: [
+    { cells: ['Peak monthly app users', ...SCNS.map((s) => people(Math.max(...sc[s].mauTotal)))], draft: true },
+    { cells: ['Ad impressions sold / month', ...SCNS.map((s) => lakhs(sc[s].soldImp.hyd[59] + sc[s].soldImp.tier2[59] + sc[s].soldImp.rural[59], 0))], draft: true },
+    { cells: ['Fill rate · Hyderabad eCPM', ...SCNS.map((s) => `${pct(tv('fill', s), 0)} · ₹${tv('ecpmHyd', s)}`)], draft: true },
+    { cells: ['Hyderabad (display + sponsorship)', ...SCNS.map((s) => cr(y5(sc[s].adHyd), 2))], highlight: true, draft: true },
+    { cells: ['Tier-2 cities, towns & sponsorship', ...SCNS.map((s) => cr(y5(sc[s].adRest), 2))], draft: true },
+    { cells: ['Total per month · per year', ...SCNS.map((s) => `${money(y5(sc[s].adGross) / 12)} · ${cr(y5(sc[s].adGross), 2)}`)], draft: true },
   ],
-}
+  footnote: `Revenue = impressions sold ÷ 1,000 × eCPM. Users, adoption and eCPM are assumptions: ${confirm.toLowerCase()}.`,
+  notes: `Method (base-case values; full formulas in the workbook). Riders = ${lakhs(E.passengers.value, 2)} trips ÷ 2. Eligible = riders with a smartphone and data: Hyderabad ${pct(tv('eligHyd'), 0)}, tier-2 ${pct(tv('eligTier2'), 0)}, towns ${pct(tv('eligRural'), 0)} (no state data could be read — ${confirm}). Active = eligible × peak adoption ${pct(tv('capHyd'), 0)}/${pct(tv('capTier2'), 0)}/${pct(tv('capRural'), 0)}, reached 36 months after each area launches (assumption — ${confirm}). Impressions: journey screens ${tv('otherImp')} a day for all users; ticket screens ${tv('ticketImp')} a day only for paying passengers — Mahalakshmi zero-fare tickets carry no ads. ${pct(tv('psaReserve'), 0)} of inventory is reserved free for government messages; fill ${pct(tv('fill'), 0)}. Only ${pct(tv('consent'), 0)} of users are assumed to consent to location-based ads under the DPDP Act; others see contextual ads at ${pct(tv('contextual'), 0)} of the price. eCPM: Hyderabad ₹${tv('ecpmHyd')}, tier-2 ₹${tv('ecpmTier2')}, towns ₹${tv('ecpmRural')} per 1,000 — assumptions; programmatic Indian banner eCPMs are roughly $0.10–1.50 (reported). Sponsorships (none secured): Hyderabad ${cr(tv('sponsorHyd'))} and rest ${cr(tv('sponsorRest'))} a year. Advertising is sold plus 18% GST (passed through, excluded). TGSRTC receives 25% of gross: ${cr(y5(b.deptShare), 2)} in Year 5 (base). Excluded categories: tobacco, alcohol (incl. surrogate), betting and gambling, real-money gaming, political, predatory lending.`,
+})
 
-const q04: Section = {
-  id: 'q04',
-  num: '04',
-  title: 'Advertising',
-  question: 'How much advertising revenue is realistic when it is built from first principles?',
-  slides: [
-    {
-      kind: 'process',
-      id: 'tg-ad-method',
-      headline: 'From passengers to rupees: *five steps, each disclosed*',
-      intro: 'Monthly revenue = monetised impressions ÷ 1,000 × effective CPM. Passengers are not users, and users are not impressions.',
-      sources: src(TS.tgsrtc, TS.hansPass, TS.dpdp, TS.adCpm),
-      steps: [
-        { icon: 'users', title: 'Riders', body: `${lakhs(E.passengers.value, 2)} trips/day ÷ 2 = ${lakhs(rd.riders.hyd + rd.riders.tier2 + rd.riders.rural, 1)} people (Hyderabad ${lakhs(rd.riders.hyd, 1)}).` },
-        { icon: 'phone', title: 'Eligible', body: `Smartphone + data: Hyderabad ${pct(tv('eligHyd'), 0)}, tier-2 ${pct(tv('eligTier2'), 0)}, rural ${pct(tv('eligRural'), 0)} (base; ${confirm.toLowerCase()}).` },
-        { icon: 'trending', title: 'Active', body: `Peak daily use by eligible riders after 36 months: ${pct(tv('capHyd'), 0)} / ${pct(tv('capTier2'), 0)} / ${pct(tv('capRural'), 0)}.` },
-        { icon: 'eye', title: 'Impressions', body: `Mahalakshmi ticket screens carry no ads (${pct(rd.zeroShare, 0)} of riders); ${pct(tv('psaReserve'), 0)} reserved for PSAs; ${pct(tv('fill'), 0)} fill.` },
-        { icon: 'rupee', title: 'Revenue', body: `eCPM ₹${tv('ecpmHyd')}/${tv('ecpmTier2')}/${tv('ecpmRural')}; only ${pct(tv('consent'), 0)} consent to location ads; less ${pct(tv('commission'), 0)} commission, ${pct(tv('adServing'), 0)} serving.` },
-      ],
-      metrics: [
-        { value: people(Math.max(...base.mauTotal)), label: 'peak monthly app users (base)', sub: `vs ${lakhs(E.passengers.value, 2)} passengers/day`, accent: 'marigold', draft: true },
-        { value: pct(rd.zeroShare, 0), label: 'ticket screens kept ad-free', sub: 'Mahalakshmi passengers', accent: 'rose', draft: true },
-        { value: pct(tv('consent'), 0), label: 'consent to location ads', sub: 'DPDP Act; others see contextual ads', accent: 'teal', draft: true },
-        { value: '25%', label: 'of gross ad revenue to TGSRTC', sub: 'Before commission and serving costs', draft: true },
-      ],
-      notes: `All values shown are the base case. Contextual (non-personal) ads are priced at ${pct(tv('contextual'), 0)} of location-based eCPM. Taxes: advertising is sold plus 18% GST, which is passed through and excluded from revenue. Journey and arrival screens carry ${tv('otherImp')} impressions per user per day; paying passengers’ ticket screens add ${tv('ticketImp')}. eCPM assumptions are not observed TGSRTC rates — no transit-app rate data was found; programmatic Indian banner eCPMs are roughly $0.10–1.50 and fell in 2025.`,
-    },
-    {
-      kind: 'table',
-      id: 'tg-ad-markets',
-      headline: `Hyderabad brings *${pct(y5(base.adHyd) / y5(base.adGross), 0)} of the ad forecast* (Year 5, base)`,
-      sources: src(TS.hansPass, TS.tgsrtc),
-      columns: ['Market', 'Riders/day → peak daily app users', 'eCPM (location · contextual)', 'Monthly, Year 5', 'Annual, Year 5'],
-      widths: [1.3, 1.6, 1.4, 1, 1],
-      rows: [
-        ...TIERS.map((t) => ({
-          cells: [TIER_NAME[t], `${lakhs((rd.riders as Record<string, number>)[t], 1)} → ${people(peakDau(t))}`, `₹${tv(t === 'hyd' ? 'ecpmHyd' : t === 'tier2' ? 'ecpmTier2' : 'ecpmRural')} · ₹${Math.round(tv(t === 'hyd' ? 'ecpmHyd' : t === 'tier2' ? 'ecpmTier2' : 'ecpmRural') * tv('contextual'))}`, money(tierY5(t) / 12), money(tierY5(t))],
-          highlight: t === 'hyd',
-          draft: true,
-        })),
-        { cells: ['Sponsorships (none secured)', `Hyderabad ${cr(tv('sponsorHyd'))}/yr; rest ${cr(tv('sponsorRest'))}/yr`, 'From 2nd operating year', money((y5(base.sponsorHyd) + y5(base.sponsorRest)) / 12), money(y5(base.sponsorHyd) + y5(base.sponsorRest))], draft: true },
-        { cells: ['Total gross (forecast)', '', '', money(y5(base.adGross) / 12), cr(y5(base.adGross), 2)], draft: true },
-      ],
-      footnote: `Case A, base. Hyderabad riders from TGSRTC’s statement of ~25 lakh daily city passengers (reported; ${confirm.toLowerCase()}).`,
-      notes: `Net to the operator after TGSRTC’s 25%, ${pct(tv('commission'), 0)} commission and ${pct(tv('adServing'), 0)} serving cost: ${cr(y5(base.adGross) * (1 - 0.25 - tv('commission') - tv('adServing')), 2)} in Year 5. TGSRTC’s 25% share: ${cr(y5(base.deptShare), 2)} in Year 5.`,
-    },
-    {
-      kind: 'chart',
-      id: 'tg-ad-scenarios',
-      headline: `Year-5 advertising: *${crRange(y5(TG.A.cons.adGross), y5(TG.A.opt.adGross))}* — a forecast, not secured revenue`,
-      intro: 'Conservative to optimistic; the marker is the base case (case A).',
-      sources: src(TS.model),
-      chart: {
-        type: 'range',
-        unit: '₹ Cr / year',
-        draft: true,
-        rows: [
-          { label: 'Hyderabad', low: y5(TG.A.cons.adHyd), base: y5(base.adHyd), high: y5(TG.A.opt.adHyd) },
-          { label: 'Rest of Telangana', low: y5(TG.A.cons.adRest), base: y5(base.adRest), high: y5(TG.A.opt.adRest) },
-          { label: 'Total gross advertising', low: y5(TG.A.cons.adGross), base: y5(base.adGross), high: y5(TG.A.opt.adGross) },
-          { label: 'TGSRTC’s 25% share', low: y5(TG.A.cons.deptShare), base: y5(base.deptShare), high: y5(TG.A.opt.deptShare) },
-        ],
-      },
-      takeaways: [
-        { value: money(y5(base.adGross) / 12), label: 'gross a month in Year 5 (base)', accent: 'marigold', draft: true },
-        { value: cr(sum(base.adGross)), label: 'gross over five years (base)', sub: `${cr(sum(TG.A.cons.adGross))} – ${cr(sum(TG.A.opt.adGross))}`, accent: 'teal', draft: true },
-        { value: cr(y5(base.deptShare), 2), label: `to TGSRTC in Year 5 (licence ${cr(lic.priceCr)})`, accent: 'rose', draft: true },
-      ],
-      notes: 'What moves the range: smartphone eligibility, adoption, consent, fill rate and eCPM. Advertising does not pay for the licence in any scenario. The forecast excludes tobacco, alcohol (incl. surrogate), betting and gambling, real-money gaming, political and predatory-lending advertising.',
-    },
+// ── Slide 5 ─────────────────────────────────────────────────────────────────────────────
+const s5 = one('q04', '05', 'Additional revenue', {
+  kind: 'table',
+  id: 'tg-5-additional',
+  headline: `New pass sales could add *${cr(y5(b.passIncr), 1)} a year* to TGSRTC fare revenue`,
+  intro: 'Pass revenue belongs to TGSRTC; only genuinely new sales are counted. No approved fare is changed.',
+  sources: src(TS.siasatMeeseva, TS.hansPass, TS.model),
+  columns: ['Opportunity', 'Pricing basis', 'Year-5 revenue', 'Status'],
+  widths: [1.3, 2.2, 1.2, 1.2],
+  rows: [
+    { cells: ['Weekly pass', `Existing ₹${E.weeklyPass.value} (MeeTicket)`, 'In pass total', 'Existing fare'], source: E.weeklyPass.source },
+    { cells: ['Monthly passes', `Existing ₹${inr(E.passOrdinary.value)}–₹5,000, five categories`, 'In pass total', 'Existing fares'], source: E.passOrdinary.source },
+    { cells: ['Annual pass', `Proposed ${tv('annualPassFactor')} × monthly = ₹${inr(E.passOrdinary.value * tv('annualPassFactor'))} (City Ordinary)`, 'In pass total', 'Needs fare approval'], draft: true },
+    { cells: ['New pass revenue (TGSRTC)', `${pct(tv('passUptake'), 0)} of paying users buy in-app; ${pct(tv('passIncremental'), 0)} is new`, `${cr(y5(b.passIncr), 2)} (${crRange(y5(TG.A.cons.passIncr), y5(TG.A.opt.passIncr))})`, confirm], highlight: true, draft: true },
+    { cells: ['Sponsorships', `Hyderabad ${cr(tv('sponsorHyd'))}, other cities ${cr(tv('sponsorRest'))} a year`, `${cr(y5(sponsor(b)), 2)} (in ads)`, 'None secured'], draft: true },
+    { cells: ['Commercial partnerships', 'Employer passes, bus–Metro pass, retail offers', 'Not quantified', 'To negotiate'] },
   ],
-}
+  notes: `Pricing methodology: existing fares are the anchor and are not changed — the ₹${E.weeklyPass.value} MeeTicket weekly pass and five monthly passes (City Ordinary ₹${inr(E.passOrdinary.value)}, Metro Express ₹1,600, Metro Deluxe ₹1,800, Green Metro Luxury AC ₹2,200, Pushpak AC ₹5,000; reported, Feb 2026). The annual pass is a proposal: ${tv('annualPassFactor')} × the monthly price (two months free), requiring a fare notification by the state (Motor Vehicles Act 1988, s.67). Revenue: app pass holders = monthly app users × share not travelling free × ${pct(tv('passUptake'), 0)} uptake (assumption); average pass value = City Ordinary ₹${inr(E.passOrdinary.value)} in Hyderabad, ×${tv('tier2PassFactor')} in tier-2 cities and ×${tv('ruralPassFactor')} in towns (assumptions). Year-5 app pass sales are ${cr(y5(b.passGross), 1)}, but most would otherwise be bought at counters, MeeSeva or MeeTicket, so only ${pct(tv('passIncremental'), 0)} (${cr(y5(b.passIncr), 2)}) is counted as new revenue to TGSRTC, less a ${pct(tv('pgRate'), 1)} payment-gateway cost. None of this is platform revenue. Commercial partnerships (employer-paid passes, bus–Metro integration with HMRL, retail offers) are opportunities only and carry no figure. No peak-hour fare change is proposed.`,
+})
 
-const q05: Section = {
-  id: 'q05',
-  num: '05',
-  title: 'Contract price',
-  question: 'How was the contract price calculated, and how certain is it?',
-  slides: [
-    {
-      kind: 'table',
-      id: 'tg-hours',
-      headline: `${inr(pA.hours)} hours if Telangana goes first; *${inr(pB.hours)} if the core exists*`,
-      intro: `Hours by work area. Integrations are weighted ×1.4–2.0 for complexity. Blended rate ₹${inr(blendedRate)}/hour (${teamHeads}-person team, fully loaded).`,
-      sources: src(TS.model),
-      columns: ['Work area', 'Case A hours', 'Case B hours', 'What is included'],
-      widths: [1.3, 0.8, 0.8, 2.6],
-      rows: [
-        { cells: ['Design & project management', inr(wbsArea(['Design', 'Manage'], 'A')), inr(wbsArea(['Design', 'Manage'], 'B')), 'Discovery, solution design, governance, reporting'], draft: true },
-        { cells: ['Build', inr(wbsArea(['Build'], 'A')), inr(wbsArea(['Build'], 'B')), 'Passenger app (Telugu/English/Urdu), ticketing & QR, Mahalakshmi QR, MIS, ad controls'], draft: true },
-        { cells: ['Integrations (weighted)', inr(wbsArea(['Integrate'], 'A')), inr(wbsArea(['Integrate'], 'B')), 'i-TIMS, MeeSeva, MeeTicket, OPRS, GPS, HMRL, payments, eligibility'], draft: true },
-        { cells: ['Assurance & deployment', inr(wbsArea(['Assure', 'Deploy'], 'A')), inr(wbsArea(['Assure', 'Deploy'], 'B')), 'Security & DPDP, QA & load testing, DevOps & DR, documentation'], draft: true },
-        { cells: ['Pilot support & hypercare', inr(wbsArea(['Support'], 'A')), inr(wbsArea(['Support'], 'B')), '3 months at half team'], draft: true },
-        { cells: ['Total', inr(pA.hours), inr(pB.hours), `≈ ${pA.months.toFixed(1)} / ${pB.months.toFixed(1)} team-months`], highlight: true, draft: true },
-      ],
-      notes: 'Team rates are planning assumptions (₹1.0–3.0 lakh per person per month, fully loaded) and must be checked against the developer’s payroll. Case B assumes the passenger app, ticketing and MIS were already built for another state, so most build work is reused, but every Telangana integration is new. The full work breakdown (19 packages) is in docs/telangana-financial-model.xlsx, Pricing sheet.',
-    },
-    {
-      kind: 'table',
-      id: 'tg-price',
-      headline: `Quotation range *${crRange(pA.floor.price, pA.upper.price, 2)}* (case A) — not an approved price`,
-      sources: src(TS.model),
-      columns: ['Price point', 'How it is built', 'Case A', 'Case B'],
-      widths: [1.2, 2.6, 0.8, 0.8],
-      rows: [
-        { cells: ['Direct cost', `Labour (hours × ₹${inr(blendedRate)}) + non-labour (cloud, audit, pilot devices, training of ${E.depots.value} depots)`, cr(pA.directCr, 2), cr(pB.directCr, 2)], draft: true },
-        { cells: ['Floor', '90% of hours, 10% risk, 5% warranty, 15% margin', cr(pA.floor.price, 2), cr(pB.floor.price, 2)], draft: true },
-        { cells: ['Minimum viable', 'All hours, 15% risk, 5% warranty, 15% margin', cr(pA.minimum.price, 2), cr(pB.minimum.price, 2)], draft: true },
-        { cells: ['Recommended quotation', 'All hours, 15% risk, 5% warranty, 25% margin', cr(pA.recommended.price, 2), cr(pB.recommended.price, 2)], highlight: true, draft: true },
-        { cells: ['Upper (scope uncertainty)', '120% of hours, 20% risk, 5% warranty, 25% margin', cr(pA.upper.price, 2), cr(pB.upper.price, 2)], draft: true },
-        { cells: ['Annual licence (fixed)', `Hosting, security, helpdesk, maintenance, ¼ shared core, +20%; ${cr(standaloneLicence.priceCr)} if standalone`, cr(lic.priceCr), cr(lic.priceCr)], draft: true },
-      ],
-      footnote: `Excludes GST and QR validator hardware (${cr(validatorCr)} if every bus needed one). Milestones: 20% on contract, 40% at core readiness, 40% at go-live.`,
-      notes: 'This is our quotation. It becomes a procurement price only after TGSRTC’s procurement process (tender or nomination as the rules allow). The licence includes maintenance, so there is no separate AMC and no per-bus fee. The 12-month warranty (defect liability) is inside the contract price.',
-    },
+// ── Slide 6 ─────────────────────────────────────────────────────────────────────────────
+const s6 = one('q05', '06', 'Mahalakshmi scheme', {
+  kind: 'kpis',
+  id: 'tg-6-mahalakshmi',
+  headline: 'Mahalakshmi: women’s savings are *not TGSRTC losses* — the state reimburses',
+  intro: 'Free bus travel for women since December 2023; the state reimburses TGSRTC for zero-fare tickets.',
+  sources: src(TS.air, TS.budget, TS.tgsrtc),
+  metrics: [
+    { value: `${lakhs(E.womenPerDay.value, 0)}+`, label: 'women travel free each day', sub: 'TGSRTC, March 2026', source: E.womenPerDay.source },
+    { value: cr(E.passengerSavings.value, 0), label: 'saved by women since launch', sub: 'Passenger benefit, not a loss', accent: 'teal', source: E.passengerSavings.source },
+    { value: cr(E.mahalaxmiBE.value, 0), label: 'reimbursement budget, 2026-27', sub: 'Budget in Brief, p.15 (official)', accent: 'marigold', source: E.mahalaxmiBE.source },
+    { value: crSigned(E.ytdLoss.value, 2), label: 'TGSRTC result, Apr–Oct 2026', sub: 'Provisional; scheme effect not separable', accent: 'rose', source: E.ytdLoss.source },
+    { value: cr(tgsrtcInflowY5(b), 2), label: 'platform inflow to TGSRTC, Year 5', sub: '25% ad share + new passes (base)', accent: 'sky', draft: true },
   ],
+  notes: `Mahalakshmi gives women in Telangana free travel on TGSRTC ordinary and express buses since 9 December 2023. TGSRTC reported (March 2026) more than ${(E.freeJourneys.value / 1e7).toFixed(0)} crore zero-fare tickets in about 28 months, more than ${lakhs(E.womenPerDay.value, 0)} women a day, and ₹${inr(E.passengerSavings.value)} Cr saved by women — that saving is the passengers’ benefit, not money TGSRTC lost, because the state reimburses TGSRTC for zero-fare tickets. Reimbursement: ₹${inr(E.mahalaxmiBE.value)} Cr budget estimate for 2026-27 (Budget in Brief, page 15, Table 10; official); ₹${E.mahalaxmi2526.value} Cr a month reported for 2025-26. Reimbursement actually received and outstanding: reports conflict (about ${E.duesMgmt.value}% paid per TGSRTC management; about ₹2,700 Cr pending per unions; “₹8,000 Cr assistance” per the Chief Minister, May 2026) — ${confirm}. Documented financial position: TGSRTC’s own provisional figures show ${crSigned(E.ytdLoss.value, 2)} for April–October 2026 (−₹249.55 Cr a year earlier); the press reports a FY 2025-26 surplus of ₹${inr(E.fy26Surplus.value)} Cr. The scheme’s effect cannot be separated from fuel, wages and fleet with the available data, so we do not call it loss-making. Contribution of new commercial revenue: in Year 5 (base) TGSRTC would receive ${cr(y5(b.deptShare), 2)} from its 25% advertising share and ${cr(y5(b.passIncr), 2)} of new pass revenue — about ${pct(tgsrtcInflowY5(b) / E.mahalaxmiBE.value, 2)} of the reimbursement budget. It supports sustainability at the margin; it does not replace reimbursement. A trip-level digital record of zero-fare journeys can support full and timely claims.`,
+})
+
+// ── Slide 7 ─────────────────────────────────────────────────────────────────────────────
+const row = (label: string, f: (r: typeof b) => number[], opts: { neg?: boolean; highlight?: boolean } = {}) => {
+  const sg = (x: number) => crSigned(opts.neg ? -x : x, 2)
+  return { cells: [label, ...SCNS.map((s) => sg(y5(f(sc[s])))), sg(y5(f(b)) / 12), sg(sum(f(b)))], highlight: opts.highlight, draft: true }
 }
-
-const yearRows = (r: typeof base) => [
-  { cells: ['Advertising, gross (forecast)', ...yearly(r.adGross).map((x) => crSigned(x, 2)), crSigned(sum(r.adGross), 2)], draft: true },
-  { cells: ['TGSRTC: 25% ad share', ...yearly(r.deptShare).map((x) => crSigned(x, 2)), crSigned(sum(r.deptShare), 2)], draft: true },
-  { cells: ['TGSRTC: implementation fees', ...yearly(r.implFee).map((x) => crSigned(-x, 2)), crSigned(-sum(r.implFee), 2)], draft: true },
-  { cells: ['TGSRTC: licence fees', ...yearly(r.licenceFee).map((x) => crSigned(-x, 2)), crSigned(-sum(r.licenceFee), 2)], draft: true },
-  { cells: ['TGSRTC net cash (incl. paper saving)', ...yearly(r.govNet).map((x) => crSigned(x, 2)), crSigned(sum(r.govNet), 2)], highlight: true, draft: true },
-  { cells: ['Operator net cash', ...yearly(r.opNet).map((x) => crSigned(x, 2)), crSigned(sum(r.opNet), 2)], draft: true },
-]
-
-const q06: Section = {
-  id: 'q06',
-  num: '06',
-  title: 'Five-year model',
-  question: 'What are the five-year cash flows for TGSRTC and for the operator?',
-  slides: [
-    {
-      kind: 'table',
-      id: 'tg-cash-a',
-      headline: `TGSRTC pays *${crSigned(sum(base.govNet))}* net over five years (case A, base)`,
-      intro: 'Annual totals are sums of the monthly model. ₹ crore. Operational savings are not cash and are excluded.',
-      sources: src(TS.model),
-      columns: ['Line', ...Y, '5-year'],
-      widths: [1.9, 0.8, 0.8, 0.8, 0.8, 0.8, 0.9],
-      rows: yearRows(base),
-      notes: `Monthly totals are checked against annual totals automatically (Checks sheet). Operator break-even: month ${breakEvenMonth(base.opCum) ?? '—'}. TGSRTC does not break even within 60 months in any scenario on a cash basis (${SCNS.map((s) => `${SCN_NAME[s]}: ${crSigned(sum(TG.A[s].govNet))}`).join('; ')}). Case B (core already built): ${SCNS.map((s) => `${SCN_NAME[s]} ${crSigned(sum(TG.B[s].govNet))}`).join('; ')}.`,
-    },
-    {
-      kind: 'table',
-      id: 'tg-scenarios',
-      headline: 'Every scenario leaves TGSRTC *net-negative on cash* — the value must be operational',
-      sources: src(TS.model, TS.budget),
-      columns: ['Measure', 'Conservative', 'Base case', 'Optimistic'],
-      widths: [2.4, 1, 1, 1],
-      rows: [
-        { cells: ['Advertising, gross, 5 years', ...SCNS.map((s) => cr(sum(TG.A[s].adGross)))], draft: true },
-        { cells: ['Peak monthly app users', ...SCNS.map((s) => people(Math.max(...TG.A[s].mauTotal)))], draft: true },
-        { cells: ['TGSRTC net, 5 years — case A', ...SCNS.map((s) => crSigned(sum(TG.A[s].govNet)))], highlight: true, draft: true },
-        { cells: ['TGSRTC net, 5 years — case B', ...SCNS.map((s) => crSigned(sum(TG.B[s].govNet)))], draft: true },
-        { cells: ['TGSRTC net cost a year, Years 3–5 (case A)', ...SCNS.map((s) => cr(steadyNet(TG.A[s])))], draft: true },
-        { cells: ['…as a share of the Mahalaxmi budget', ...SCNS.map((s) => pct(steadyNet(TG.A[s]) / E.mahalaxmiBE.value, 3))], draft: true },
-      ],
-      notes: 'Reading the last row: if trip-level digital records improve the accuracy of Mahalakshmi claims, or reduce disputed amounts, by this share of the ₹4,305 Cr budget estimate, the platform pays for itself in cash. This is a break-even threshold, not a forecast saving. No pass revenue is credited to the platform, because TGSRTC already sells digital passes.',
-    },
+const s7 = one('q06', '07', 'Consolidated financial model', {
+  kind: 'table',
+  id: 'tg-7-model',
+  headline: `TGSRTC net *${crSigned(sum(b.govNet), 1)} over five years* (base forecast)`,
+  sources: src(TS.model, TS.tgsrtc, TS.budget),
+  columns: ['₹ crore (forecast)', 'Cons. Y5', 'Base Y5', 'Opt. Y5', 'Base / month', 'Base 5-yr'],
+  widths: [2.3, 0.8, 0.8, 0.8, 0.9, 0.9],
+  rows: [
+    row('Advertising (display)', display),
+    row('Other revenue: sponsorships', sponsor),
+    row('→ 25% of advertising to TGSRTC (baseline)', (r) => r.deptShare),
+    row('Pass revenue, new, net of gateway (to TGSRTC)', (r) => r.passIncr.map((x, i) => x - r.passPg[i])),
+    row('Paper-ticket saving (to TGSRTC)', (r) => r.paper),
+    row('Implementation fee (one-time, case A)', (r) => r.implFee),
+    row('Annual licence (fixed, not per bus)', (r) => r.licenceFee),
+    row('Infrastructure costs', infra, { neg: true }),
+    row('Maintenance & operating costs', opsCost, { neg: true }),
+    row('Operator surplus / (deficit)', (r) => r.opNet, { highlight: true }),
+    row('TGSRTC net position', (r) => r.govNet, { highlight: true }),
   ],
-}
+  notes: `Year 5 = the fifth year after contract award. All figures are forecasts, not guaranteed revenue. Operator five-year surplus (base): ${crSigned(sum(b.opNet), 1)}. How to read the table. Operator surplus = implementation fee + licence + 75% of advertising − build cost − infrastructure − maintenance & operating costs (including 15% ad commission and 3% ad serving). TGSRTC net = 25% of advertising + new pass revenue − payment-gateway cost + paper saving − implementation fee − licence. Fees appear on both sides and cancel in a combined view, so nothing is double-counted. The 25% is the baseline carried unchanged from the original proposal: 25% of gross advertising revenue (display + sponsorship) goes to the transport department. Infrastructure = cloud, database, CDN, maps, SMS and GPS telemetry (₹${tv('cloud')}, ₹${tv('maps')}, ₹${tv('sms')} per monthly user per month; ₹${tv('telemetry')} per bus per month). Maintenance & operating = helpdesk ${cr(tv('support'))} a year, Telangana’s ${pct(tv('coreShare'), 0)} share of the shared maintenance, security and compliance team, and ad sales costs. The one-time build cost of ${cr(pA.directCr, 2)} falls in Year 1 and is included in the operator’s five-year total. Operator break-even: month ${breakEvenMonth(b.opCum) ?? '—'}. TGSRTC turns cumulatively positive from month ${breakEvenMonth(b.govCum) ?? '— (not within 60 months)'} in the base case; conservative five-year TGSRTC net is ${crSigned(sum(TG.A.cons.govNet), 1)}, optimistic ${crSigned(sum(TG.A.opt.govNet), 1)}. Case B (core already built for another state): base five-year TGSRTC net ${crSigned(sum(TG.B.base.govNet), 1)}. Every value is a formula in docs/telangana-financial-model.xlsx and is re-computed independently by scripts/validate_telangana.py.`,
+})
 
-const q07: Section = {
-  id: 'q07',
-  num: '07',
-  title: 'Compliance & approvals',
-  question: 'Which approvals, laws and standards apply, and what is assumed?',
-  slides: [
-    {
-      kind: 'table',
-      id: 'tg-compliance-1',
-      headline: 'Procurement, data and security: *nothing is assumed approved*',
-      sources: src(TS.dpdp),
-      columns: ['Area', 'Requirement', 'Our position'],
-      widths: [1.1, 2.4, 2.2],
-      rows: [
-        { cells: ['Procurement', 'Telangana procurement rules; e-procurement or nomination where permitted', 'Prices are a quotation until procured; we will bid through the route TGSRTC chooses'] },
-        { cells: ['Data protection', 'Digital Personal Data Protection Act 2023; DPDP Rules 2025 (core duties apply from about May 2027)', 'Consent for location ads; notices; breach reporting; data minimisation; no sale of data'] },
-        { cells: ['Cybersecurity', 'CERT-In empanelled audit; CERT-In incident-reporting directions', 'Audit before go-live and yearly; included in price and licence'] },
-        { cells: ['Ownership', 'Public data and records', 'TGSRTC owns all data; source-code escrow; exit and transition clause'] },
-        { cells: ['Accessibility', 'GIGW 3.0 (WCAG 2.1 AA); Rights of Persons with Disabilities Act 2016', 'Built into the passenger app; Telugu, English, Urdu'] },
-      ],
-      notes: 'Dates for the DPDP Rules follow the November 2025 notification (18-month transition for most obligations); confirm against the gazette before contracting.',
-    },
-    {
-      kind: 'table',
-      id: 'tg-compliance-2',
-      headline: 'Fares, advertising and payments need *TGSRTC and government decisions*',
-      sources: src(TS.mvAct),
-      columns: ['Area', 'Requirement', 'Our position'],
-      widths: [1.1, 2.4, 2.2],
-      rows: [
-        { cells: ['Fares', 'State government directs stage-carriage fares (Motor Vehicles Act 1988, s.67)', 'No fare change proposed; peak-hour pricing is not modelled and needs policy and regulatory approval'] },
-        { cells: ['Advertising', 'TGSRTC approval of an ad policy and of advertising in its app', 'Prohibited: tobacco, alcohol, betting, gambling, political, predatory lending; 10% free PSAs'] },
-        { cells: ['Payments', 'RBI-regulated payment aggregator; UPI rules', 'Use TGSRTC’s existing gateway or an RBI-authorised aggregator'] },
-        { cells: ['Integration permissions', 'TGSRTC, ESD/ITE&C (MeeSeva), HMRL', 'Pricing assumes documented APIs; changes go through change control'] },
-      ],
-      notes: 'Peak-hour fare increases cannot be introduced by TGSRTC or the operator without the necessary policy and regulatory approvals, and none are proposed or included in any figure.',
-    },
+// ── Slide 8 ─────────────────────────────────────────────────────────────────────────────
+const s8 = one('q07', '08', 'Development contract', {
+  kind: 'table',
+  id: 'tg-8-contract',
+  headline: `Recommended implementation fee *${cr(pA.recommended.price, 2)}*; minimum ${cr(pA.minimum.price, 2)}`,
+  intro: `Deliverables: passenger app, QR validation, Mahalakshmi digital record, MIS, seven integrations, training for ${E.depots.value} depots, 12-month warranty. No per-bus fee.`,
+  sources: src(TS.model),
+  columns: ['Item', 'How it is calculated', '₹ Cr (excl. GST)'],
+  widths: [1.6, 2.8, 0.9],
+  rows: [
+    { cells: ['Development cost', `${inr(pA.hours)} hours × ₹${inr(blendedRate)}/hour + ${cr(pA.nonLabourCr, 2)} non-labour`, cr(pA.directCr, 2)], draft: true },
+    { cells: ['Minimum price', 'Cost + 15% delivery risk + 5% warranty + 15% margin', cr(pA.minimum.price, 2)], draft: true },
+    { cells: ['Recommended implementation fee', `Same with 25% margin; range ${crRange(pA.floor.price, pA.upper.price, 2)}`, cr(pA.recommended.price, 2)], highlight: true, draft: true },
+    { cells: ['If the core is already built elsewhere', `${inr(pB.hours)} hours; Telangana integrations in full`, cr(pB.recommended.price, 2)], draft: true },
+    { cells: ['Annual licence', 'Hosting, security, helpdesk, maintenance, upgrades + 20%', `${cr(lic.priceCr)} / year`], draft: true },
+    { cells: ['Optional support beyond licence', `Rate card ₹${inr(optionalRate)}/hour (blended rate + 25%)`, 'On request'], draft: true },
   ],
-}
+  notes: `Development cost is calculated, not chosen: a 19-package work breakdown (design, build, seven integrations weighted ×1.4–2.0 for complexity, security and DPDP compliance, QA and load testing, DevOps, documentation, project management, and three months of pilot support) totals ${inr(pA.hours)} hours if Telangana is the first state. The blended rate of ₹${inr(blendedRate)}/hour is the 21-person team’s fully loaded monthly cost divided by 160 productive hours per person; team rates are planning assumptions to be checked against the developer’s payroll. Non-labour (${cr(pA.nonLabourCr, 2)}): cloud for build and pilot, CERT-In empanelled audit, payment/SMS/maps set-up, 300 pilot validators, training for ${E.depots.value} depots at ₹20,000 each, PMO and legal. Price points: floor ${cr(pA.floor.price, 2)} (90% of hours, 10% risk), minimum ${cr(pA.minimum.price, 2)}, recommended ${cr(pA.recommended.price, 2)}, upper ${cr(pA.upper.price, 2)} (120% of hours, 20% risk). Milestones: 20% on contract, 40% at core readiness, 40% at go-live. The licence (${cr(lic.priceCr)} a year, 5% annual escalation) is cost-based and replaces any AMC; ${cr(licence(1).priceCr)} if no other state shares the core. The per-bus SaaS model has been removed completely. Optional support (extra depots, on-site staff, new features) is billed at the rate card. Excludes GST and QR validator hardware (up to ${cr(validatorCr)} if i-TIMS machines cannot scan QR — ${confirm}). This is a quotation, not an approved procurement price.`,
+})
 
-const q08: Section = {
-  id: 'q08',
-  num: '08',
-  title: 'Confirmations & risks',
-  question: 'What must TGSRTC confirm before any figure is relied on, and what could go wrong?',
-  slides: [
-    {
-      kind: 'table',
-      id: 'tg-confirm',
-      headline: 'Six inputs *require confirmation from TGSRTC*',
-      sources: src(TS.hansPass, TS.dcDues, TS.cams),
-      columns: ['Input', 'What we used', 'Why it matters'],
-      widths: [1.4, 2.2, 2.2],
-      rows: [
-        { cells: ['Hyderabad daily passengers', `~${lakhs(E.hydPassengers.value, 0)} (reported launch statement)`, 'Drives most of the ad forecast'] },
-        { cells: ['Smartphone access by area', `${pct(tv('eligHyd'), 0)} / ${pct(tv('eligTier2'), 0)} / ${pct(tv('eligRural'), 0)} (assumption)`, 'Caps every user figure'] },
-        { cells: ['Mahalakshmi reimbursement received & due', 'Conflicting reports', 'Context for the verification case'] },
-        { cells: ['Audited annual accounts', 'Not available; provisional monthly data used', 'Finance slides rely on provisional figures'] },
-        { cells: ['QR capability of i-TIMS machines', 'Unknown', `Up to ${cr(validatorCr)} of hardware outside all totals`] },
-        { cells: ['API availability (MeeSeva, MeeTicket, i-TIMS, GPS)', 'Assumed documented', 'Integration hours and risk'] },
-      ],
-      notes: 'The full list, with register IDs, is in docs/telangana-financial-evidence-register.md, section 4.',
-    },
-    {
-      kind: 'table',
-      id: 'tg-risks',
-      headline: 'Six risks, *each with a control*',
-      sources: src(TS.model),
-      columns: ['Risk', 'Effect', 'Control'],
-      widths: [1.4, 2, 2.4],
-      rows: [
-        { cells: ['Low adoption (competes with MeeTicket)', `Conservative ads only ${cr(y5(TG.A.cons.adGross))} in Year 5`, 'Integrate rather than compete; go/no-go after pilot'] },
-        { cells: ['Ad demand or prices below plan', 'TGSRTC share smaller', 'Licence does not depend on ads; direct sales in Hyderabad'] },
-        { cells: ['APIs unavailable or late', 'Cost and time overrun', 'Discovery phase confirms interfaces before build price is fixed'] },
-        { cells: ['Data breach', 'DPDP liability, loss of trust', 'Data minimisation, CERT-In audit, India-only hosting'] },
-        { cells: ['Benefits not demonstrated', 'Net cost without return', 'Pilot KPIs: boarding time, claim accuracy, adoption'] },
-        { cells: ['Vendor lock-in', 'TGSRTC cannot switch', 'Escrow, open data export, exit clause'] },
-      ],
-      notes: 'Recommended safeguard: a paid pilot on a limited set of Hyderabad and district routes, with agreed measurements, before any statewide commitment.',
-    },
+// ── Slide 9 ─────────────────────────────────────────────────────────────────────────────
+const tier2Launch = 13 + tv('tier2Offset')
+const ruralLaunch = 13 + tv('ruralOffset')
+const s9 = one('q08', '09', 'Implementation & scalability', {
+  kind: 'timeline',
+  id: 'tg-9-roadmap',
+  headline: 'Pilot first, then *Hyderabad, other cities, statewide*',
+  months: 36,
+  sources: src(TS.model, TS.tgsrtc),
+  phases: [
+    { name: '1. Build & initial pilot', start: 0, end: 12, detail: 'Integrations; pilot on selected routes', cost: cr(pA.recommended.price, 2), accent: 'marigold', draft: true },
+    { name: '2. Hyderabad roll-out', start: 12, end: tier2Launch - 1, detail: `City services, ~${lakhs(E.hydPassengers.value, 0)} trips/day`, cost: `${cr(lic.priceCr)}/yr`, accent: 'teal', draft: true },
+    { name: '3. Other Telangana cities', start: tier2Launch - 1, end: ruralLaunch - 1, detail: 'Warangal, Karimnagar, Nizamabad, Khammam', accent: 'sky', draft: true },
+    { name: '4. Wider TGSRTC integration', start: ruralLaunch - 1, end: 36, detail: 'District services, OPRS, HMRL pass', accent: 'rose', draft: true },
   ],
-}
-
-const q09: Section = {
-  id: 'q09',
-  num: '09',
-  title: 'Implementation',
-  question: 'What is the timeline from contract to statewide service, and where are the decision points?',
-  slides: [
-    {
-      kind: 'timeline',
-      id: 'tg-timeline',
-      headline: 'Pilot results decide *statewide roll-out* (case A)',
-      months: 24,
-      sources: src(TS.model),
-      phases: [
-        { name: 'Discovery & API confirmation', start: 0, end: 2, detail: 'Confirm interfaces, data access, ad policy, DPDP design', accent: 'sky', draft: true },
-        { name: 'Core build', start: 2, end: 9, detail: 'App, QR validation, Mahalakshmi QR, MIS, integrations', cost: `${cr(pA.recommended.price * 0.6, 2)} by M9`, accent: 'marigold', draft: true },
-        { name: 'Pilot (selected routes)', start: 9, end: 12, detail: 'Measure boarding time, adoption, claim records', accent: 'marigold', draft: true },
-        { name: 'Go / no-go decision', start: 12, end: 13, detail: 'TGSRTC reviews pilot KPIs', accent: 'rose', draft: true },
-        { name: 'Statewide roll-out', start: 13, end: 18, detail: `${inr(E.depots.value)} depots, training, helpdesk`, cost: `${cr(pA.recommended.price * 0.4, 2)} at go-live`, accent: 'teal', draft: true },
-        { name: 'Adoption ramp & licence', start: 13, end: 24, detail: 'Peak adoption assumed at month 48', cost: `${cr(lic.priceCr)}/yr`, accent: 'teal', draft: true },
-      ],
-      milestones: [
-        { at: 2, label: 'Interfaces confirmed' },
-        { at: 9, label: 'Core ready' },
-        { at: 12, label: 'Pilot report' },
-        { at: 13, label: 'Go-live' },
-      ],
-      notes: 'Month 1 is contract award. Pre-contract procurement time is not shown. In case B (core already built) go-live is month 10.',
-    },
+  milestones: [
+    { at: 12, label: 'Go / no-go' },
+    { at: tier2Launch, label: 'Cities live' },
+    { at: ruralLaunch, label: 'Statewide' },
   ],
-}
+  notes: `Month 1 is contract award (procurement time before it is not shown). Phase 1 (months 1–12): discovery and API confirmation, core build, integrations with i-TIMS, MeeSeva MeTicket, MeeTicket, OPRS, GPS feeds, HMRL and the payment gateway, then a pilot on selected routes measuring boarding time, adoption and claim records; TGSRTC decides go/no-go at month 12. Phase 2: Hyderabad from month 13. Phase 3: tier-2 cities from month ${tier2Launch}. Phase 4: district and rural services from month ${ruralLaunch}. Adoption is assumed to ramp over 36 months in each area. Technical requirements: documented APIs and data access (not assumed), i-TIMS QR capability (${confirm}), MeitY-empanelled Indian cloud, CERT-In audit, DPDP Act compliance, DLT-registered SMS. Scalability: sized for ${inr(E.fleet.value)} buses and ${lakhs(E.passengers.value, 2)} daily trips; auto-scaling cloud with load testing before each phase; Telangana runs as one tenant with depots, routes and passes configured in admin, not code.`,
+})
 
-const closing: Section = {
-  id: 'closing',
-  num: '',
-  title: 'Decisions',
-  question: '',
-  slides: [
-    {
-      kind: 'closing',
-      id: 'tg-closing',
-      eyebrow: 'Decisions requested',
-      headline: 'Three decisions to *start a pilot*',
-      asks: [
-        { title: 'Confirm the six open inputs', detail: 'Hyderabad ridership, smartphone access, reimbursement status, accounts, i-TIMS QR capability, API availability' },
-        { title: 'Approve a discovery phase and pilot', detail: 'Paid discovery confirms interfaces before the build price is fixed' },
-        { title: 'Nominate owners for data access', detail: 'TGSRTC IT, MeeSeva (ESD/ITE&C), HMRL for the common pass' },
-      ],
-      contact: [
-        { label: 'Executive Lead', value: 'Lokesh · TransitOS Strategy' },
-        { label: 'Platform Architecture', value: 'Saad · Systems Engineering' },
-        { label: 'Email', value: 'leadership@transitos.in' },
-        { label: 'Status', value: 'Proposal · December 2026 · forecasts, not guarantees' },
-      ],
-      notes: 'Close on decisions TGSRTC can take now, none of which commits it to statewide spend.',
-    },
+// ── Slide 10 ────────────────────────────────────────────────────────────────────────────
+const s10 = one('closing', '10', 'Partnership & next steps', {
+  kind: 'closing',
+  id: 'tg-10-conclusion',
+  eyebrow: 'Government partnership',
+  headline: 'Pilot first, *scale on evidence*',
+  asks: [
+    { title: 'Revenue potential', detail: `${cr(y5(b.adGross), 1)} ads and ${cr(y5(b.passIncr), 1)} new passes a year by Year 5 (base forecast).` },
+    { title: 'Passengers & operations', detail: 'One app for tickets, passes, live buses; faster boarding.' },
+    { title: 'Financial sustainability', detail: `TGSRTC net ${crSigned(sum(b.govNet), 1)} over five years (base); fixed licence, no per-bus fee.` },
+    { title: 'Next steps', detail: 'Confirm open inputs; approve a paid pilot; name data owners.' },
   ],
-}
+  contact: [
+    { label: 'Executive Lead', value: 'Lokesh · TransitOS Strategy' },
+    { label: 'Platform Architecture', value: 'Saad · Systems Engineering' },
+    { label: 'Email', value: 'leadership@transitos.in' },
+    { label: 'Status', value: 'Proposal · December 2026' },
+  ],
+  notes: `Closing statement: we propose a measured partnership — a paid pilot with agreed measurements before any statewide commitment. Summary (base case, forecasts): advertising ${cr(y5(b.adGross), 2)} gross in Year 5 (range ${crRange(y5(TG.A.cons.adGross), y5(TG.A.opt.adGross))}); new pass revenue to TGSRTC ${cr(y5(b.passIncr), 2)} (range ${crRange(y5(TG.A.cons.passIncr), y5(TG.A.opt.passIncr))}); TGSRTC five-year net ${crSigned(sum(b.govNet), 1)} (conservative ${crSigned(sum(TG.A.cons.govNet), 1)}, optimistic ${crSigned(sum(TG.A.opt.govNet), 1)}). Operational improvement: about ${inr(Math.round(y5(b.conductorHours) / 12 / 100) * 100)} conductor-hours a day could be freed by Year 5 if digital tickets replace cash tickets (estimate, to be measured in the pilot). Requested partnership: (1) confirm the open inputs — Hyderabad ridership, smartphone access, Mahalakshmi reimbursement status, audited accounts, i-TIMS QR capability, API availability; (2) approve a paid discovery phase and pilot; (3) nominate owners for data access at TGSRTC IT, MeeSeva (ESD/ITE&C) and HMRL.`,
+})
 
-export const telanganaSections: Section[] = [opening, q01, q02, q03, q04, q05, q06, q07, q08, q09, closing]
+export const telanganaSections: Section[] = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]

@@ -28,7 +28,7 @@ export type DeckSlide = SlideSpec & { section: SectionId; sectionNum: string; se
 
 /** Flattened slide list. Question sections get an automatic divider slide first. */
 export const slides: DeckSlide[] = sections.flatMap((sec) => {
-  const divider: SlideSpec[] = sec.id.startsWith('q')
+  const divider: SlideSpec[] = sec.id.startsWith('q') && sec.divider !== false
     ? [{ kind: 'divider', id: `${sec.id}-divider`, num: sec.num, title: sec.title, question: sec.question }]
     : []
   return [...divider, ...sec.slides].map((s) => ({ ...s, section: sec.id, sectionNum: sec.num, sectionTitle: sec.title }))

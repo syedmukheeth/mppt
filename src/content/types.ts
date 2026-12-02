@@ -194,4 +194,6 @@ export type Section = {
   /** The client's question, shortened only if it would not fit — keep intent. */
   question: string
   slides: SlideSpec[]
+  /** false = no automatic divider slide (fixed-length decks such as the 10-slide Telangana edition) */
+  divider?: boolean
 }

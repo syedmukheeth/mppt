@@ -275,14 +275,21 @@ def M(key, c):
 zero = f"({A('womenPerDay')}/{A('passengers')})"
 line("m", "Month", "", lambda c, j: j + 1, NUM)
 line("op", "Operating month (0 = before go-live)", "", lambda c, j: f"=IF({M('m',c)}>={A('goLive')},{M('m',c)}-{A('goLive')}+1,0)", NUM)
-line("ramp", "Adoption ramp", "ratio", lambda c, j: f"=IF({M('op',c)}=0,0,MIN(1,{M('op',c)}/{A('rampMonths')}))", PCT)
+for t, off in [("hyd", None), ("tier2", "tier2Offset"), ("rural", "ruralOffset")]:
+    launch = A('goLive') if off is None else f"({A('goLive')}+{A(off)})"
+    line(f"ramp_{t}", f"Adoption ramp — {t} (phased launch)", "ratio", lambda c, j, launch=launch: f"=IF({M('op',c)}=0,0,MIN(1,MAX(0,{M('m',c)}-{launch}+1)/{A('rampMonths')}))", PCT)
 for t, eg, cp, ec in [("hyd", "eligHyd", "capHyd", "ecpmHyd"), ("tier2", "eligTier2", "capTier2", "ecpmTier2"), ("rural", "eligRural", "capRural", "ecpmRural")]:
-    line(f"dau_{t}", f"Daily active users — {t}", "users", lambda c, j, t=t, eg=eg, cp=cp: f"={riders[t]}*{A(eg)}*{A(cp)}*{A('adoptMult')}*{M('ramp',c)}", NUM)
+    line(f"dau_{t}", f"Daily active users — {t}", "users", lambda c, j, t=t, eg=eg, cp=cp: f"={riders[t]}*{A(eg)}*{A(cp)}*{A('adoptMult')}*{M('ramp_'+t,c)}", NUM)
     line(f"mau_{t}", f"Monthly active users — {t}", "users", lambda c, j, t=t: f"={M('dau_'+t,c)}/{A('dauToMau')}", NUM)
     line(f"sold_{t}", f"Sold impressions — {t}", "impressions", lambda c, j, t=t: f"={M('dau_'+t,c)}*({A('ticketImp')}*(1-{zero})+{A('otherImp')})*{A('daysPerMonth')}*(1-{A('psaReserve')})*{A('fill')}", NUM)
     line(f"disp_{t}", f"Display ad revenue — {t}", "₹ Cr", lambda c, j, t=t, ec=ec: f"={M('sold_'+t,c)}/1000*{A(ec)}*({A('consent')}+(1-{A('consent')})*{A('contextual')})/10000000")
+    pf = "1" if t == "hyd" else A("tier2PassFactor") if t == "tier2" else A("ruralPassFactor")
+    line(f"pass_{t}", f"App pass sales (gross, TGSRTC fare revenue) — {t}", "₹ Cr", lambda c, j, t=t, pf=pf: f"={M('mau_'+t,c)}*(1-{zero})*{A('passUptake')}*{A('passOrdinary')}*{pf}/10000000")
 line("spH", "Sponsorship — Hyderabad", "₹ Cr", lambda c, j: f"=IF({M('op',c)}>=13,{A('sponsorHyd')}/12,0)")
-line("spR", "Sponsorship — rest of Telangana", "₹ Cr", lambda c, j: f"=IF({M('op',c)}>=13,{A('sponsorRest')}/12,0)")
+line("spR", "Sponsorship — rest of Telangana", "₹ Cr", lambda c, j: f"=IF({M('op',c)}>=13+{A('tier2Offset')},{A('sponsorRest')}/12,0)")
+line("passGross", "App pass sales — total (mostly migrated from existing channels)", "₹ Cr", lambda c, j: f"={M('pass_hyd',c)}+{M('pass_tier2',c)}+{M('pass_rural',c)}")
+line("passIncr", "  Incremental pass revenue to TGSRTC", "₹ Cr", lambda c, j: f"={M('passGross',c)}*{A('passIncremental')}")
+line("passPg", "  Payment-gateway cost on incremental passes", "₹ Cr", lambda c, j: f"={M('passIncr',c)}*{A('pgRate')}")
 line("adHyd", "Advertising — Hyderabad", "₹ Cr", lambda c, j: f"={M('disp_hyd',c)}+{M('spH',c)}")
 line("adRest", "Advertising — rest of Telangana", "₹ Cr", lambda c, j: f"={M('disp_tier2',c)}+{M('disp_rural',c)}+{M('spR',c)}")
 line("adGross", "Advertising — gross (forecast)", "₹ Cr", lambda c, j: f"={M('adHyd',c)}+{M('adRest',c)}")
@@ -307,7 +314,7 @@ line("opRev", "Operator revenue", "₹ Cr", lambda c, j: f"={M('impl',c)}+{M('li
 line("opCost", "Operator cost", "₹ Cr", lambda c, j: "=" + "+".join(M(k, c) for k in ["build", "cloud", "maps", "sms", "tel", "sup", "core", "comm", "serve"]))
 line("opNet", "Operator net cash flow", "₹ Cr", lambda c, j: f"={M('opRev',c)}-{M('opCost',c)}")
 line("opCum", "Operator cumulative", "₹ Cr", lambda c, j: f"={M('opNet',c)}" if j == 0 else f"={MC[j-1]}{r}+{M('opNet',c)}")
-line("govNet", "TGSRTC net cash flow", "₹ Cr", lambda c, j: f"={M('dept',c)}+{M('paper',c)}-{M('impl',c)}-{M('lic',c)}")
+line("govNet", "TGSRTC net cash flow", "₹ Cr", lambda c, j: f"={M('dept',c)}+{M('passIncr',c)}-{M('passPg',c)}+{M('paper',c)}-{M('impl',c)}-{M('lic',c)}")
 line("govCum", "TGSRTC cumulative", "₹ Cr", lambda c, j: f"={M('govNet',c)}" if j == 0 else f"={MC[j-1]}{r}+{M('govNet',c)}")
 last = MC[-1]
 line("opStay", "Operator: cumulative stays ≥ 0 from here (1/0)", "", lambda c, j: f"=IF(MIN({c}{ROW['opCum']}:{last}{ROW['opCum']})>=0,1,0)", NUM)
@@ -322,6 +329,8 @@ AR = {}
 r = 4
 for key, label in [
     ("adHyd", "Advertising — Hyderabad"), ("adRest", "Advertising — rest of Telangana"), ("adGross", "Advertising — gross"),
+    ("spH", "Sponsorship — Hyderabad"), ("spR", "Sponsorship — rest"), ("passGross", "App pass sales (gross)"), ("passIncr", "Incremental pass revenue (TGSRTC)"), ("passPg", "Pass payment-gateway cost"),
+    ("cloud", "Cloud"), ("maps", "Maps"), ("sms", "SMS"), ("tel", "Telemetry"), ("sup", "Helpdesk"), ("core", "Shared core"),
     ("dept", "25% to TGSRTC"), ("comm", "Commission"), ("serve", "Ad serving"), ("impl", "Implementation fees"), ("lic", "Licence fees"),
     ("build", "Build cost"), ("opRev", "Operator revenue"), ("opCost", "Operator cost"), ("opNet", "Operator net"),
     ("paper", "Paper saving"), ("govNet", "TGSRTC net"),
@@ -376,11 +385,11 @@ checks = [
     ("Department share is exactly 25% of gross advertising", f"=ABS('Annual'!I{AR['dept']}-0.25*'Annual'!I{AR['adGross']})<0.000001"),
     ("Implementation milestones sum to the contract price", f"=ABS('Annual'!I{AR['impl']}-{R['price']})<0.000001"),
     ("Build cost charged equals direct cost", f"=ABS('Annual'!I{AR['build']}-{R['direct']})<0.000001"),
-    ("Fees cancel: operator net + TGSRTC net = ad net of costs + paper − platform costs", f"=ABS('Annual'!I{AR['opNet']}+'Annual'!I{AR['govNet']}-('Annual'!I{AR['adGross']}-'Annual'!I{AR['comm']}-'Annual'!I{AR['serve']}+'Annual'!I{AR['paper']}-('Annual'!I{AR['opCost']}-'Annual'!I{AR['comm']}-'Annual'!I{AR['serve']})))<0.000001"),
+    ("Fees cancel: operator net + TGSRTC net = ad net of costs + passes + paper − platform costs", f"=ABS('Annual'!I{AR['opNet']}+'Annual'!I{AR['govNet']}-('Annual'!I{AR['adGross']}+'Annual'!I{AR['passIncr']}-'Annual'!I{AR['passPg']}+'Annual'!I{AR['paper']}-'Annual'!I{AR['opCost']}))<0.000001"),
     ("12 months × average days = 365", f"=ABS(12*{A('daysPerMonth')}-365)<0.000001"),
     ("1 crore = 100 lakh = 10,000,000 rupees (unit constant)", "=10000000=100*100000"),
     ("App users never exceed riders (Hyderabad, month 60)", f"='Monthly'!{last}{ROW['dau_hyd']}<={riders['hyd']}"),
-    ("No pass revenue is attributed to the platform (TGSRTC already sells digital passes)", "=TRUE"),
+    ("Pass revenue goes to TGSRTC, never to the operator; only the incremental share is counted", f"=ABS('Annual'!I{AR['passIncr']}-SUMPRODUCT('Monthly'!C{ROW['passGross']}:{last}{ROW['passGross']}*{A('passIncremental')}))<0.000001"),
 ]
 for i, (label, f) in enumerate(checks, start=3):
     wk.cell(row=i, column=1, value=label)

@@ -54,10 +54,10 @@ Generated 2026-12-02 by `scripts/build-telangana.ts` from `src/content/telangana
 | A-05 | Riders with a smartphone + data — Hyderabad | 0.6 | 0.7 | 0.8 | ratio | No state figure read (MoSPI CAMS state tables could not be accessed); national internet use ~58% of 15+ | **Requires confirmation from TGSRTC** |
 | A-06 | Riders with a smartphone + data — tier-2 cities | 0.45 | 0.55 | 0.65 | ratio | As A-05; lower than Hyderabad | **Requires confirmation from TGSRTC** |
 | A-07 | Riders with a smartphone + data — towns & rural | 0.3 | 0.4 | 0.5 | ratio | As A-05; lowest access | **Requires confirmation from TGSRTC** |
-| A-08 | Peak adoption among eligible riders — Hyderabad |  | 0.4 |  | ratio | Share of eligible riders who use the app on a given day after 36 months (base) | Proposal assumption |
-| A-09 | Peak adoption among eligible riders — tier-2 |  | 0.3 |  | ratio | As A-08 | Proposal assumption |
-| A-10 | Peak adoption among eligible riders — towns & rural |  | 0.2 |  | ratio | As A-08 | Proposal assumption |
-| A-11 | Scenario multiplier on adoption | 0.6 | 1 | 1.3 | x | Captures competition with MeeTicket/MeeSeva and integration success | Proposal assumption |
+| A-08 | Peak adoption among eligible riders — Hyderabad |  | 0.4 |  | ratio | Share of eligible riders who use the app on a given day after 36 months (base); no TGSRTC app-usage data available | **Requires confirmation from TGSRTC** |
+| A-09 | Peak adoption among eligible riders — tier-2 |  | 0.3 |  | ratio | As A-08 | **Requires confirmation from TGSRTC** |
+| A-10 | Peak adoption among eligible riders — towns & rural |  | 0.2 |  | ratio | As A-08 | **Requires confirmation from TGSRTC** |
+| A-11 | Scenario multiplier on adoption | 0.6 | 1 | 1.3 | x | Captures competition with MeeTicket/MeeSeva and integration success | **Requires confirmation from TGSRTC** |
 | A-12 | Months from go-live to peak adoption |  | 36 |  | months | Linear ramp | Proposal assumption |
 | A-13 | Daily ÷ monthly active users |  | 0.45 |  | ratio | Commuter apps are used on most working days | Proposal assumption |
 | A-14 | Ticket-screen ad impressions per paying daily user | 1.5 | 2 | 2.5 | per day | Ticket opened at activation and inspection (team value case: 2 views/trip) | Proposal assumption |
@@ -87,6 +87,14 @@ Generated 2026-12-02 by `scripts/build-telangana.ts` from `src/content/telangana
 | A-38 | Conductor time saved per zero-fare ticket shown as QR |  | 6 |  | seconds | Not measured | **Requires confirmation from TGSRTC** |
 | A-39 | Implementation payment milestones |  | 0 |  | % at contract / core ready / go-live | 20% / 40% / 40% | Proposal assumption |
 | A-40 | QR validator per bus, if i-TIMS machines cannot scan QR |  | 10,000 |  | ₹/bus | Outside all totals; disclosed only | **Requires confirmation from TGSRTC** |
+| A-41 | Tier-2 city launch after Hyderabad go-live |  | 6 |  | months | Phased roll-out: Hyderabad first | Proposal assumption |
+| A-42 | Towns & rural launch after Hyderabad go-live |  | 12 |  | months | Phased roll-out: wider TGSRTC network last | Proposal assumption |
+| A-43 | Paying app users who buy a pass in the app | 0.05 | 0.08 | 0.12 | ratio | No TGSRTC data on digital pass penetration | **Requires confirmation from TGSRTC** |
+| A-44 | Share of app pass sales that is new revenue (not migrated from counters, MeeSeva or MeeTicket) | 0.1 | 0.15 | 0.2 | ratio | Most app pass sales would otherwise happen through existing channels | **Requires confirmation from TGSRTC** |
+| A-45 | Average pass value in tier-2 cities vs Hyderabad City Ordinary pass |  | 0.75 |  | x | No published tier-2 pass tariff found | **Requires confirmation from TGSRTC** |
+| A-46 | Average pass value in towns & rural vs Hyderabad City Ordinary pass |  | 0.5 |  | x | No published district pass tariff found | **Requires confirmation from TGSRTC** |
+| A-47 | Payment-gateway cost on incremental pass sales |  | 0.01 |  | ratio | UPI person-to-merchant has zero MDR; cards ~1–2% | Proposal assumption |
+| A-48 | Proposed annual pass price as a multiple of the monthly pass |  | 10 |  | x | Two months free; a proposal requiring fare approval — not an approved fare | Proposal assumption |
 
 ## 3. Derived figures (formula, inputs)
 
@@ -123,6 +131,10 @@ Generated 2026-12-02 by `scripts/build-telangana.ts` from `src/content/telangana
 - **A-05 Riders with a smartphone + data — Hyderabad** — No state figure read (MoSPI CAMS state tables could not be accessed); national internet use ~58% of 15+
 - **A-06 Riders with a smartphone + data — tier-2 cities** — As A-05; lower than Hyderabad
 - **A-07 Riders with a smartphone + data — towns & rural** — As A-05; lowest access
+- **A-08 Peak adoption among eligible riders — Hyderabad** — Share of eligible riders who use the app on a given day after 36 months (base); no TGSRTC app-usage data available
+- **A-09 Peak adoption among eligible riders — tier-2** — As A-08
+- **A-10 Peak adoption among eligible riders — towns & rural** — As A-08
+- **A-11 Scenario multiplier on adoption** — Captures competition with MeeTicket/MeeSeva and integration success
 - **A-18 Users consenting to location-based ads (DPDP Act)** — Non-consenting users see contextual ads only
 - **A-20 Effective CPM (location-based) — Hyderabad** — Programmatic Indian banner eCPM ~$0.10–1.50 (falling in 2025); premium for direct-sold metro transit inventory
 - **A-21 Effective CPM (location-based) — tier-2** — As A-20; fewer advertisers
@@ -132,6 +144,10 @@ Generated 2026-12-02 by `scripts/build-telangana.ts` from `src/content/telangana
 - **A-37 Printing cost per paper ticket avoided** — Thermal roll cost estimate
 - **A-38 Conductor time saved per zero-fare ticket shown as QR** — Not measured
 - **A-40 QR validator per bus, if i-TIMS machines cannot scan QR** — Outside all totals; disclosed only
+- **A-43 Paying app users who buy a pass in the app** — No TGSRTC data on digital pass penetration
+- **A-44 Share of app pass sales that is new revenue (not migrated from counters, MeeSeva or MeeTicket)** — Most app pass sales would otherwise happen through existing channels
+- **A-45 Average pass value in tier-2 cities vs Hyderabad City Ordinary pass** — No published tier-2 pass tariff found
+- **A-46 Average pass value in towns & rural vs Hyderabad City Ordinary pass** — No published district pass tariff found
 - **Mahalakshmi reimbursement actually received and outstanding** — reported figures conflict (≈80% paid per management; ~₹2,700 Cr pending per unions; ₹8,000 Cr “assistance” per the Chief Minister, May 2026).
 - **Audited annual accounts** — none were available; FY 2025-26 surplus (₹1,059.2 Cr) is a press figure, while TGSRTC’s own page shows a provisional loss of ₹575.30 Cr for Apr–Oct 2026.
 - **API and data access** to i-TIMS, MeeSeva MeTicket / MeeTicket, OPRS and bus GPS feeds — not assumed; every integration requires TGSRTC (and, for MeeSeva, ESD / ITE&C) approval.
