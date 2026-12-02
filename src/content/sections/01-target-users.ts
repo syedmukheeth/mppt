@@ -16,7 +16,7 @@ const q01: Section = {
         { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 1 },
         { doc: 'docs/source/TN-TransitOS-Value-Case.pdf', page: 1 },
       ],
-      headline: 'One platform, *four tailored journeys* — with auditable public benefit',
+      headline: 'One platform, *four tailored journeys*',
       audiences: [
         {
           icon: 'backpack',
@@ -66,7 +66,7 @@ const q01: Section = {
         {
           icon: 'shield',
           name: 'Women',
-          tagline: 'Shree Shakti zero-fare travel',
+          tagline: 'Verified free travel (Stree Shakti)',
           accent: 'rose',
           draft: false,
           source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 },
@@ -76,11 +76,11 @@ const q01: Section = {
             'Replaces paper token & manual ID checks',
             'Works seamlessly across ordinary town buses',
           ],
-          benefit: '62% of ridership logged digitally, providing verifiable state subsidy claims.',
+          benefit: 'Every free trip logged digitally, giving verifiable subsidy claims.',
         },
       ],
       notes:
-        'Features are drawn directly from the value cases. Women traveling under Shree Shakti account for 62% of ridership in AP (24L trips/day) and 63% in KA (75.7L trips/day). The digital pass eliminates slip wastage and gives finance departments auditable records.',
+        'Features are drawn directly from the value cases. Women travelling under Stree Shakti take about 24 lakh trips a day in AP (55% of APSRTC’s 43.3 lakh daily passengers, May 2026; the team value case cites 62%) and 63% in KA (75.7L trips/day). The digital pass eliminates slip wastage and gives finance departments auditable records.',
     },
     {
       kind: 'kpis',
@@ -93,8 +93,8 @@ const q01: Section = {
       metrics: [
         {
           value: '24 lakh',
-          label: 'Shree Shakti zero-fare trips daily (AP)',
-          sub: '62% of statewide ridership logged digitally',
+          label: 'Stree Shakti free trips daily (AP)',
+          sub: 'About 55% of APSRTC daily passengers',
           accent: 'rose',
           draft: false,
           source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 1 },

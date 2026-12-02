@@ -1,8 +1,8 @@
 /**
  * Export the deck to a 16:9 PDF (one slide per page).
  *
- *   npm run export:pdf              → exports/sree-shakthi-deck.pdf (clean, no DRAFT marks)
- *   npm run export:pdf -- --review  → exports/sree-shakthi-deck-review.pdf (with DRAFT marks)
+ *   npm run export:pdf              → exports/transit-deck.pdf (clean, no DRAFT marks)
+ *   npm run export:pdf -- --review  → exports/transit-deck-review.pdf (with DRAFT marks)
  *
  * Uses your installed Chrome or Edge via playwright-core (no browser download).
  * Set CHROME_PATH to point at a specific Chromium binary if neither is found.
@@ -13,7 +13,7 @@ import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
 const review = process.argv.includes('--review')
-const out = resolve('exports', review ? 'sree-shakthi-deck-review.pdf' : 'sree-shakthi-deck.pdf')
+const out = resolve('exports', review ? 'transit-deck-review.pdf' : 'transit-deck.pdf')
 
 async function launch() {
   if (process.env.CHROME_PATH) return chromium.launch({ executablePath: process.env.CHROME_PATH })

@@ -30,3 +30,16 @@ export const pct = (ratio: number, digits = 1) => `${trim(ratio * 100, digits)}%
 
 /** ₹ → crore */
 export const toCr = (rupees: number) => rupees / 1e7
+
+/** 2_400_000 → "24 lakh" (people / trips) */
+export const lakhs = (n: number, digits = 1) => `${trim(n / 100_000, digits)} lakh`
+
+/** Signed crore with a true minus sign: -1.06 → "−₹1.1 Cr", 2 → "+₹2 Cr" (sign optional for positives) */
+export const crSigned = (crore: number, digits = 1, plus = false) =>
+  Math.abs(crore) < 0.5 * 10 ** -digits ? '—' : `${crore < 0 ? '−' : plus && crore > 0 ? '+' : ''}₹${trim(Math.abs(crore), digits)} Cr`
+
+/** ₹ amount in rupees with Indian grouping: 11112 → "₹11,112" */
+export const rupees = (n: number) => `₹${inr(n)}`
+
+/** People/trip counts: ≥ 1 lakh → "1.9 lakh", else rounded to hundreds → "23,400" */
+export const people = (n: number) => (n >= 100_000 ? lakhs(n) : inr(Math.round(n / 100) * 100))

@@ -1,5 +1,21 @@
 import type { Section } from '../types'
-import { stateAdYields } from '../model'
+import { cr, lakhs, money, pct } from '../format'
+import { ASSUMPTIONS, SCN, SRC, STATE_KEYS, YEARS, adFreeZeroFare, cityAds, model, tierAds } from '../model'
+
+const y = YEARS - 1
+const tiers = { cons: tierAds('cons'), base: tierAds('base'), opt: tierAds('opt') }
+const cities = { cons: cityAds('cons'), base: cityAds('base'), opt: cityAds('opt') }
+const apAd = (s: 'cons' | 'base' | 'opt') => model[s].states.ap.adGross[y]
+const rest = (s: 'cons' | 'base' | 'opt') => model[s].adGross[y] - apAd(s) - cities[s].reduce((a, c) => a + c.annualCr, 0)
+const perDau = (t: (typeof tiers.base)[number]) => (t.annualCr * 1e7) / t.dau
+const tierTotal = tiers.base.reduce((a, t) => a + t.annualCr, 0)
+const sponsorY5 = STATE_KEYS.reduce((a, k) => a + model.base.states[k].sponsorship[y], 0)
+const cityRow = (i: number) => ({
+  label: `${cities.base[i].city} (metro, ${cities.base[i].state})`,
+  low: cities.cons[i].annualCr,
+  base: cities.base[i].annualCr,
+  high: cities.opt[i].annualCr,
+})
 
 const q03: Section = {
   id: 'q03',
@@ -11,89 +27,104 @@ const q03: Section = {
     {
       kind: 'cards',
       id: 'q03-formats',
-      headline: 'Captive screen attention: *guaranteed 2 opens per journey*',
-      intro: 'A premium ad slot sits directly beneath every dynamic QR ticket — opened at boarding activation and conductor inspection.',
-      sources: [
-        { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 },
-        { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 2 },
-      ],
+      headline: 'Ad formats built for a public service: *useful, local, and vetted*',
+      intro: 'One banner under the ticket QR, plus sponsorships and local offers. Ten percent of inventory is reserved free for government messages.',
+      sources: [SRC.apValueCase, SRC.kaValueCase, SRC.adMarket],
       columns: 5,
       cards: [
         {
           icon: 'ticket',
           tag: 'Core slot',
-          title: 'QR banner display',
-          body: 'Directly beneath dynamic ticket & pass QR code. Near-100% viewability among verified transit commuters.',
+          title: 'Ticket & pass banner',
+          body: 'Below the QR on every ticket and pass. Seen at activation and at inspection.',
           accent: 'marigold',
-          draft: false,
-          source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 },
+          source: SRC.apValueCase,
         },
         {
-          icon: 'store',
-          tag: 'Local',
-          title: 'Corridor & stops',
-          body: 'Commercial hubs, colleges and malls sponsoring specific terminal stops and transit corridors.',
+          icon: 'pin',
+          tag: 'Location-based',
+          title: 'Local offers',
+          body: 'Shops, clinics and colleges near a stop or route, shown on journey and arrival screens.',
           accent: 'teal',
-          draft: false,
-          source: { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 2 },
         },
         {
           icon: 'handshake',
-          tag: 'Seasonal',
-          title: 'Direct brand deals',
-          body: 'High-margin festival campaigns (e.g. Mysuru Dasara, pilgrimage seasons, temple town rushes).',
+          tag: 'Premium',
+          title: 'Sponsorships',
+          body: 'Route, stop and festival sponsorships (Dasara, pilgrimage seasons); brand partnerships in metros.',
           accent: 'sky',
-          draft: false,
-          source: { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 2 },
+          source: SRC.kaValueCase,
         },
         {
           icon: 'megaphone',
-          tag: 'Welfare',
+          tag: 'Free · 10%',
           title: 'Government PSAs',
-          body: 'Public health, women safety and welfare scheme broadcasts delivered at zero media-buying cost.',
+          body: 'Health, safety and scheme messages at zero media cost to the department.',
           accent: 'rose',
-          draft: false,
-          source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 3 },
+          source: SRC.apValueCase,
         },
         {
           icon: 'ban',
-          tag: 'Policy',
-          title: 'Strictly prohibited',
-          bullets: ['Alcohol & tobacco', 'Betting, lottery & gaming', 'Partisan political campaigns', 'Misleading predatory loans'],
+          tag: 'Never shown',
+          title: 'Prohibited',
+          bullets: ['Tobacco & alcohol (incl. surrogate)', 'Betting, lottery, real-money gaming', 'Political or religious campaigns', 'Predatory loans, adult content'],
           accent: 'rose',
-          draft: false,
-          source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 },
         },
       ],
-      notes: 'Every ticket screen is opened at least twice per trip (activation + conductor inspection). Pass holders scan twice daily, creating regular, high-frequency impressions that command premium regional CPMs.',
+      notes: `Advertising is designed around a public service. The banner sits below the QR, so it never hides ticket information. A department-approved ad policy will list allowed categories; tobacco, alcohol (including surrogate brands), betting and gambling, real-money gaming, political or religious campaigns, predatory lending and adult content are excluded outright. No revenue in the model comes from any of these. ${pct(ASSUMPTIONS.psaReserve.value, 0)} of inventory is held back for government public-service messages. Context: Indian digital advertising was about ₹94,700 Cr in 2025, 63% of all advertising (FICCI-EY, March 2026). Our Year-5 base case is ${cr(model.base.adGross[y])}, a tiny fraction of that market. The sale relies on location targeting and a captive commuter audience, not on volume alone.`,
+    },
+    {
+      kind: 'table',
+      id: 'q03-tiers',
+      headline: `Metro users are worth *${Math.round(perDau(tiers.base[0]) / perDau(tiers.base[2]))}× a rural user* to advertisers`,
+      intro: `Four states combined, Year 5, base case. Revenue = daily users × ${SCN.impressionsPerDau[1]} ads a day × 365 × 90% sellable × fill × eCPM ÷ 1,000.`,
+      sources: [SRC.adCpm, SRC.adMarket, SRC.bmtcAds],
+      columns: ['Category', 'App users (monthly · daily)', 'Ads per user · fill · eCPM', 'Advertiser demand', '₹ per month · per year'],
+      widths: [1.15, 1.35, 1.35, 1.05, 1.3],
+      rows: [
+        ...tiers.base.map((t) => ({
+          cells: [
+            t.label,
+            `${lakhs(t.mau)} · ${lakhs(t.dau)}`,
+            `${t.impressionsPerDau} · ${pct(t.fill, 0)} · ₹${t.ecpm}`,
+            t.demand === 'High' ? 'High: national brands, dense audience' : t.demand === 'Medium' ? 'Medium: regional brands, colleges' : 'Low: local retail, seasonal',
+            `${money(t.monthlyCr)} · ${cr(t.annualCr)}`,
+          ],
+          highlight: t.tier === 'metro',
+          draft: true,
+        })),
+        {
+          cells: ['Display total', `${lakhs(tiers.base.reduce((a, t) => a + t.mau, 0))} · ${lakhs(tiers.base.reduce((a, t) => a + t.dau, 0))}`, 'Plus sponsorships', `${cr(sponsorY5)} a year`, `${money(tierTotal / 12)} · ${cr(tierTotal)}`],
+          draft: true,
+        },
+      ],
+      footnote: `Conservative: ${SCN.impressionsPerDau[0]} ads, ${pct(SCN.fillRate[0], 0)} fill, eCPM ₹${SCN.ecpmMetro[0]}/${SCN.ecpmTier2[0]}/${SCN.ecpmRural[0]}. Optimistic: ${SCN.impressionsPerDau[2]} ads, ${pct(SCN.fillRate[2], 0)} fill, ₹${SCN.ecpmMetro[2]}/${SCN.ecpmTier2[2]}/${SCN.ecpmRural[2]}. All are assumptions.`,
+      notes: `Why cities differ: Bengaluru, Hyderabad and Chennai have dense, higher-income audiences and many national advertisers, so they command higher prices. Tier-2 cities attract regional brands and colleges. Rural services mostly attract local retail. Effective CPM (price per 1,000 ads shown) assumptions: metro ₹${SCN.ecpmMetro[1]}, tier-2 ₹${SCN.ecpmTier2[1]}, rural ₹${SCN.ecpmRural[1]} (base). The v1 deck used ₹40–150 from a rate card. Programmatic network data puts Indian banner eCPMs much lower (about $0.10–1.50, and falling in 2025), so we assume a mix of direct-sold and programmatic inventory. The fill rate (share of available slots actually sold) is ${pct(SCN.fillRate[1], 0)} in the base case; v1 assumed 100%, which is not realistic. Users come from official ridership: daily trips ÷ 2 trips per rider = daily riders; times the adoption ramp (metro reaches 32%, tier-2 24%, rural 12% of riders in the 5th year after launch).`,
     },
     {
       kind: 'chart',
       id: 'q03-revenue',
-      headline: `Sourced yield: *₹3.39 Cr (AP), ₹10.51 Cr (KA), ₹17.96 Cr (TN)* at 15% adoption`,
-      intro: 'Based on 2 views per digital trip, 365 days/year, and regional Indian mobile banner benchmark rate cards (₹40–₹150 CPM; base ₹80 CPM).',
-      sources: [
-        { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 },
-        { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 2 },
-        { doc: 'docs/source/TN-TransitOS-Value-Case.pdf', page: 2 },
-      ],
+      headline: `Year 5: *${cr(model.base.adGross[y])} a year* from advertising, four states`,
+      intro: 'Display ads plus sponsorships, by market, Year 5. Bars show conservative to optimistic; the marker is the base case.',
+      sources: [SRC.tgCity, SRC.kaBmtc, SRC.tnMtc, SRC.apGlance],
       chart: {
         type: 'range',
         unit: '₹ Cr / year',
-        draft: false,
+        draft: true,
         rows: [
-          { label: 'Andhra Pradesh (5.8L app trips/day · 15% adoption)', low: stateAdYields.ap.tiers[1].lowCr, base: stateAdYields.ap.tiers[1].baseCr, high: stateAdYields.ap.tiers[1].highCr },
-          { label: 'Karnataka (18.0L app trips/day · 15% adoption)', low: stateAdYields.ka.tiers[1].lowCr, base: stateAdYields.ka.tiers[1].baseCr, high: stateAdYields.ka.tiers[1].highCr },
-          { label: 'Tamil Nadu (30.8L app trips/day · 15% adoption)', low: stateAdYields.tn.tiers[1].lowCr, base: stateAdYields.tn.tiers[1].baseCr, high: stateAdYields.tn.tiers[1].highCr },
-          { label: 'AP at 30% mature scale (11.6L app trips/day)', low: stateAdYields.ap.tiers[2].lowCr, base: stateAdYields.ap.tiers[2].baseCr, high: stateAdYields.ap.tiers[2].highCr },
+          cityRow(1),
+          cityRow(0),
+          cityRow(2),
+          { label: 'Andhra Pradesh (tier-2 & rural, no metro)', low: apAd('cons'), base: apAd('base'), high: apAd('opt') },
+          { label: 'TG, KA, TN outside the metros', low: rest('cons'), base: rest('base'), high: rest('opt') },
         ],
       },
       takeaways: [
-        { value: '₹80', label: 'eCPM base benchmark', sub: '₹40 to ₹150 CPM published rate range (smartads.in)', draft: false, source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 2 } },
-        { value: '₹31.86 Cr', label: 'combined annual yield (AP+KA+TN)', sub: 'At 15% adoption across three states', accent: 'marigold', draft: false },
-        { value: '-60%', label: 'if zero-fare passes kept ad-free', sub: 'Critical policy choice: ads vs welfare PSAs', accent: 'rose', draft: false, source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 3 } },
+        { value: cr(model.base.adGross[y]), label: 'gross ad revenue, Year 5 (base)', sub: `Range ${cr(model.cons.adGross[y])} – ${cr(model.opt.adGross[y])}`, accent: 'marigold', draft: true },
+        { value: cr(model.base.adGross[y] * ASSUMPTIONS.govAdShare.value), label: 'to transport departments (25%)', sub: 'Year 5, base case', accent: 'teal', draft: true },
+        { value: cr(adFreeZeroFare('base')), label: 'if free-travel tickets stay ad-free', sub: 'Policy choice: PSAs only on zero-fare screens', accent: 'rose', draft: true },
       ],
-      notes: 'Key policy trade-off highlighted in all three source documents: Women traveling under free schemes represent 62% of ridership in AP, 63% in KA, and 35% in TN. If zero-fare tickets are kept strictly ad-free, gross yields fall proportionally, or the inventory can be utilized for state public service announcements.',
+      notes: `Bengaluru is the single largest market, then Hyderabad and Chennai. Andhra Pradesh has no metro-class bus market, so its ad revenue is modest (${cr(apAd('base'))} in Year 5, base). AP's case rests on verification and efficiency, not advertising. Advertising should not be oversold: in the conservative case the four-state total is only ${cr(model.cons.adGross[y])} in Year 5. Policy choice: if free-travel (zero-fare) ticket screens show only government messages, base-case Year-5 revenue falls from ${cr(model.base.adGross[y])} to ${cr(adFreeZeroFare('base'))}. Monthly equivalent of the base case: ${money(model.base.adGross[y] / 12)}.`,
     },
   ],
 }

@@ -48,16 +48,16 @@ export function Audiences({ s }: { s: Of<'audiences'> }) {
 
 /* ── KPIs: big numbers ──────────────────────────────────────── */
 
-function KpiBlock({ m, i, size }: { m: Metric; i: number; size: string }) {
+function KpiBlock({ m, i, size, dense = false }: { m: Metric; i: number; size: string; dense?: boolean }) {
   return (
-    <Reveal delay={0.15 + i * 0.08} className="flex flex-col border-t border-line-strong pt-8">
+    <Reveal delay={0.15 + i * 0.08} className={`flex flex-col border-t border-line-strong ${dense ? 'pt-6' : 'pt-8'}`}>
       <div className={`whitespace-nowrap font-display leading-[0.9] tracking-[-0.02em] ${size} ${m.accent ? accentText[m.accent] : 'text-paper'}`}>
         <MetricValue m={m} delay={i * 0.08} />
       </div>
-      <div className="mt-6 flex items-center gap-3 text-[28px] leading-tight text-paper">
+      <div className={`${dense ? 'mt-4 text-[26px]' : 'mt-6 text-[28px]'} flex items-center gap-3 leading-tight text-paper`}>
         {m.label} <DraftMark draft={m.draft} />
       </div>
-      {m.sub && <div className="mt-3 max-w-[420px] text-small text-faint">{m.sub}</div>}
+      {m.sub && <div className={`mt-3 text-small text-faint ${dense ? 'max-w-[480px]' : 'max-w-[420px]'}`}>{m.sub}</div>}
     </Reveal>
   )
 }
@@ -66,13 +66,15 @@ export function Kpis({ s }: { s: Of<'kpis'> }) {
   const cols = s.metrics.length <= 4 ? s.metrics.length : 3
   // Shrink the numerals when the longest value would wrap in its column
   const longest = Math.max(...s.metrics.map((m) => m.value.length))
-  const size = cols < 4 ? 'text-[136px]' : longest > 7 ? 'text-[100px]' : longest > 5 ? 'text-[118px]' : 'text-[136px]'
+  // Two rows of metrics (5–6) use a compact scale so both rows fit under a two-line headline
+  const dense = s.metrics.length > 4
+  const size = dense ? 'text-[84px]' : cols < 4 ? 'text-[136px]' : longest > 7 ? 'text-[100px]' : longest > 5 ? 'text-[118px]' : 'text-[136px]'
   return (
     <SlideFrame headline={s.headline} intro={s.intro} backdrop="b">
-      <div className="flex h-full flex-col justify-center pb-10">
-        <div className="grid gap-x-14 gap-y-14" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+      <div className={`flex h-full flex-col justify-center ${dense ? '' : 'pb-10'}`}>
+        <div className={`grid gap-x-14 ${dense ? 'gap-y-10' : 'gap-y-14'}`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
           {s.metrics.map((m, i) => (
-            <KpiBlock key={m.label} m={m} i={i} size={size} />
+            <KpiBlock key={m.label} m={m} i={i} size={size} dense={dense} />
           ))}
         </div>
         {s.footnote && <Reveal delay={0.5}><p className="mt-12 text-small text-faint">{s.footnote}</p></Reveal>}

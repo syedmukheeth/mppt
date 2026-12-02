@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Premium web presentation for the Sree Shakthi smart transit platform proposal",
+  "description": "Premium web presentation for the Transit integrated public transport platform proposal",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -11,7 +11,11 @@
     "typecheck": "tsc --noEmit",
     "audit:content": "tsx scripts/audit-content.ts",
     "check": "npm run typecheck && npm run audit:content && vite build",
-    "export:pdf": "node scripts/export-pdf.mjs"
+    "export:pdf": "node scripts/export-pdf.mjs",
+    "model:dump": "tsx scripts/dump-model.ts",
+    "model:xlsx": "tsx scripts/dump-model.ts && python scripts/build_financial_model.py --verify",
+    "docs:proposal": "tsx scripts/build-proposal-doc.ts",
+    "export:pptx": "node scripts/qa-slides.mjs && tsx scripts/dump-notes.ts && python scripts/export-pptx.py"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

@@ -31,7 +31,7 @@ const unsourced = slides
 const draftAssumptions = Object.entries(ASSUMPTIONS).filter(([, a]) => a.draft)
 
 const line = (t = '') => console.log(t)
-line(`\nSree Shakthi deck — content audit (${slides.length} slides)\n`)
+line(`\nTransit deck — content audit (${slides.length} slides)\n`)
 
 line(`Model assumptions still draft: ${draftAssumptions.length}/${Object.keys(ASSUMPTIONS).length}`)
 for (const [k, a] of draftAssumptions) line(`  · ${k.padEnd(26)} ${String(a.value).padStart(8)} ${a.unit.padEnd(8)} ${a.label}`)

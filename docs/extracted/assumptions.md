@@ -1,3 +1,7 @@
+> **Superseded (v2.0, Dec 2026).** The model was rebuilt; the current input register with basis and
+> sources is in `src/content/model.ts`, `docs/financial-model.xlsx` (Inputs sheet) and §20 of
+> `docs/revised-transport-department-proposal.md`. This file is kept as the v1 record.
+
 # Model Assumptions & Sourced Inputs
 
 | Key | Current Placeholder | Value from Source | Unit | Citation | Notes |

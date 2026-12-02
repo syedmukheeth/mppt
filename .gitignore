@@ -12,3 +12,6 @@ docs/source/*.csv
 Thumbs.db
 .vercel
 .impeccable/
+exports/*.pptx
+exports/qa/
+exports/slide-notes.json

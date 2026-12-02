@@ -16,5 +16,5 @@ export const useSlideMeta = () => useContext(SlideMetaContext)
 export const formatSources = (sources?: Source[]) =>
   sources?.length
     ? 'Source: ' +
-      sources.map((s) => `${s.doc.replace(/^docs\/(source|brief)\//, '')}${s.page ? ` p.${s.page}` : ''}`).join(' · ')
+      sources.map((s) => `${s.label ?? s.doc.replace(/^docs\/(source|brief)\//, '')}${s.page ? ` p.${s.page}` : ''}`).join(' · ')
     : ''

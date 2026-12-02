@@ -1,0 +1,5712 @@
+{
+ "generated": "2026-11-30",
+ "assumptions": {
+  "govAdShare": {
+   "value": 0.25,
+   "unit": "ratio",
+   "label": "Share of gross advertising revenue paid to the transport department (v1 baseline, unchanged)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "registeredUsersQ7": {
+   "value": 4200000,
+   "unit": "users",
+   "label": "Users in the client’s Q7 question",
+   "basis": "official",
+   "draft": false,
+   "source": {
+    "doc": "docs/brief/client-questions.md",
+    "label": "Client brief, Q7"
+   }
+  },
+  "tripsPerRiderPerDay": {
+   "value": 2,
+   "unit": "trips",
+   "label": "Trips per unique rider per day (outbound + return)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "dauToMau": {
+   "value": 0.45,
+   "unit": "ratio",
+   "label": "Daily active ÷ monthly active app users (commuter app)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "psaReserve": {
+   "value": 0.1,
+   "unit": "ratio",
+   "label": "Ad inventory reserved free for government public-service messages",
+   "basis": "assumption",
+   "draft": true
+  },
+  "adCommission": {
+   "value": 0.15,
+   "unit": "ratio",
+   "label": "Ad sales commission + ad-serving cost, share of gross ad revenue",
+   "basis": "assumption",
+   "draft": true
+  },
+  "passWeeklyFactor": {
+   "value": 0.3,
+   "unit": "x monthly",
+   "label": "Proposed weekly pass price as a share of the approved monthly pass",
+   "basis": "assumption",
+   "draft": true
+  },
+  "passAnnualFactor": {
+   "value": 10,
+   "unit": "x monthly",
+   "label": "Proposed annual pass price as a multiple of the monthly pass (2 months free)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "tier2PassFactor": {
+   "value": 0.75,
+   "unit": "x",
+   "label": "Average pass value in tier-2 cities vs the state reference pass",
+   "basis": "assumption",
+   "draft": true
+  },
+  "ruralPassFactor": {
+   "value": 0.5,
+   "unit": "x",
+   "label": "Average pass value in towns/rural services vs the state reference pass",
+   "basis": "assumption",
+   "draft": true
+  },
+  "pgCostRate": {
+   "value": 0.005,
+   "unit": "ratio",
+   "label": "Blended payment-gateway cost on digital pass sales (UPI P2M zero MDR; cards ~1–2%)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "cashTicketSec": {
+   "value": 20,
+   "unit": "sec",
+   "label": "Time to issue a cash ticket (team value case)",
+   "basis": "reported",
+   "draft": false,
+   "source": {
+    "doc": "docs/source/AP_TransitOS_Executive_Value_Case.pdf",
+    "label": "AP value case (team), Oct 2026"
+   }
+  },
+  "qrScanSec": {
+   "value": 2,
+   "unit": "sec",
+   "label": "Time to validate a QR ticket (team value case)",
+   "basis": "reported",
+   "draft": false,
+   "source": {
+    "doc": "docs/source/AP_TransitOS_Executive_Value_Case.pdf",
+    "label": "AP value case (team), Oct 2026"
+   }
+  },
+  "zeroFareSavingSec": {
+   "value": 6,
+   "unit": "sec",
+   "label": "Conductor time saved per zero-fare ticket shown as QR instead of printed",
+   "basis": "assumption",
+   "draft": true
+  },
+  "passCounterMin": {
+   "value": 20,
+   "unit": "min",
+   "label": "Passenger time saved per pass bought in-app instead of at a counter",
+   "basis": "assumption",
+   "draft": true
+  },
+  "paperCostPerTicketInr": {
+   "value": 0.04,
+   "unit": "₹",
+   "label": "Printing cost of one paper ticket (v1 assumption)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "buildMonths": {
+   "value": 8,
+   "unit": "months",
+   "label": "Core platform build (unchanged from v1)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "pilotMonths": {
+   "value": 3,
+   "unit": "months",
+   "label": "Pilot & hypercare",
+   "basis": "assumption",
+   "draft": true
+  },
+  "pilotTeamShare": {
+   "value": 0.5,
+   "unit": "ratio",
+   "label": "Share of build team retained during pilot",
+   "basis": "assumption",
+   "draft": true
+  },
+  "deliveryRisk": {
+   "value": 0.15,
+   "unit": "ratio",
+   "label": "Delivery-risk contingency on direct cost",
+   "basis": "assumption",
+   "draft": true
+  },
+  "warrantyReserve": {
+   "value": 0.05,
+   "unit": "ratio",
+   "label": "12-month defect-liability (warranty) reserve on direct cost",
+   "basis": "assumption",
+   "draft": true
+  },
+  "minMargin": {
+   "value": 0.15,
+   "unit": "ratio",
+   "label": "Minimum commercial margin (floor price)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "targetMargin": {
+   "value": 0.25,
+   "unit": "ratio",
+   "label": "Recommended commercial margin",
+   "basis": "assumption",
+   "draft": true
+  },
+  "stateImplBaseCr": {
+   "value": 1.5,
+   "unit": "₹ Cr",
+   "label": "State onboarding base cost (localisation, config, audit, pilot, training)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "stateImplPerCorpCr": {
+   "value": 0.4,
+   "unit": "₹ Cr",
+   "label": "Extra onboarding cost per transport corporation tenant",
+   "basis": "assumption",
+   "draft": true
+  },
+  "coreTeamHeads": {
+   "value": 12,
+   "unit": "people",
+   "label": "Shared maintenance & feature team",
+   "basis": "assumption",
+   "draft": true
+  },
+  "coreTeamMonthlyLakh": {
+   "value": 1.4,
+   "unit": "₹ lakh",
+   "label": "Fully loaded monthly cost per maintenance engineer",
+   "basis": "assumption",
+   "draft": true
+  },
+  "upgradesCr": {
+   "value": 0.8,
+   "unit": "₹ Cr/yr",
+   "label": "Upgrades & new-feature reserve",
+   "basis": "assumption",
+   "draft": true
+  },
+  "securityCr": {
+   "value": 0.45,
+   "unit": "₹ Cr/yr",
+   "label": "Security: SOC monitoring, WAF, annual CERT-In re-audit",
+   "basis": "assumption",
+   "draft": true
+  },
+  "complianceCr": {
+   "value": 0.4,
+   "unit": "₹ Cr/yr",
+   "label": "Compliance, legal, insurance, audit & administration",
+   "basis": "assumption",
+   "draft": true
+  },
+  "marketingCr": {
+   "value": 0.6,
+   "unit": "₹ Cr/yr",
+   "label": "Marketing, advertiser sales team & government business development",
+   "basis": "assumption",
+   "draft": true
+  },
+  "stateSupportCr": {
+   "value": 0.6,
+   "unit": "₹ Cr/yr",
+   "label": "Per-state helpdesk, grievance desk & account manager",
+   "basis": "assumption",
+   "draft": true
+  },
+  "cloudPerMauInr": {
+   "value": 1.5,
+   "unit": "₹/MAU/month",
+   "label": "Cloud hosting, database, CDN, bandwidth & monitoring (MeitY-empanelled)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "mapsPerMauInr": {
+   "value": 0.3,
+   "unit": "₹/MAU/month",
+   "label": "Maps & location APIs",
+   "basis": "assumption",
+   "draft": true
+  },
+  "smsPerMauInr": {
+   "value": 0.1,
+   "unit": "₹/MAU/month",
+   "label": "SMS OTP & notifications (DLT)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "telemetryPerBusInr": {
+   "value": 40,
+   "unit": "₹/bus/month",
+   "label": "GPS telemetry ingestion & storage — an operator COST, not a fee",
+   "basis": "assumption",
+   "draft": true
+  },
+  "licenceMargin": {
+   "value": 0.2,
+   "unit": "ratio",
+   "label": "Margin on cost-based annual state licence",
+   "basis": "assumption",
+   "draft": true
+  },
+  "licenceEscalation": {
+   "value": 0.05,
+   "unit": "ratio/yr",
+   "label": "Annual licence escalation",
+   "basis": "assumption",
+   "draft": true
+  },
+  "moduleCostShare": {
+   "value": 0.6,
+   "unit": "ratio",
+   "label": "Delivery cost of optional modules as share of their price",
+   "basis": "assumption",
+   "draft": true
+  },
+  "peakShare": {
+   "value": 0.4,
+   "unit": "ratio",
+   "label": "Share of paid metro-city trips in morning/evening peaks",
+   "basis": "assumption",
+   "draft": true
+  },
+  "peakPremiumInr": {
+   "value": 2,
+   "unit": "₹/trip",
+   "label": "Government-approved peak differential per paid trip (scenario)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "offPeakDiscountInr": {
+   "value": 2,
+   "unit": "₹/trip",
+   "label": "Off-peak digital incentive per paid trip (scenario)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "peakElasticity": {
+   "value": 0.03,
+   "unit": "ratio",
+   "label": "Paid peak trips lost to the differential (≈ −0.3 elasticity × ~10% rise)",
+   "basis": "assumption",
+   "draft": true
+  },
+  "fareDaysPerYear": {
+   "value": 300,
+   "unit": "days",
+   "label": "Working days used for peak scenarios",
+   "basis": "assumption",
+   "draft": true
+  },
+  "validatorInr": {
+   "value": 10000,
+   "unit": "₹/bus",
+   "label": "One handheld QR validator per bus, if existing ticket machines cannot scan QR",
+   "basis": "assumption",
+   "draft": true
+  }
+ },
+ "scenarios": {
+  "adoptionMult": [
+   0.6,
+   1,
+   1.3
+  ],
+  "impressionsPerDau": [
+   3,
+   4,
+   5
+  ],
+  "fillRate": [
+   0.5,
+   0.65,
+   0.8
+  ],
+  "ecpmMetro": [
+   60,
+   100,
+   150
+  ],
+  "ecpmTier2": [
+   35,
+   60,
+   90
+  ],
+  "ecpmRural": [
+   15,
+   30,
+   50
+  ],
+  "sponsorMetroCr": [
+   0.5,
+   1,
+   2
+  ],
+  "sponsorStateCr": [
+   0.25,
+   0.5,
+   1
+  ],
+  "passUptake": [
+   0.05,
+   0.08,
+   0.12
+  ],
+  "passIncremental": [
+   0.1,
+   0.15,
+   0.2
+  ],
+  "moduleCr": [
+   0,
+   0.5,
+   1
+  ],
+  "costOverrun": [
+   1.15,
+   1,
+   1
+  ]
+ },
+ "adoption": {
+  "metro": [
+   0.08,
+   0.15,
+   0.22,
+   0.28,
+   0.32
+  ],
+  "tier2": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.24
+  ],
+  "rural": [
+   0.02,
+   0.04,
+   0.07,
+   0.1,
+   0.12
+  ]
+ },
+ "team": [
+  {
+   "role": "Product & delivery manager",
+   "count": 1,
+   "monthlyLakh": 2.5
+  },
+  {
+   "role": "Solution architect",
+   "count": 1,
+   "monthlyLakh": 3
+  },
+  {
+   "role": "Backend engineers",
+   "count": 5,
+   "monthlyLakh": 1.6
+  },
+  {
+   "role": "Mobile engineers (Android / iOS / PWA)",
+   "count": 4,
+   "monthlyLakh": 1.5
+  },
+  {
+   "role": "Web / admin portal engineers",
+   "count": 2,
+   "monthlyLakh": 1.3
+  },
+  {
+   "role": "QA & test automation",
+   "count": 3,
+   "monthlyLakh": 1
+  },
+  {
+   "role": "DevOps / SRE",
+   "count": 2,
+   "monthlyLakh": 1.8
+  },
+  {
+   "role": "Security engineer",
+   "count": 1,
+   "monthlyLakh": 2
+  },
+  {
+   "role": "UI/UX designer",
+   "count": 1,
+   "monthlyLakh": 1.4
+  },
+  {
+   "role": "Data & GIS analyst",
+   "count": 1,
+   "monthlyLakh": 1.2
+  }
+ ],
+ "states": {
+  "ap": {
+   "name": "Andhra Pradesh",
+   "corporations": "APSRTC",
+   "corpCount": 1,
+   "fleet": {
+    "value": 10689,
+    "unit": "buses",
+    "label": "APSRTC buses held on 31-05-2026 (8,011 own + 2,678 hired)",
+    "basis": "official",
+    "draft": false,
+    "source": {
+     "doc": "https://www.apsrtc.ap.gov.in/images/AT%20A%20Glance%20May26.pdf",
+     "label": "APSRTC At a Glance, May 2026"
+    }
+   },
+   "dailyTrips": {
+    "value": 4332000,
+    "unit": "trips/day",
+    "label": "APSRTC passengers per day",
+    "basis": "official",
+    "draft": false,
+    "source": {
+     "doc": "https://www.apsrtc.ap.gov.in/images/AT%20A%20Glance%20May26.pdf",
+     "label": "APSRTC At a Glance, May 2026"
+    }
+   },
+   "metroCity": null,
+   "metroTrips": {
+    "value": 0,
+    "unit": "trips/day",
+    "label": "No metro-class city bus market",
+    "basis": "derived",
+    "draft": false,
+    "source": {
+     "doc": "https://www.apsrtc.ap.gov.in/images/AT%20A%20Glance%20May26.pdf",
+     "label": "APSRTC At a Glance, May 2026"
+    }
+   },
+   "tier2Share": {
+    "value": 0.2,
+    "unit": "ratio",
+    "label": "Share of non-metro trips on tier-2 city services (Visakhapatnam, Vijayawada…)",
+    "basis": "assumption",
+    "draft": true
+   },
+   "tier2Cities": "Visakhapatnam, Vijayawada, Guntur, Tirupati, Kurnool, Nellore",
+   "zeroFareTrips": {
+    "value": 2400000,
+    "unit": "trips/day",
+    "label": "Stree Shakti free rides per day (AP Govt, Aug 2026)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.thenewsminute.com/andhra-pradesh/andhra-women-availed-87-crore-fare-free-bus-rides-in-first-year-of-stree-shakti-scheme",
+     "label": "AP Govt release via The News Minute, Aug 2026"
+    }
+   },
+   "scheme": "Stree Shakti",
+   "schemeSince": "15 Aug 2025",
+   "schemeAnnualCr": {
+    "value": 3095,
+    "unit": "₹ Cr/yr",
+    "label": "Stree Shakti spend in its first year, to Aug 2026 (₹8.53 Cr/day)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.thenewsminute.com/andhra-pradesh/andhra-women-availed-87-crore-fare-free-bus-rides-in-first-year-of-stree-shakti-scheme",
+     "label": "AP Govt release via The News Minute, Aug 2026"
+    }
+   },
+   "schemeNotes": [
+    "Launch estimate: ₹1,942 Cr a year (₹162 Cr/month) — Deccan Chronicle, Aug 2025",
+    "First-year spend reported: ₹3,095 Cr; ₹8.53 Cr/day; 87 crore free journeys",
+    "Reimbursement to APSRTC: ₹160 Cr/month; ₹2,160 Cr released up to Aug 2026",
+    "Runs on 7,631 buses (reported as 76% of fleet; 71% of the 10,689 buses APSRTC held in May 2026)"
+   ],
+   "refMonthlyPassInr": {
+    "value": 1010,
+    "unit": "₹/month",
+    "label": "Vijayawada/Visakhapatnam city ordinary monthly pass (2022 tariff)",
+    "basis": "official",
+    "draft": false,
+    "source": {
+     "doc": "https://apsrtc.ap.gov.in/PDFDOCS/BUS%20PASSES%20ELIGIBILITY%20CRITERIA2024.pdf",
+     "label": "APSRTC bus pass tariff (rates of 14.04.2022)"
+    }
+   },
+   "digitalToday": "UPI accepted on tickets; APSRTC app for reservations, e-wallet, city tracking",
+   "implYear": 1,
+   "goLiveYear": 2,
+   "ridership": {
+    "trips": {
+     "metro": 0,
+     "tier2": 866400,
+     "rural": 3465600,
+     "total": 4332000
+    },
+    "riders": {
+     "metro": 0,
+     "tier2": 433200,
+     "rural": 1732800,
+     "total": 2166000
+    },
+    "zeroShare": 0.554016620498615
+   },
+   "licence": {
+    "costCr": 3.1233704,
+    "priceCr": 3.7,
+    "steadyMau": 413946.6666666667
+   },
+   "impl": {
+    "costCr": 4.7635,
+    "priceCr": 7.15,
+    "minimumCr": 6.57
+   },
+   "schemeImpact": {
+    "annualCr": 3095,
+    "monthlyCr": 257.9166666666667,
+    "perDayCr": 8.479452054794521,
+    "perBusDayInr": 7932.876840485098,
+    "perTripInr": 35.3310502283105,
+    "offsetY5Cr": 3.573469088,
+    "offsetShare": 0.0011545942126009693,
+    "breakEvenVerification": 0.00034398039030694683,
+    "breakEvenVerificationFirstYear": 0.0009750602118901454,
+    "firstYearNetCostCr": 3.0178113558
+   }
+  },
+  "tg": {
+   "name": "Telangana",
+   "corporations": "TGSRTC",
+   "corpCount": 1,
+   "fleet": {
+    "value": 10221,
+    "unit": "buses",
+    "label": "TGSRTC buses as on 31-10-2026 (6,633 own + 3,588 hired)",
+    "basis": "official",
+    "draft": false,
+    "source": {
+     "doc": "https://tgsrtc.telangana.gov.in/about-the-corporation",
+     "label": "TGSRTC website, Oct 2026"
+    }
+   },
+   "dailyTrips": {
+    "value": 6114000,
+    "unit": "trips/day",
+    "label": "TGSRTC passengers per day, up to Oct 2026",
+    "basis": "official",
+    "draft": false,
+    "source": {
+     "doc": "https://tgsrtc.telangana.gov.in/about-the-corporation",
+     "label": "TGSRTC website, Oct 2026"
+    }
+   },
+   "metroCity": "Hyderabad",
+   "metroTrips": {
+    "value": 2600000,
+    "unit": "trips/day",
+    "label": "Hyderabad city bus passengers per day (~3,000 buses)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://telanganatoday.com/commuters-request-for-increase-in-rtc-buses-in-hyderabad",
+     "label": "Telangana Today, 2026"
+    }
+   },
+   "tier2Share": {
+    "value": 0.15,
+    "unit": "ratio",
+    "label": "Share of non-metro trips on tier-2 city services (Warangal, Karimnagar…)",
+    "basis": "assumption",
+    "draft": true
+   },
+   "tier2Cities": "Warangal, Karimnagar, Nizamabad, Khammam",
+   "zeroFareTrips": {
+    "value": 3500000,
+    "unit": "trips/day",
+    "label": "Mahalakshmi free trips per day (women)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.newsonair.gov.in/tgsrtc-announces-mahalakshmi-free-bus-travel-scheme-saved-travel-costs-of-women-across-state/",
+     "label": "All India Radio, Mar 2026"
+    }
+   },
+   "scheme": "Mahalakshmi",
+   "schemeSince": "9 Dec 2023",
+   "schemeAnnualCr": {
+    "value": 4305,
+    "unit": "₹ Cr/yr",
+    "label": "Mahalakshmi allocation 2025-26 (₹358.79 Cr/month)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.etvbharat.com/en/!state/mahalakshmi-scheme-crosses-200-crore-mark-in-free-bus-travel-enn25072302415",
+     "label": "ETV Bharat, Jul 2025"
+    }
+   },
+   "schemeNotes": [
+    "Allocation 2025-26: ₹4,305.49 Cr; monthly reimbursement ₹358.79 Cr — ETV Bharat, Jul 2025",
+    "Other reports cite ~₹250 Cr/month; official monthly actuals not found",
+    "Cumulative reimbursement ~₹6,700 Cr by Jul 2025 (Minister)",
+    "200 crore free journeys by Jul 2025"
+   ],
+   "refMonthlyPassInr": {
+    "value": 1400,
+    "unit": "₹/month",
+    "label": "Hyderabad ordinary general monthly pass (Jun 2025; one report says ₹1,300)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.siasat.com/telangana-tgsrtc-hikes-bus-fare-by-20-percent-3230740",
+     "label": "Siasat, Jun 2025 (pass revision)"
+    }
+   },
+   "digitalToday": "Gamyam tracking app (10 lakh+ downloads); UPI/cards via i-TIMS machines",
+   "implYear": 2,
+   "goLiveYear": 3,
+   "ridership": {
+    "trips": {
+     "metro": 2600000,
+     "tier2": 527100,
+     "rural": 2986900,
+     "total": 6114000
+    },
+    "riders": {
+     "metro": 1300000,
+     "tier2": 263550,
+     "rural": 1493450,
+     "total": 3057000
+    },
+    "zeroShare": 0.572456656853124
+   },
+   "licence": {
+    "costCr": 4.336149600000001,
+    "priceCr": 5.2,
+    "steadyMau": 955720
+   },
+   "impl": {
+    "costCr": 1.9,
+    "priceCr": 2.85,
+    "minimumCr": 2.62
+   },
+   "schemeImpact": {
+    "annualCr": 4305,
+    "monthlyCr": 358.75,
+    "perDayCr": 11.794520547945206,
+    "perBusDayInr": 11539.497649882796,
+    "perTripInr": 33.6986301369863,
+    "offsetY5Cr": 11.46030158630754,
+    "offsetShare": 0.0026620909608147596,
+    "breakEvenVerification": 0,
+    "breakEvenVerificationFirstYear": 0.0004941748553393437,
+    "firstYearNetCostCr": 2.1274227522358746
+   }
+  },
+  "ka": {
+   "name": "Karnataka",
+   "corporations": "KSRTC, BMTC, NWKRTC, KKRTC",
+   "corpCount": 4,
+   "fleet": {
+    "value": 26054,
+    "unit": "buses",
+    "label": "Fleet of four RTCs (team value case)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "docs/source/KA-TransitOS-Value-Case.pdf",
+     "label": "KA value case (team), Nov 2026"
+    }
+   },
+   "dailyTrips": {
+    "value": 12000000,
+    "unit": "trips/day",
+    "label": "Daily boardings, four RTCs (team value case)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "docs/source/KA-TransitOS-Value-Case.pdf",
+     "label": "KA value case (team), Nov 2026"
+    }
+   },
+   "metroCity": "Bengaluru",
+   "metroTrips": {
+    "value": 4200000,
+    "unit": "trips/day",
+    "label": "BMTC daily ridership (2025; 6,955 buses Aug 2026)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.motorindiaonline.in/how-bmtc-is-leading-indias-urban-mobility-revolution/",
+     "label": "MotorIndia (BMTC ridership 2025)"
+    }
+   },
+   "tier2Share": {
+    "value": 0.15,
+    "unit": "ratio",
+    "label": "Share of non-metro trips on tier-2 city services (Mysuru, Hubballi-Dharwad…)",
+    "basis": "assumption",
+    "draft": true
+   },
+   "tier2Cities": "Mysuru, Hubballi-Dharwad, Mangaluru, Belagavi, Kalaburagi",
+   "zeroFareTrips": {
+    "value": 7570000,
+    "unit": "trips/day",
+    "label": "Shakti free trips per day (team value case)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "docs/source/KA-TransitOS-Value-Case.pdf",
+     "label": "KA value case (team), Nov 2026"
+    }
+   },
+   "scheme": "Shakti",
+   "schemeSince": "11 Jun 2023",
+   "schemeAnnualCr": {
+    "value": 6676,
+    "unit": "₹ Cr/yr",
+    "label": "Shakti cost annualised: ₹20,956 Cr over 37.7 months × 12",
+    "basis": "derived",
+    "draft": false,
+    "source": {
+     "doc": "https://organiser.org/2026/08/29/377682/bharat/karnataka-transport-corporation-crisis-deepens-rs-5650cr-shakti-scheme-due-unpaid-rs-20956cr-spent-on-free-journeys/",
+     "label": "KA Minister reply in Council, Aug 2026"
+    }
+   },
+   "schemeNotes": [
+    "₹20,956 Cr cost, Jun 2023 – 31 Jul 2026; 797.16 crore free journeys (Minister, Council)",
+    "₹15,305 Cr released; ₹5,651 Cr pending with the four RTCs",
+    "Average reimbursable value: ₹26.3 per free journey",
+    "Wider dues to RTCs incl. Shakti: ₹6,362 Cr (later statement)"
+   ],
+   "refMonthlyPassInr": {
+    "value": 1200,
+    "unit": "₹/month",
+    "label": "BMTC ordinary monthly pass (Jan 2025)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://thesouthfirst.com/karnataka/karnataka-a-day-after-fare-hike-bmtc-bus-pass-rates-raised-by-up-to-25-bjp-stages-protest-at-majestic/",
+     "label": "The South First, Jan 2025 (BMTC passes)"
+    }
+   },
+   "digitalToday": "Namma BMTC app; digital ~35% of non-Shakti revenue, digital passes ~12% (Mar 2025)",
+   "implYear": 2,
+   "goLiveYear": 3,
+   "ridership": {
+    "trips": {
+     "metro": 4200000,
+     "tier2": 1170000,
+     "rural": 6630000,
+     "total": 12000000
+    },
+    "riders": {
+     "metro": 2100000,
+     "tier2": 585000,
+     "rural": 3315000,
+     "total": 6000000
+    },
+    "zeroShare": 0.6308333333333334
+   },
+   "licence": {
+    "costCr": 6.8782119999999995,
+    "priceCr": 8.3,
+    "steadyMau": 1737333.3333333333
+   },
+   "impl": {
+    "costCr": 3.1,
+    "priceCr": 4.65,
+    "minimumCr": 4.28
+   },
+   "schemeImpact": {
+    "annualCr": 6676,
+    "monthlyCr": 556.3333333333334,
+    "perDayCr": 18.29041095890411,
+    "perBusDayInr": 7020.1930447931645,
+    "perTripInr": 24.161705361828414,
+    "offsetY5Cr": 15.617247765000002,
+    "offsetShare": 0.0023393121277711206,
+    "breakEvenVerification": 0,
+    "breakEvenVerificationFirstYear": 0.0006043583163571003,
+    "firstYearNetCostCr": 4.034696120000001
+   }
+  },
+  "tn": {
+   "name": "Tamil Nadu",
+   "corporations": "MTC, SETC + 6 TNSTC regions",
+   "corpCount": 8,
+   "fleet": {
+    "value": 21527,
+    "unit": "buses",
+    "label": "Fleet of 8 corporations, Jun 2026 (team value case)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "docs/source/TN-TransitOS-Value-Case.pdf",
+     "label": "TN value case (team), Nov 2026"
+    }
+   },
+   "dailyTrips": {
+    "value": 20500000,
+    "unit": "trips/day",
+    "label": "Passengers per day 2025-26 (team value case)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "docs/source/TN-TransitOS-Value-Case.pdf",
+     "label": "TN value case (team), Nov 2026"
+    }
+   },
+   "metroCity": "Chennai",
+   "metroTrips": {
+    "value": 3531000,
+    "unit": "trips/day",
+    "label": "MTC passengers per day (MTC study, Jun 2026; 4,153 buses Oct 2026)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.dtnext.in/news/chennai/61-live-near-public-transport-in-chennai-but-only-36-have-access-to-frequent-bus-services-mtc-study",
+     "label": "DT Next, Jun 2026 (MTC study)"
+    }
+   },
+   "tier2Share": {
+    "value": 0.25,
+    "unit": "ratio",
+    "label": "Share of non-metro trips on tier-2 town services (Coimbatore, Madurai…)",
+    "basis": "assumption",
+    "draft": true
+   },
+   "tier2Cities": "Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli",
+   "zeroFareTrips": {
+    "value": 7170000,
+    "unit": "trips/day",
+    "label": "Free trips per day for women (team value case)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "docs/source/TN-TransitOS-Value-Case.pdf",
+     "label": "TN value case (team), Nov 2026"
+    }
+   },
+   "scheme": "Vettri Payanam (was Vidiyal Payanam)",
+   "schemeSince": "May 2021; expanded Oct 2026",
+   "schemeAnnualCr": {
+    "value": 3600,
+    "unit": "₹ Cr/yr",
+    "label": "Vidiyal Payanam allocation 2025-26",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.impriindia.com/insights/policy-update/free-bus-service-schemes-for-women-in-india-a-gendered-approach-to-public-transport-and-economic-inclusion/",
+     "label": "IMPRI (TN 2025-26 allocation)"
+    }
+   },
+   "schemeNotes": [
+    "Allocation: ₹3,050 Cr (2024-25) → ₹3,600 Cr (2025-26); interim 2026-27: ₹4,000 Cr",
+    "Expanded Vettri Payanam (Oct 2026): ~₹6,000 Cr a year estimated by the state",
+    "Free travel limited to town buses; 63–70% of town-bus trips",
+    "Operating cost ₹78.81/km vs earning ₹25.97/km (team value case)"
+   ],
+   "refMonthlyPassInr": {
+    "value": 1000,
+    "unit": "₹/month",
+    "label": "MTC “Gold” monthly pass (ordinary/deluxe/express)",
+    "basis": "reported",
+    "draft": false,
+    "source": {
+     "doc": "https://www.theweek.in/wire-updates/national/2025/11/28/mds34-tn-chennai-digital-bus-pass.html",
+     "label": "PTI via The Week, Nov 2025 (MTC passes)"
+    }
+   },
+   "digitalToday": "Chennai One app (5.5 lakh users); digital ~11% of MTC tickets (Oct 2025)",
+   "implYear": 3,
+   "goLiveYear": 4,
+   "ridership": {
+    "trips": {
+     "metro": 3531000,
+     "tier2": 4242250,
+     "rural": 12726750,
+     "total": 20500000
+    },
+    "riders": {
+     "metro": 1765500,
+     "tier2": 2121125,
+     "rural": 6363375,
+     "total": 10250000
+    },
+    "zeroShare": 0.3497560975609756
+   },
+   "licence": {
+    "costCr": 8.536672000000001,
+    "priceCr": 10.2,
+    "steadyMau": 2560033.3333333335
+   },
+   "impl": {
+    "costCr": 4.7,
+    "priceCr": 7.05,
+    "minimumCr": 6.49
+   },
+   "schemeImpact": {
+    "annualCr": 3600,
+    "monthlyCr": 300,
+    "perDayCr": 9.863013698630137,
+    "perBusDayInr": 4581.694476067329,
+    "perTripInr": 13.75594658107411,
+    "offsetY5Cr": 16.96983794129268,
+    "offsetShare": 0.0047138438725813,
+    "breakEvenVerification": 0,
+    "breakEvenVerificationFirstYear": 0.0007962473636619239,
+    "firstYearNetCostCr": 2.866490509182926
+   }
+  }
+ },
+ "devContract": {
+  "teamHeads": 21,
+  "teamMonthlyCr": 0.333,
+  "lines": [
+   {
+    "name": "Engineering team — build",
+    "cr": 2.664,
+    "note": "21 people × 8 months"
+   },
+   {
+    "name": "Pilot & hypercare",
+    "cr": 0.49950000000000006,
+    "note": "3 months at 50% team"
+   },
+   {
+    "name": "Project management, documentation & approvals",
+    "cr": 0.2,
+    "note": "PMO, SRS/design docs, govt liaison"
+   },
+   {
+    "name": "Cloud environments — build & pilot",
+    "cr": 0.35,
+    "note": "MeitY-empanelled dev/test/prod"
+   },
+   {
+    "name": "Security audit (CERT-In empanelled)",
+    "cr": 0.25,
+    "note": "VAPT + application audit"
+   },
+   {
+    "name": "Payment gateway, SMS DLT, maps & API set-up",
+    "cr": 0.15,
+    "note": "Integration & certification"
+   },
+   {
+    "name": "Pilot QR validator devices",
+    "cr": 0.3,
+    "note": "300 handhelds × ₹10,000"
+   },
+   {
+    "name": "Training of depot staff",
+    "cr": 0.25,
+    "note": "Train-the-trainer, ~₹20,000 per depot"
+   },
+   {
+    "name": "Legal, app stores, insurance & misc.",
+    "cr": 0.1,
+    "note": ""
+   }
+  ],
+  "directCr": 4.7635,
+  "riskCr": 0.714525,
+  "warrantyCr": 0.238175,
+  "costBasisCr": 5.7162,
+  "minimumCr": 6.57,
+  "recommendedCr": 7.15,
+  "premiumAddCr": 3,
+  "premiumCr": 10.15,
+  "v1": {
+   "lowCr": 4,
+   "baseCr": 5,
+   "highCr": 6,
+   "v1BuildCostCr": 4.27,
+   "saasPerBusMonthInr": 200,
+   "amcRate": 0.18
+  },
+  "draft": true
+ },
+ "premiumScope": [
+  {
+   "name": "NCMC / open-loop card integration",
+   "cr": 0.8
+  },
+  {
+   "name": "Direct AIS-140 telematics integration",
+   "cr": 0.5
+  },
+  {
+   "name": "Subsidy-audit & BI analytics module",
+   "cr": 0.6
+  },
+  {
+   "name": "Extended hypercare (+6 months)",
+   "cr": 0.5
+  }
+ ],
+ "apScheme": {
+  "launchEstimateCr": 1942,
+  "firstYearCr": 3095,
+  "perDayCr": 8.53,
+  "reimbursedToAug2026Cr": 2160,
+  "monthlyReimbursementCr": 160,
+  "schemeBuses": 7631,
+  "journeysYear1Cr": 87,
+  "unreleasedGapCr": 935,
+  "sources": [
+   {
+    "doc": "https://www.thenewsminute.com/andhra-pradesh/andhra-women-availed-87-crore-fare-free-bus-rides-in-first-year-of-stree-shakti-scheme",
+    "label": "AP Govt release via The News Minute, Aug 2026"
+   },
+   {
+    "doc": "https://www.thehansindia.com/news/cities/amaravati/stree-shakti-crosses-100-cr-free-journeys-saves-women-rs-3550-cr-1129819",
+    "label": "The Hans India, Oct 2026"
+   },
+   {
+    "doc": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-cm-launches-stree-shakti-statewide-free-bus-travel-scheme-for-women-1897697",
+    "label": "Deccan Chronicle, Aug 2025"
+   }
+  ]
+ },
+ "kaScheme": {
+  "totalCr": 20956,
+  "releasedCr": 15305,
+  "pendingCr": 5651,
+  "journeysCr": 797.16,
+  "months": 37.67
+ },
+ "passPricing": [
+  {
+   "key": "ap",
+   "state": "Andhra Pradesh",
+   "monthly": 1010,
+   "weekly": 300,
+   "annual": 10100,
+   "annualSaving": 0.16666666666666663,
+   "weeklyPremium": 0.30000000000000004
+  },
+  {
+   "key": "tg",
+   "state": "Telangana",
+   "monthly": 1400,
+   "weekly": 420,
+   "annual": 14000,
+   "annualSaving": 0.16666666666666663,
+   "weeklyPremium": 0.2999999999999998
+  },
+  {
+   "key": "ka",
+   "state": "Karnataka",
+   "monthly": 1200,
+   "weekly": 360,
+   "annual": 12000,
+   "annualSaving": 0.16666666666666663,
+   "weeklyPremium": 0.30000000000000004
+  },
+  {
+   "key": "tn",
+   "state": "Tamil Nadu",
+   "monthly": 1000,
+   "weekly": 300,
+   "annual": 10000,
+   "annualSaving": 0.16666666666666663,
+   "weeklyPremium": 0.30000000000000004
+  }
+ ],
+ "peakScenarios": [
+  {
+   "city": "Hyderabad",
+   "paidTripsDaily": 1111612.6921818778,
+   "peakTripsDaily": 444645.0768727511,
+   "premiumCr": 25.878343473994114,
+   "incentiveCostCr": 8.803972522080473,
+   "netCr": 17.074370951913643
+  },
+  {
+   "city": "Bengaluru",
+   "paidTripsDaily": 1550500,
+   "peakTripsDaily": 620200,
+   "premiumCr": 36.09564,
+   "incentiveCostCr": 12.27996,
+   "netCr": 23.81568
+  },
+  {
+   "city": "Chennai",
+   "paidTripsDaily": 2296011.2195121953,
+   "peakTripsDaily": 918404.4878048782,
+   "premiumCr": 53.45114119024391,
+   "incentiveCostCr": 18.18440885853659,
+   "netCr": 35.26673233170732
+  }
+ ],
+ "runCostY5": [
+  {
+   "name": "Cloud hosting, database, CDN & bandwidth",
+   "cr": 8.813066000000001
+  },
+  {
+   "name": "Maps & location APIs",
+   "cr": 1.7626131999999999
+  },
+  {
+   "name": "SMS / OTP",
+   "cr": 0.5875377333333334
+  },
+  {
+   "name": "GPS telemetry ingestion",
+   "cr": 3.287568
+  },
+  {
+   "name": "Maintenance & feature team",
+   "cr": 2.0159999999999996
+  },
+  {
+   "name": "Upgrades reserve",
+   "cr": 0.8
+  },
+  {
+   "name": "Security & monitoring",
+   "cr": 0.45
+  },
+  {
+   "name": "State helpdesks & account managers",
+   "cr": 2.4
+  },
+  {
+   "name": "Compliance & administration",
+   "cr": 0.4
+  },
+  {
+   "name": "Marketing, ad sales & business development",
+   "cr": 3.2688654091425002
+  }
+ ],
+ "sensitivity": [
+  {
+   "name": "Digital adoption ±25%",
+   "operatorLo": 20.5075780274275,
+   "operatorHi": 18.763700379045833,
+   "programmeLo": 20.229955655602033,
+   "programmeHi": 37.71897142600339
+  },
+  {
+   "name": "Effective CPM ±25%",
+   "operatorLo": 17.716773794094166,
+   "operatorHi": 21.55450461237917,
+   "programmeLo": 26.256070877850842,
+   "programmeHi": 31.692856203754594
+  },
+  {
+   "name": "Ad fill rate 50% / 80%",
+   "operatorLo": 17.864378825566675,
+   "operatorHi": 21.406899580906675,
+   "programmeLo": 26.465178005770227,
+   "programmeHi": 31.483749075835227
+  },
+  {
+   "name": "Cloud cost per user ±25%",
+   "operatorLo": 17.432372703236677,
+   "operatorHi": 21.838905703236673,
+   "programmeLo": 26.771197040802726,
+   "programmeHi": 31.17773004080272
+  },
+  {
+   "name": "Team cost ±25%",
+   "operatorLo": 19.131639203236674,
+   "operatorHi": 20.139639203236676,
+   "programmeLo": 28.470463540802726,
+   "programmeHi": 29.47846354080273
+  },
+  {
+   "name": "Pass uptake 5% / 12%",
+   "operatorLo": 19.635639203236675,
+   "operatorHi": 19.635639203236675,
+   "programmeLo": 18.161661174929517,
+   "programmeHi": 43.39153336196699
+  },
+  {
+   "name": "New-revenue share of passes 10% / 20%",
+   "operatorLo": 19.635639203236675,
+   "operatorHi": 19.635639203236675,
+   "programmeLo": 19.031656767585982,
+   "programmeHi": 38.91727031401946
+  }
+ ],
+ "tierAds": {
+  "cons": [
+   {
+    "tier": "metro",
+    "label": "Metro cities",
+    "mau": 1350433.3333333333,
+    "dau": 607695,
+    "impressionsPerDau": 3,
+    "fill": 0.5,
+    "ecpm": 60,
+    "demand": "High",
+    "annualCr": 1.7966502674999998,
+    "monthlyCr": 0.14972085562499998
+   },
+   {
+    "tier": "tier2",
+    "label": "Tier-2 cities",
+    "mau": 568046.6666666667,
+    "dau": 255621,
+    "impressionsPerDau": 3,
+    "fill": 0.5,
+    "ecpm": 35,
+    "demand": "Medium",
+    "annualCr": 0.4408503671249999,
+    "monthlyCr": 0.03673753059374999
+   },
+   {
+    "tier": "rural",
+    "label": "Towns & rural",
+    "mau": 1019208.6666666667,
+    "dau": 458643.9,
+    "impressionsPerDau": 3,
+    "fill": 0.5,
+    "ecpm": 15,
+    "demand": "Low",
+    "annualCr": 0.3389951725875,
+    "monthlyCr": 0.028249597715625
+   }
+  ],
+  "base": [
+   {
+    "tier": "metro",
+    "label": "Metro cities",
+    "mau": 2250722.222222222,
+    "dau": 1012825,
+    "impressionsPerDau": 4,
+    "fill": 0.65,
+    "ecpm": 100,
+    "demand": "High",
+    "annualCr": 8.650538325,
+    "monthlyCr": 0.72087819375
+   },
+   {
+    "tier": "tier2",
+    "label": "Tier-2 cities",
+    "mau": 946744.4444444445,
+    "dau": 426035,
+    "impressionsPerDau": 4,
+    "fill": 0.65,
+    "ecpm": 60,
+    "demand": "Medium",
+    "annualCr": 2.183258961,
+    "monthlyCr": 0.18193824675
+   },
+   {
+    "tier": "rural",
+    "label": "Towns & rural",
+    "mau": 1698681.1111111115,
+    "dau": 764406.5,
+    "impressionsPerDau": 4,
+    "fill": 0.65,
+    "ecpm": 30,
+    "demand": "Low",
+    "annualCr": 1.95863877495,
+    "monthlyCr": 0.1632198979125
+   }
+  ],
+  "opt": [
+   {
+    "tier": "metro",
+    "label": "Metro cities",
+    "mau": 2925938.888888889,
+    "dau": 1316672.5,
+    "impressionsPerDau": 5,
+    "fill": 0.8,
+    "ecpm": 150,
+    "demand": "High",
+    "annualCr": 25.951614975000002,
+    "monthlyCr": 2.1626345812500003
+   },
+   {
+    "tier": "tier2",
+    "label": "Tier-2 cities",
+    "mau": 1230767.7777777775,
+    "dau": 553845.5,
+    "impressionsPerDau": 5,
+    "fill": 0.8,
+    "ecpm": 90,
+    "demand": "Medium",
+    "annualCr": 6.549776883000001,
+    "monthlyCr": 0.5458147402500001
+   },
+   {
+    "tier": "rural",
+    "label": "Towns & rural",
+    "mau": 2208285.4444444445,
+    "dau": 993728.4500000001,
+    "impressionsPerDau": 5,
+    "fill": 0.8,
+    "ecpm": 50,
+    "demand": "Low",
+    "annualCr": 6.528795916500002,
+    "monthlyCr": 0.5440663263750002
+   }
+  ]
+ },
+ "cityAds": {
+  "cons": [
+   {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "annualCr": 1.0073354
+   },
+   {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "annualCr": 1.3195417999999999
+   },
+   {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "annualCr": 0.9697730675
+   }
+  ],
+  "base": [
+   {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "annualCr": 3.442726
+   },
+   {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "annualCr": 4.9459420000000005
+   },
+   {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "annualCr": 3.261870325
+   }
+  ],
+  "opt": [
+   {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "annualCr": 9.328178000000001
+   },
+   {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "annualCr": 13.837826
+   },
+   {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "annualCr": 8.785610975
+   }
+  ]
+ },
+ "results": {
+  "cons": {
+   "scn": "cons",
+   "states": {
+    "ap": {
+     "key": "ap",
+     "opIdx": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       12996,
+       25992,
+       38988,
+       51984
+      ],
+      "rural": [
+       0,
+       20793.6,
+       41587.2,
+       72777.6,
+       103968
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       28880,
+       57760,
+       86640,
+       115520
+      ],
+      "rural": [
+       0,
+       46207.99999999999,
+       92415.99999999999,
+       161728,
+       231040
+      ]
+     },
+     "mauTotal": [
+      0,
+      75088,
+      150176,
+      248368,
+      346560
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       14230620,
+       28461240,
+       42691860,
+       56922480
+      ],
+      "rural": [
+       0,
+       22768992,
+       45537984,
+       79691472,
+       113844960
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       0.0224132265,
+       0.044826453,
+       0.0672396795,
+       0.089652906
+      ],
+      "rural": [
+       0,
+       0.015369069600000002,
+       0.030738139200000004,
+       0.0537917436,
+       0.07684534800000001
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "adGross": [
+      0,
+      0.0377822961,
+      0.3255645922,
+      0.3710314231,
+      0.416498254
+     ],
+     "adGovShare": [
+      0,
+      0.009445574025,
+      0.08139114805,
+      0.092757855775,
+      0.1041245635
+     ],
+     "adOperator": [
+      0,
+      0.028336722075,
+      0.24417344415,
+      0.27827356732499997,
+      0.3123736905
+     ],
+     "passGross": [
+      0,
+      1.2098184,
+      2.4196368,
+      3.9416664,
+      5.4636960000000006
+     ],
+     "passIncr": [
+      0,
+      0.12098184000000001,
+      0.24196368000000001,
+      0.39416664,
+      0.5463696000000001
+     ],
+     "pgCost": [
+      0,
+      0.006049092000000001,
+      0.012098184000000001,
+      0.019708332,
+      0.027318480000000003
+     ],
+     "digitalTripsDaily": [
+      0,
+      67579.2,
+      135158.4,
+      223531.2,
+      311904
+     ],
+     "paperSaving": [
+      0,
+      0.098665632,
+      0.197331264,
+      0.326355552,
+      0.45537984000000004
+     ],
+     "conductorHoursDaily": [
+      0,
+      213.096,
+      426.192,
+      704.856,
+      983.52
+     ],
+     "passHolders": [
+      0,
+      1674.3999999999999,
+      3348.7999999999997,
+      5538.4,
+      7728
+     ],
+     "implFee": [
+      7.15,
+      0,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      3.7,
+      3.8850000000000002,
+      4.07925,
+      4.2832125
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "govFees": [
+      7.15,
+      3.7,
+      3.8850000000000002,
+      4.07925,
+      4.2832125
+     ],
+     "govNet": [
+      -7.15,
+      -3.476956045975,
+      -3.3764120919500002,
+      -3.2856782842250003,
+      -3.2046569765
+     ],
+     "implCost": [
+      5.478024999999999,
+      0,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0.1351584,
+      0.2703168,
+      0.4470624,
+      0.623808
+     ],
+     "mapsCost": [
+      0,
+      0.02703168,
+      0.05406336,
+      0.08941247999999999,
+      0.1247616
+     ],
+     "smsCost": [
+      0,
+      0.00901056,
+      0.01802112,
+      0.029804160000000003,
+      0.0415872
+     ],
+     "telemetryCost": [
+      0,
+      0.513072,
+      0.513072,
+      0.513072,
+      0.513072
+     ],
+     "adCommissionCost": [
+      0,
+      0.005667344415,
+      0.04883468883,
+      0.055654713465,
+      0.062474738099999996
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "directCost": [
+      5.478024999999999,
+      0.689939984415,
+      0.90430796883,
+      1.135005753465,
+      1.3657035381
+     ]
+    },
+    "tg": {
+     "key": "tg",
+     "opIdx": [
+      0,
+      0,
+      1,
+      2,
+      3
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       62400,
+       117000,
+       171600
+      ],
+      "tier2": [
+       0,
+       0,
+       7906.5,
+       15813,
+       23719.5
+      ],
+      "rural": [
+       0,
+       0,
+       17921.399999999998,
+       35842.799999999996,
+       62724.90000000001
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       138666.66666666666,
+       260000,
+       381333.3333333333
+      ],
+      "tier2": [
+       0,
+       0,
+       17570,
+       35140,
+       52710
+      ],
+      "rural": [
+       0,
+       0,
+       39825.33333333333,
+       79650.66666666666,
+       139388.6666666667
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      196062,
+      374790.6666666666,
+      573432
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       68328000,
+       128115000,
+       187902000
+      ],
+      "tier2": [
+       0,
+       0,
+       8657617.5,
+       17315235,
+       25972852.5
+      ],
+      "rural": [
+       0,
+       0,
+       19623933,
+       39247866,
+       68683765.5
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0.1844856,
+       0.3459105,
+       0.5073354
+      ],
+      "tier2": [
+       0,
+       0,
+       0.0136357475625,
+       0.027271495125,
+       0.0409072426875
+      ],
+      "rural": [
+       0,
+       0,
+       0.013246154774999996,
+       0.026492309549999992,
+       0.046361541712499996
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      0.75,
+      0.75
+     ],
+     "adGross": [
+      0,
+      0,
+      0.21136750233749999,
+      1.149674304675,
+      1.3446041844
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0.052841875584374996,
+      0.28741857616875,
+      0.3361510461
+     ],
+     "adOperator": [
+      0,
+      0,
+      0.15852562675312498,
+      0.86225572850625,
+      1.0084531383000002
+     ],
+     "passGross": [
+      0,
+      0,
+      6.168413221458946,
+      11.714323335296042,
+      17.617801628393853
+     ],
+     "passIncr": [
+      0,
+      0,
+      0.6168413221458947,
+      1.1714323335296042,
+      1.7617801628393854
+     ],
+     "pgCost": [
+      0,
+      0,
+      0.030842066107294733,
+      0.05857161667648021,
+      0.08808900814196927
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      176455.8,
+      337311.6,
+      516088.80000000005
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0.25762546799999997,
+      0.4924749359999999,
+      0.7534896480000002
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      545.5680088321884,
+      1042.9037638207392,
+      1595.6491030421982
+     ],
+     "passHolders": [
+      0,
+      0,
+      4191.25014720314,
+      8011.962730345655,
+      12258.351717369971
+     ],
+     "implFee": [
+      0,
+      2.85,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      5.2,
+      5.460000000000001,
+      5.7330000000000005
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "govFees": [
+      0,
+      2.85,
+      5.2,
+      5.460000000000001,
+      5.7330000000000005
+     ],
+     "govNet": [
+      0,
+      -2.85,
+      -4.303533400377025,
+      -3.567245770978127,
+      -2.9696681512025846
+     ],
+     "implCost": [
+      0,
+      2.1849999999999996,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0.3529116,
+      0.6746232,
+      1.0321776
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0.07058231999999999,
+      0.13492463999999998,
+      0.20643552
+     ],
+     "smsCost": [
+      0,
+      0,
+      0.023527440000000004,
+      0.04497488,
+      0.06881184
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      0.490608,
+      0.490608,
+      0.490608
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0.031705125350624995,
+      0.17245114570125,
+      0.20169062766
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "directCost": [
+      0,
+      2.1849999999999996,
+      0.9693344853506249,
+      1.51758186570125,
+      1.9997235876600001
+     ]
+    },
+    "ka": {
+     "key": "ka",
+     "opIdx": [
+      0,
+      0,
+      1,
+      2,
+      3
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       100800,
+       189000,
+       277200
+      ],
+      "tier2": [
+       0,
+       0,
+       17550,
+       35100,
+       52650
+      ],
+      "rural": [
+       0,
+       0,
+       39780,
+       79560,
+       139230
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       224000,
+       420000,
+       616000
+      ],
+      "tier2": [
+       0,
+       0,
+       39000,
+       78000,
+       117000
+      ],
+      "rural": [
+       0,
+       0,
+       88400,
+       176800,
+       309400
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      351400,
+      674800,
+      1042400
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       110376000,
+       206955000,
+       303534000
+      ],
+      "tier2": [
+       0,
+       0,
+       19217250,
+       38434500,
+       57651750
+      ],
+      "rural": [
+       0,
+       0,
+       43559100,
+       87118200,
+       152456850
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0.2980152,
+       0.5587785,
+       0.8195417999999999
+      ],
+      "tier2": [
+       0,
+       0,
+       0.03026716875,
+       0.0605343375,
+       0.09080150625
+      ],
+      "rural": [
+       0,
+       0,
+       0.029402392500000006,
+       0.05880478500000001,
+       0.10290837375
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      0.75,
+      0.75
+     ],
+     "adGross": [
+      0,
+      0,
+      0.35768476125,
+      1.4281176224999999,
+      1.76325168
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0.0894211903125,
+      0.35702940562499996,
+      0.44081292
+     ],
+     "adOperator": [
+      0,
+      0,
+      0.2682635709375,
+      1.0710882168749998,
+      1.32243876
+     ],
+     "passGross": [
+      0,
+      0,
+      7.906221,
+      15.068202000000001,
+      22.817601
+     ],
+     "passIncr": [
+      0,
+      0,
+      0.7906221000000001,
+      1.5068202000000002,
+      2.2817601
+     ],
+     "pgCost": [
+      0,
+      0,
+      0.039531105000000004,
+      0.07534101000000001,
+      0.114088005
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      316260,
+      607320,
+      938160
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0.4617396,
+      0.8866872,
+      1.3697136
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      916.2755,
+      1759.541,
+      2718.0579999999995
+     ],
+     "passHolders": [
+      0,
+      0,
+      6486.258333333333,
+      12455.683333333334,
+      19240.966666666667
+     ],
+     "implFee": [
+      0,
+      4.65,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      8.3,
+      8.715000000000002,
+      9.15075
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "govFees": [
+      0,
+      4.65,
+      8.3,
+      8.715000000000002,
+      9.15075
+     ],
+     "govNet": [
+      0,
+      -4.65,
+      -6.997748214687501,
+      -6.0398042043750015,
+      -5.172551385
+     ],
+     "implCost": [
+      0,
+      3.565,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0.63252,
+      1.21464,
+      1.87632
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0.126504,
+      0.242928,
+      0.375264
+     ],
+     "smsCost": [
+      0,
+      0,
+      0.042168,
+      0.080976,
+      0.125088
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      1.250592,
+      1.250592,
+      1.250592
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0.0536527141875,
+      0.21421764337499996,
+      0.26448775199999996
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "directCost": [
+      0,
+      3.565,
+      2.1054367141874994,
+      3.003353643375,
+      3.8917517519999993
+     ]
+    },
+    "tn": {
+     "key": "tn",
+     "opIdx": [
+      0,
+      0,
+      0,
+      1,
+      2
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       0,
+       84744,
+       158895
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       63633.75,
+       127267.5
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       76360.5,
+       152721
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       0,
+       188320,
+       353100
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       141408.33333333334,
+       282816.6666666667
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       169690,
+       339380
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      0,
+      499418.3333333334,
+      975296.6666666667
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       0,
+       92794680,
+       173990025
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       69678956.25,
+       139357912.5
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       83614747.5,
+       167229495
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0,
+       0.25054563599999996,
+       0.4697730675
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       0.10974435609374998,
+       0.21948871218749996
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       0.056439954562500005,
+       0.11287990912500001
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      0,
+      0.75
+     ],
+     "adGross": [
+      0,
+      0,
+      0,
+      0.41672994665624996,
+      1.5521416888125
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0,
+      0.10418248666406249,
+      0.388035422203125
+     ],
+     "adOperator": [
+      0,
+      0,
+      0,
+      0.31254745999218747,
+      1.1641062666093749
+     ],
+     "passGross": [
+      0,
+      0,
+      0,
+      14.795178329268296,
+      28.67195217073171
+     ],
+     "passIncr": [
+      0,
+      0,
+      0,
+      1.4795178329268297,
+      2.867195217073171
+     ],
+     "pgCost": [
+      0,
+      0,
+      0,
+      0.07397589164634148,
+      0.14335976085365856
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      0,
+      449476.5,
+      877767
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0,
+      0.65623569,
+      1.28153982
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      0,
+      1723.3586780487808,
+      3365.487131707317
+     ],
+     "passHolders": [
+      0,
+      0,
+      0,
+      16237.186300813011,
+      31709.03552845529
+     ],
+     "implFee": [
+      0,
+      0,
+      7.05,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      0,
+      10.2,
+      10.709999999999999
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "govFees": [
+      0,
+      0,
+      7.05,
+      10.2,
+      10.709999999999999
+     ],
+     "govNet": [
+      0,
+      0,
+      -7.05,
+      -8.034039882055449,
+      -6.316589301577362
+     ],
+     "implCost": [
+      0,
+      0,
+      5.404999999999999,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0,
+      0.898953,
+      1.755534
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0,
+      0.1797906,
+      0.3511068
+     ],
+     "smsCost": [
+      0,
+      0,
+      0,
+      0.05993020000000001,
+      0.11703560000000002
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      0,
+      1.033296,
+      1.033296
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0,
+      0.06250949199843749,
+      0.23282125332187498
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "directCost": [
+      0,
+      0,
+      5.404999999999999,
+      2.2344792919984373,
+      3.489793653321875
+     ]
+    }
+   },
+   "adGross": [
+    0,
+    0.0377822961,
+    0.8946168557875,
+    3.36555329693125,
+    5.0764958072125
+   ],
+   "passGross": [
+    0,
+    1.2098184,
+    16.49427102145895,
+    45.51937006456434,
+    74.57105079912557
+   ],
+   "passIncr": [
+    0,
+    0.12098184000000001,
+    1.6494271021458948,
+    4.551937006456434,
+    7.457105079912557
+   ],
+   "mau": [
+    0,
+    75088,
+    697638,
+    1797377,
+    2937688.666666667
+   ],
+   "digitalTripsDaily": [
+    0,
+    67579.2,
+    627874.2,
+    1617639.3,
+    2643919.8
+   ],
+   "conductorHoursDaily": [
+    0,
+    213.096,
+    1888.0355088321885,
+    5230.65944186952,
+    8662.714234749516
+   ],
+   "passHolders": [
+    0,
+    1674.3999999999999,
+    14026.308480536472,
+    42243.232364491996,
+    70936.35391249193
+   ],
+   "operator": {
+    "rev": {
+     "implementation": [
+      7.15,
+      7.5,
+      7.05,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      3.7,
+      17.385,
+      28.454250000000002,
+      29.876962500000005
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "adOperator": [
+      0,
+      0.028336722075,
+      0.6709626418406249,
+      2.524164972698437,
+      3.807371855409375
+     ]
+    },
+    "revenue": [
+     7.15,
+     11.228336722075,
+     25.105962641840627,
+     30.978414972698438,
+     33.684334355409376
+    ],
+    "direct": {
+     "implementation": [
+      5.478024999999999,
+      5.75,
+      5.404999999999999,
+      0,
+      0
+     ],
+     "cloud": [
+      0,
+      0.1351584,
+      1.2557483999999999,
+      3.2352786,
+      5.2878396
+     ],
+     "maps": [
+      0,
+      0.02703168,
+      0.25114968,
+      0.64705572,
+      1.0575679199999999
+     ],
+     "sms": [
+      0,
+      0.00901056,
+      0.08371656,
+      0.21568524000000003,
+      0.35252264
+     ],
+     "telemetry": [
+      0,
+      0.513072,
+      2.254272,
+      3.287568,
+      3.287568
+     ],
+     "adCommission": [
+      0,
+      0.005667344415,
+      0.134192528368125,
+      0.5048329945396874,
+      0.761474371081875
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "directCost": [
+     5.478024999999999,
+     6.439939984415,
+     9.384079168368125,
+     7.890420554539688,
+     10.746972531081875
+    ],
+    "grossProfit": [
+     1.6719750000000015,
+     4.788396737659999,
+     15.721883473472502,
+     23.08799441815875,
+     22.937361824327503
+    ],
+    "grossMargin": [
+     0.23384265734265755,
+     0.4264564606658058,
+     0.6262210972651978,
+     0.7452929544170163,
+     0.680950425865963
+    ],
+    "opex": {
+     "coreTeam": [
+      0,
+      2.0159999999999996,
+      2.0159999999999996,
+      2.0159999999999996,
+      2.0159999999999996
+     ],
+     "upgrades": [
+      0,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "security": [
+      0,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ],
+     "compliance": [
+      0,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "marketing": [
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "stateSupport": [
+      0,
+      0.6,
+      1.7999999999999998,
+      2.4,
+      2.4
+     ]
+    },
+    "opexTotal": [
+     0,
+     4.866,
+     6.066,
+     6.666,
+     6.666
+    ],
+    "operatingProfit": [
+     1.6719750000000015,
+     -0.07760326234000026,
+     9.655883473472503,
+     16.42199441815875,
+     16.271361824327503
+    ],
+    "operatingMargin": [
+     0.23384265734265755,
+     -0.006911376480848818,
+     0.38460518766886004,
+     0.5301108669578997,
+     0.48305427836707365
+    ],
+    "cumulative": [
+     1.6719750000000015,
+     1.5943717376600013,
+     11.250255211132504,
+     27.672249629291255,
+     43.94361145361876
+    ],
+    "breakEvenYear": 1
+   },
+   "government": {
+    "adShare": [
+     0,
+     0.009445574025,
+     0.223654213946875,
+     0.8413883242328125,
+     1.269123951803125
+    ],
+    "passIncr": [
+     0,
+     0.12098184000000001,
+     1.6494271021458948,
+     4.551937006456434,
+     7.457105079912557
+    ],
+    "paperSaving": [
+     0,
+     0.098665632,
+     0.9166963319999999,
+     2.361753378,
+     3.860122908
+    ],
+    "fees": [
+     7.15,
+     11.200000000000001,
+     24.435000000000002,
+     28.454250000000002,
+     29.876962500000005
+    ],
+    "pgCost": [
+     0,
+     0.006049092000000001,
+     0.08247135510729474,
+     0.22759685032282173,
+     0.3728552539956278
+    ],
+    "net": [
+     -7.15,
+     -10.976956045975001,
+     -21.727693707014527,
+     -20.926768141633577,
+     -17.663465814279945
+    ]
+   },
+   "programme": {
+    "surplus": [
+     -5.478024999999999,
+     -11.054559308315001,
+     -12.071810233542024,
+     -4.504773723474827,
+     -1.3921039899524423
+    ]
+   },
+   "mauCrossesQ7Year": null
+  },
+  "base": {
+   "scn": "base",
+   "states": {
+    "ap": {
+     "key": "ap",
+     "opIdx": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       21660,
+       43320,
+       64980,
+       86640
+      ],
+      "rural": [
+       0,
+       34656,
+       69312,
+       121296.00000000001,
+       173280
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       48133.333333333336,
+       96266.66666666667,
+       144400,
+       192533.33333333334
+      ],
+      "rural": [
+       0,
+       77013.33333333333,
+       154026.66666666666,
+       269546.6666666667,
+       385066.6666666667
+      ]
+     },
+     "mauTotal": [
+      0,
+      125146.66666666666,
+      250293.3333333333,
+      413946.6666666667,
+      577600
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       31623600,
+       63247200,
+       94870800,
+       126494400
+      ],
+      "rural": [
+       0,
+       50597760,
+       101195520,
+       177092160.00000003,
+       252988800
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       0.110998836,
+       0.221997672,
+       0.332996508,
+       0.443995344
+      ],
+      "rural": [
+       0,
+       0.0887990688,
+       0.1775981376,
+       0.3107967408000001,
+       0.443995344
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "adGross": [
+      0,
+      0.1997979048,
+      0.8995958096000001,
+      1.1437932488000002,
+      1.387990688
+     ],
+     "adGovShare": [
+      0,
+      0.0499494762,
+      0.22489895240000002,
+      0.28594831220000005,
+      0.346997672
+     ],
+     "adOperator": [
+      0,
+      0.1498484286,
+      0.6746968572,
+      0.8578449366000002,
+      1.0409930159999998
+     ],
+     "passGross": [
+      0,
+      3.2261824,
+      6.4523648,
+      10.5111104,
+      14.569856000000001
+     ],
+     "passIncr": [
+      0,
+      0.48392736,
+      0.96785472,
+      1.5766665599999998,
+      2.1854784
+     ],
+     "pgCost": [
+      0,
+      0.016130912,
+      0.032261824,
+      0.052555552,
+      0.07284928
+     ],
+     "digitalTripsDaily": [
+      0,
+      112632,
+      225264,
+      372552,
+      519840
+     ],
+     "paperSaving": [
+      0,
+      0.16444272,
+      0.32888544,
+      0.5439259200000001,
+      0.7589664
+     ],
+     "conductorHoursDaily": [
+      0,
+      355.16,
+      710.32,
+      1174.76,
+      1639.2
+     ],
+     "passHolders": [
+      0,
+      4465.066666666667,
+      8930.133333333333,
+      14769.066666666666,
+      20608
+     ],
+     "implFee": [
+      7.15,
+      0,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      3.7,
+      3.8850000000000002,
+      4.07925,
+      4.2832125
+     ],
+     "modules": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ],
+     "govFees": [
+      7.15,
+      3.7,
+      4.385,
+      4.07925,
+      4.2832125
+     ],
+     "govNet": [
+      -7.15,
+      -3.0178113558,
+      -2.8956227115999997,
+      -1.7252647598000002,
+      -1.0646193080000004
+     ],
+     "implCost": [
+      4.7635,
+      0,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0.225264,
+      0.450528,
+      0.745104,
+      1.03968
+     ],
+     "mapsCost": [
+      0,
+      0.04505279999999999,
+      0.09010559999999998,
+      0.1490208,
+      0.207936
+     ],
+     "smsCost": [
+      0,
+      0.0150176,
+      0.0300352,
+      0.049673600000000005,
+      0.069312
+     ],
+     "telemetryCost": [
+      0,
+      0.513072,
+      0.513072,
+      0.513072,
+      0.513072
+     ],
+     "adCommissionCost": [
+      0,
+      0.02996968572,
+      0.13493937144,
+      0.17156898732000003,
+      0.20819860319999997
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0.3,
+      0,
+      0
+     ],
+     "directCost": [
+      4.7635,
+      0.82837608572,
+      1.51868017144,
+      1.6284393873199998,
+      2.0381986031999997
+     ]
+    },
+    "tg": {
+     "key": "tg",
+     "opIdx": [
+      0,
+      0,
+      1,
+      2,
+      3
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       104000,
+       195000,
+       286000
+      ],
+      "tier2": [
+       0,
+       0,
+       13177.5,
+       26355,
+       39532.5
+      ],
+      "rural": [
+       0,
+       0,
+       29869,
+       59738,
+       104541.50000000001
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       231111.1111111111,
+       433333.3333333333,
+       635555.5555555555
+      ],
+      "tier2": [
+       0,
+       0,
+       29283.333333333332,
+       58566.666666666664,
+       87850
+      ],
+      "rural": [
+       0,
+       0,
+       66375.55555555555,
+       132751.1111111111,
+       232314.44444444447
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      326770,
+      624651.1111111111,
+      955720
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       151840000,
+       284700000,
+       417560000
+      ],
+      "tier2": [
+       0,
+       0,
+       19239150,
+       38478300,
+       57717450
+      ],
+      "rural": [
+       0,
+       0,
+       43608740,
+       87217480,
+       152630590.00000003
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0.888264,
+       1.665495,
+       2.442726
+      ],
+      "tier2": [
+       0,
+       0,
+       0.0675294165,
+       0.135058833,
+       0.2025882495
+      ],
+      "rural": [
+       0,
+       0,
+       0.07653333870000001,
+       0.15306667740000002,
+       0.2678666854500001
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      1.5,
+      1.5
+     ],
+     "adGross": [
+      0,
+      0,
+      1.0323267552000002,
+      3.4536205104,
+      4.413180934950001
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0.25808168880000004,
+      0.8634051276,
+      1.1032952337375002
+     ],
+     "adOperator": [
+      0,
+      0,
+      0.7742450664000001,
+      2.5902153828,
+      3.3098857012125005
+     ],
+     "passGross": [
+      0,
+      0,
+      16.449101923890524,
+      31.23819556078944,
+      46.9808043423836
+     ],
+     "passIncr": [
+      0,
+      0,
+      2.4673652885835784,
+      4.685729334118416,
+      7.04712065135754
+     ],
+     "pgCost": [
+      0,
+      0,
+      0.08224550961945262,
+      0.1561909778039472,
+      0.23490402171191802
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      294093,
+      562186,
+      860148
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0.42937578,
+      0.8207915600000001,
+      1.25581608
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      909.280014720314,
+      1738.1729397012318,
+      2659.4151717369973
+     ],
+     "passHolders": [
+      0,
+      0,
+      11176.667059208374,
+      21365.23394758841,
+      32688.937912986585
+     ],
+     "implFee": [
+      0,
+      2.85,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      5.2,
+      5.460000000000001,
+      5.7330000000000005
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0.5,
+      0
+     ],
+     "govFees": [
+      0,
+      2.85,
+      5.2,
+      5.960000000000001,
+      5.7330000000000005
+     ],
+     "govNet": [
+      0,
+      -2.85,
+      -2.1274227522358746,
+      0.2537350439144679,
+      3.438327943383122
+     ],
+     "implCost": [
+      0,
+      1.9,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0.588186,
+      1.124372,
+      1.720296
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0.1176372,
+      0.2248744,
+      0.3440592
+     ],
+     "smsCost": [
+      0,
+      0,
+      0.0392124,
+      0.07495813333333334,
+      0.1146864
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      0.490608,
+      0.490608,
+      0.490608
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0.15484901328000003,
+      0.5180430765599999,
+      0.6619771402425001
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0.3,
+      0
+     ],
+     "directCost": [
+      0,
+      1.9,
+      1.39049261328,
+      2.732855609893333,
+      3.3316267402425
+     ]
+    },
+    "ka": {
+     "key": "ka",
+     "opIdx": [
+      0,
+      0,
+      1,
+      2,
+      3
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       168000,
+       315000,
+       462000
+      ],
+      "tier2": [
+       0,
+       0,
+       29250,
+       58500,
+       87750
+      ],
+      "rural": [
+       0,
+       0,
+       66300,
+       132600,
+       232050.00000000003
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       373333.3333333333,
+       700000,
+       1026666.6666666666
+      ],
+      "tier2": [
+       0,
+       0,
+       65000,
+       130000,
+       195000
+      ],
+      "rural": [
+       0,
+       0,
+       147333.33333333334,
+       294666.6666666667,
+       515666.66666666674
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      585666.6666666666,
+      1124666.6666666667,
+      1737333.3333333333
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       245280000,
+       459900000,
+       674520000
+      ],
+      "tier2": [
+       0,
+       0,
+       42705000,
+       85410000,
+       128115000
+      ],
+      "rural": [
+       0,
+       0,
+       96798000,
+       193596000,
+       338793000.00000006
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       1.4348879999999997,
+       2.690415,
+       3.945942
+      ],
+      "tier2": [
+       0,
+       0,
+       0.14989455,
+       0.2997891,
+       0.44968365
+      ],
+      "rural": [
+       0,
+       0,
+       0.16988049000000002,
+       0.33976098000000005,
+       0.5945817150000001
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      1.5,
+      1.5
+     ],
+     "adGross": [
+      0,
+      0,
+      1.7546630399999996,
+      4.829965079999999,
+      6.490207365000001
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0.4386657599999999,
+      1.2074912699999998,
+      1.6225518412500002
+     ],
+     "adOperator": [
+      0,
+      0,
+      1.3159972799999997,
+      3.6224738099999994,
+      4.867655523750001
+     ],
+     "passGross": [
+      0,
+      0,
+      21.083256,
+      40.181872,
+      60.84693600000001
+     ],
+     "passIncr": [
+      0,
+      0,
+      3.1624883999999995,
+      6.0272808,
+      9.1270404
+     ],
+     "pgCost": [
+      0,
+      0,
+      0.10541628,
+      0.20090936,
+      0.30423468000000004
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      527100,
+      1012200,
+      1563600
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0.769566,
+      1.477812,
+      2.282856
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      1527.1258333333333,
+      2932.568333333333,
+      4530.096666666666
+     ],
+     "passHolders": [
+      0,
+      0,
+      17296.688888888886,
+      33215.15555555555,
+      51309.24444444445
+     ],
+     "implFee": [
+      0,
+      4.65,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      8.3,
+      8.715000000000002,
+      9.15075
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0.5,
+      0
+     ],
+     "govFees": [
+      0,
+      4.65,
+      8.3,
+      9.215000000000002,
+      9.15075
+     ],
+     "govNet": [
+      0,
+      -4.65,
+      -4.034696120000001,
+      -0.7033252900000015,
+      3.5774635612500014
+     ],
+     "implCost": [
+      0,
+      3.1,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      1.0542,
+      2.0244,
+      3.1272
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0.21083999999999994,
+      0.40488,
+      0.6254399999999999
+     ],
+     "smsCost": [
+      0,
+      0,
+      0.07028,
+      0.13496000000000002,
+      0.20848
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      1.250592,
+      1.250592,
+      1.250592
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0.26319945599999994,
+      0.7244947619999998,
+      0.97353110475
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0.3,
+      0
+     ],
+     "directCost": [
+      0,
+      3.1,
+      2.8491114559999993,
+      4.839326762,
+      6.1852431047500005
+     ]
+    },
+    "tn": {
+     "key": "tn",
+     "opIdx": [
+      0,
+      0,
+      0,
+      1,
+      2
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       0,
+       141240,
+       264825
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       106056.25,
+       212112.5
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       127267.5,
+       254535
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       0,
+       313866.6666666667,
+       588500
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       235680.55555555556,
+       471361.1111111111
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       282816.6666666667,
+       565633.3333333334
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      0,
+      832363.888888889,
+      1625494.4444444445
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       0,
+       206210400,
+       386644500
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       154842125,
+       309684250
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       185810550,
+       371621100
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0,
+       1.2063308400000001,
+       2.261870325
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       0.5434958587500001,
+       1.0869917175000001
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       0.32609751524999997,
+       0.6521950304999999
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      0,
+      1.5
+     ],
+     "adGross": [
+      0,
+      0,
+      0,
+      2.075924214,
+      5.501057073
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0,
+      0.5189810535,
+      1.37526426825
+     ],
+     "adOperator": [
+      0,
+      0,
+      0,
+      1.5569431605,
+      4.1257928047500005
+     ],
+     "passGross": [
+      0,
+      0,
+      0,
+      39.45380887804878,
+      76.45853912195122
+     ],
+     "passIncr": [
+      0,
+      0,
+      0,
+      5.918071331707317,
+      11.468780868292683
+     ],
+     "pgCost": [
+      0,
+      0,
+      0,
+      0.19726904439024393,
+      0.3822926956097561
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      0,
+      749127.5,
+      1462945
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0,
+      1.09372615,
+      2.1358997
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      0,
+      2872.2644634146345,
+      5609.145219512196
+     ],
+     "passHolders": [
+      0,
+      0,
+      0,
+      43299.1634688347,
+      84557.42807588077
+     ],
+     "implFee": [
+      0,
+      0,
+      7.05,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      0,
+      10.2,
+      10.709999999999999
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      0.5
+     ],
+     "govFees": [
+      0,
+      0,
+      7.05,
+      10.2,
+      11.209999999999999
+     ],
+     "govNet": [
+      0,
+      0,
+      -7.05,
+      -2.866490509182926,
+      3.3876521409329268
+     ],
+     "implCost": [
+      0,
+      0,
+      4.7,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0,
+      1.4982550000000001,
+      2.9258900000000003
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0,
+      0.299651,
+      0.585178
+     ],
+     "smsCost": [
+      0,
+      0,
+      0,
+      0.09988366666666669,
+      0.19505933333333336
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      0,
+      1.033296,
+      1.033296
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0,
+      0.3113886321,
+      0.82515856095
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0,
+      0.3
+     ],
+     "directCost": [
+      0,
+      0,
+      4.7,
+      3.242474298766667,
+      5.864581894283334
+     ]
+    }
+   },
+   "adGross": [
+    0,
+    0.1997979048,
+    3.6865856048,
+    11.5033030532,
+    17.792436060950003
+   ],
+   "passGross": [
+    0,
+    3.2261824,
+    43.98472272389052,
+    121.38498683883822,
+    198.85613546433484
+   ],
+   "passIncr": [
+    0,
+    0.48392736,
+    6.597708408583578,
+    18.207748025825733,
+    29.82842031965022
+   ],
+   "mau": [
+    0,
+    125146.66666666666,
+    1162730,
+    2995628.3333333335,
+    4896147.777777778
+   ],
+   "digitalTripsDaily": [
+    0,
+    112632,
+    1046457,
+    2696065.5,
+    4406533
+   ],
+   "conductorHoursDaily": [
+    0,
+    355.16,
+    3146.7258480536475,
+    8717.765736449199,
+    14437.857057915859
+   ],
+   "passHolders": [
+    0,
+    4465.066666666667,
+    37403.48928143059,
+    112648.61963864532,
+    189163.6104333118
+   ],
+   "operator": {
+    "rev": {
+     "implementation": [
+      7.15,
+      7.5,
+      7.05,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      3.7,
+      17.385,
+      28.454250000000002,
+      29.876962500000005
+     ],
+     "modules": [
+      0,
+      0,
+      0.5,
+      1,
+      0.5
+     ],
+     "adOperator": [
+      0,
+      0.1498484286,
+      2.7649392036,
+      8.6274772899,
+      13.344327045712502
+     ]
+    },
+    "revenue": [
+     7.15,
+     11.3498484286,
+     27.699939203600003,
+     38.0817272899,
+     43.72128954571251
+    ],
+    "direct": {
+     "implementation": [
+      4.7635,
+      5,
+      4.7,
+      0,
+      0
+     ],
+     "cloud": [
+      0,
+      0.225264,
+      2.092914,
+      5.392131,
+      8.813066000000001
+     ],
+     "maps": [
+      0,
+      0.04505279999999999,
+      0.4185827999999999,
+      1.0784262,
+      1.7626131999999999
+     ],
+     "sms": [
+      0,
+      0.0150176,
+      0.1395276,
+      0.3594754000000001,
+      0.5875377333333334
+     ],
+     "telemetry": [
+      0,
+      0.513072,
+      2.254272,
+      3.287568,
+      3.287568
+     ],
+     "adCommission": [
+      0,
+      0.02996968572,
+      0.55298784072,
+      1.7254954579799997,
+      2.6688654091425
+     ],
+     "modules": [
+      0,
+      0,
+      0.3,
+      0.6,
+      0.3
+     ]
+    },
+    "directCost": [
+     4.7635,
+     5.82837608572,
+     10.45828424072,
+     12.44309605798,
+     17.419650342475833
+    ],
+    "grossProfit": [
+     2.3865000000000007,
+     5.521472342879999,
+     17.241654962880006,
+     25.63863123192,
+     26.301639203236675
+    ],
+    "grossMargin": [
+     0.33377622377622385,
+     0.4864798307761253,
+     0.6224437835819945,
+     0.6732528447762887,
+     0.6015751016615639
+    ],
+    "opex": {
+     "coreTeam": [
+      0,
+      2.0159999999999996,
+      2.0159999999999996,
+      2.0159999999999996,
+      2.0159999999999996
+     ],
+     "upgrades": [
+      0,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "security": [
+      0,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ],
+     "compliance": [
+      0,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "marketing": [
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "stateSupport": [
+      0,
+      0.6,
+      1.7999999999999998,
+      2.4,
+      2.4
+     ]
+    },
+    "opexTotal": [
+     0,
+     4.866,
+     6.066,
+     6.666,
+     6.666
+    ],
+    "operatingProfit": [
+     2.3865000000000007,
+     0.6554723428799996,
+     11.175654962880007,
+     18.97263123192,
+     19.635639203236675
+    ],
+    "operatingMargin": [
+     0.33377622377622385,
+     0.05775163844728558,
+     0.4034541332649413,
+     0.49820826370320404,
+     0.44910933339939024
+    ],
+    "cumulative": [
+     2.3865000000000007,
+     3.0419723428800003,
+     14.217627305760008,
+     33.19025853768001,
+     52.82589774091669
+    ],
+    "breakEvenYear": 1
+   },
+   "government": {
+    "adShare": [
+     0,
+     0.0499494762,
+     0.9216464012,
+     2.8758257633,
+     4.448109015237501
+    ],
+    "passIncr": [
+     0,
+     0.48392736,
+     6.597708408583578,
+     18.207748025825733,
+     29.82842031965022
+    ],
+    "paperSaving": [
+     0,
+     0.16444272,
+     1.5278272199999998,
+     3.93625563,
+     6.433538179999999
+    ],
+    "fees": [
+     7.15,
+     11.200000000000001,
+     24.935000000000002,
+     29.454250000000002,
+     30.376962500000005
+    ],
+    "pgCost": [
+     0,
+     0.016130912,
+     0.21992361361945262,
+     0.6069249341941911,
+     0.9942806773216741
+    ],
+    "net": [
+     -7.15,
+     -10.517811355800001,
+     -16.107741583835875,
+     -5.04134551506846,
+     9.33882433756605
+    ]
+   },
+   "programme": {
+    "surplus": [
+     -4.7635,
+     -9.862339012920001,
+     -4.932086620955868,
+     13.93128571685154,
+     28.974463540802724
+    ]
+   },
+   "mauCrossesQ7Year": 5
+  },
+  "opt": {
+   "scn": "opt",
+   "states": {
+    "ap": {
+     "key": "ap",
+     "opIdx": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       28158,
+       56316,
+       84474,
+       112632
+      ],
+      "rural": [
+       0,
+       45052.8,
+       90105.6,
+       157684.80000000002,
+       225264
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       62573.33333333333,
+       125146.66666666666,
+       187720,
+       250293.3333333333
+      ],
+      "rural": [
+       0,
+       100117.33333333334,
+       200234.6666666667,
+       350410.6666666667,
+       500586.6666666666
+      ]
+     },
+     "mauTotal": [
+      0,
+      162690.6666666667,
+      325381.3333333334,
+      538130.6666666667,
+      750880
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       51388350,
+       102776700,
+       154165050,
+       205553400
+      ],
+      "rural": [
+       0,
+       82221360,
+       164442720,
+       287774760.00000006,
+       411106800
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "tier2": [
+       0,
+       0.332996508,
+       0.665993016,
+       0.9989895240000001,
+       1.331986032
+      ],
+      "rural": [
+       0,
+       0.295996896,
+       0.591993792,
+       1.0359891360000004,
+       1.4799844800000002
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "adGross": [
+      0,
+      0.628993404,
+      2.257986808,
+      3.0349786600000006,
+      3.8119705120000003
+     ],
+     "adGovShare": [
+      0,
+      0.157248351,
+      0.564496702,
+      0.7587446650000002,
+      0.9529926280000001
+     ],
+     "adOperator": [
+      0,
+      0.471745053,
+      1.693490106,
+      2.2762339950000006,
+      2.858977884
+     ],
+     "passGross": [
+      0,
+      6.291055679999999,
+      12.582111359999997,
+      20.49666527999999,
+      28.41121919999999
+     ],
+     "passIncr": [
+      0,
+      1.258211136,
+      2.516422272,
+      4.099333055999998,
+      5.682243839999998
+     ],
+     "pgCost": [
+      0,
+      0.031455278399999995,
+      0.06291055679999999,
+      0.10248332639999996,
+      0.14205609599999997
+     ],
+     "digitalTripsDaily": [
+      0,
+      146421.6,
+      292843.2,
+      484317.60000000003,
+      675792
+     ],
+     "paperSaving": [
+      0,
+      0.213775536,
+      0.427551072,
+      0.707103696,
+      0.9866563200000001
+     ],
+     "conductorHoursDaily": [
+      0,
+      461.7080000000001,
+      923.4160000000002,
+      1527.188,
+      2130.96
+     ],
+     "passHolders": [
+      0,
+      8706.88,
+      17413.76,
+      28799.679999999993,
+      40185.59999999999
+     ],
+     "implFee": [
+      7.15,
+      0,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      3.7,
+      3.8850000000000002,
+      4.07925,
+      4.2832125
+     ],
+     "modules": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "govFees": [
+      7.15,
+      3.7,
+      4.885,
+      4.07925,
+      4.2832125
+     ],
+     "govNet": [
+      -7.15,
+      -2.1022202554000007,
+      -1.4394405108,
+      1.383448090599998,
+      3.196624191999998
+     ],
+     "implCost": [
+      4.7635,
+      0,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0.2928432,
+      0.5856864,
+      0.9686352000000001,
+      1.351584
+     ],
+     "mapsCost": [
+      0,
+      0.058568640000000005,
+      0.11713728000000001,
+      0.19372704000000002,
+      0.2703168
+     ],
+     "smsCost": [
+      0,
+      0.019522880000000006,
+      0.03904576000000001,
+      0.06457568000000001,
+      0.0901056
+     ],
+     "telemetryCost": [
+      0,
+      0.513072,
+      0.513072,
+      0.513072,
+      0.513072
+     ],
+     "adCommissionCost": [
+      0,
+      0.0943490106,
+      0.3386980212,
+      0.4552467990000001,
+      0.5717955768
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0.6,
+      0,
+      0
+     ],
+     "directCost": [
+      4.7635,
+      0.9783557306,
+      2.1936394612,
+      2.195256719,
+      2.7968739768
+     ]
+    },
+    "tg": {
+     "key": "tg",
+     "opIdx": [
+      0,
+      0,
+      1,
+      2,
+      3
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       135200,
+       253500,
+       371800
+      ],
+      "tier2": [
+       0,
+       0,
+       17130.75,
+       34261.5,
+       51392.25
+      ],
+      "rural": [
+       0,
+       0,
+       38829.700000000004,
+       77659.40000000001,
+       135903.95
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       300444.44444444444,
+       563333.3333333334,
+       826222.2222222222
+      ],
+      "tier2": [
+       0,
+       0,
+       38068.333333333336,
+       76136.66666666667,
+       114205
+      ],
+      "rural": [
+       0,
+       0,
+       86288.22222222223,
+       172576.44444444447,
+       302008.7777777778
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      424801,
+      812046.4444444445,
+      1242436
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       246740000,
+       462637500,
+       678535000
+      ],
+      "tier2": [
+       0,
+       0,
+       31263618.75,
+       62527237.5,
+       93790856.25
+      ],
+      "rural": [
+       0,
+       0,
+       70864202.50000001,
+       141728405.00000003,
+       248024708.75
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       2.664792,
+       4.996485,
+       7.328178
+      ],
+      "tier2": [
+       0,
+       0,
+       0.20258824949999998,
+       0.40517649899999997,
+       0.6077647485000001
+      ],
+      "rural": [
+       0,
+       0,
+       0.2551111290000001,
+       0.5102222580000002,
+       0.8928889515
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      3,
+      3
+     ],
+     "adGross": [
+      0,
+      0,
+      3.1224913785000004,
+      8.911883757,
+      11.8288317
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0.7806228446250001,
+      2.22797093925,
+      2.957207925
+     ],
+     "adOperator": [
+      0,
+      0,
+      2.341868533875,
+      6.6839128177500005,
+      8.871623775
+     ],
+     "passGross": [
+      0,
+      0,
+      32.075748751586524,
+      60.914481343539435,
+      91.61256846764802
+     ],
+     "passIncr": [
+      0,
+      0,
+      6.415149750317305,
+      12.182896268707887,
+      18.322513693529604
+     ],
+     "pgCost": [
+      0,
+      0,
+      0.16037874375793262,
+      0.3045724067176972,
+      0.4580628423382401
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      382320.9,
+      730841.8,
+      1118192.4
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0.5581885139999999,
+      1.067029028,
+      1.6325609039999998
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      1182.0640191364084,
+      2259.624821611602,
+      3457.239723258096
+     ],
+     "passHolders": [
+      0,
+      0,
+      21794.500765456327,
+      41662.20619779741,
+      63743.42893032385
+     ],
+     "implFee": [
+      0,
+      2.85,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      5.2,
+      5.460000000000001,
+      5.7330000000000005
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "govFees": [
+      0,
+      2.85,
+      5.2,
+      6.460000000000001,
+      5.7330000000000005
+     ],
+     "govNet": [
+      0,
+      -2.85,
+      2.3935823651843724,
+      8.713323829240188,
+      16.72121968019136
+     ],
+     "implCost": [
+      0,
+      1.9,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0.7646418,
+      1.4616836,
+      2.2363848
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0.15292835999999999,
+      0.29233672,
+      0.44727695999999995
+     ],
+     "smsCost": [
+      0,
+      0,
+      0.05097612000000001,
+      0.09744557333333334,
+      0.14909232000000003
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      0.490608,
+      0.490608,
+      0.490608
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0.468373706775,
+      1.33678256355,
+      1.774324755
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0.6,
+      0
+     ],
+     "directCost": [
+      0,
+      1.9,
+      1.927527986775,
+      4.278856456883333,
+      5.097686835
+     ]
+    },
+    "ka": {
+     "key": "ka",
+     "opIdx": [
+      0,
+      0,
+      1,
+      2,
+      3
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       218400,
+       409500,
+       600600
+      ],
+      "tier2": [
+       0,
+       0,
+       38025,
+       76050,
+       114075
+      ],
+      "rural": [
+       0,
+       0,
+       86190,
+       172380,
+       301665.00000000006
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       485333.3333333333,
+       910000,
+       1334666.6666666667
+      ],
+      "tier2": [
+       0,
+       0,
+       84500,
+       169000,
+       253500
+      ],
+      "rural": [
+       0,
+       0,
+       191533.33333333334,
+       383066.6666666667,
+       670366.6666666667
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      761366.6666666666,
+      1462066.6666666667,
+      2258533.3333333335
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       398580000,
+       747337500,
+       1096095000
+      ],
+      "tier2": [
+       0,
+       0,
+       69395625,
+       138791250,
+       208186875
+      ],
+      "rural": [
+       0,
+       0,
+       157296750,
+       314593500,
+       550538625.0000001
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       4.304664,
+       8.071245,
+       11.837826
+      ],
+      "tier2": [
+       0,
+       0,
+       0.44968365,
+       0.8993673,
+       1.3490509499999999
+      ],
+      "rural": [
+       0,
+       0,
+       0.5662683,
+       1.1325366,
+       1.9819390500000007
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      3,
+      3
+     ],
+     "adGross": [
+      0,
+      0,
+      5.32061595,
+      13.103148899999999,
+      18.168816
+     ],
+     "adGovShare": [
+      0,
+      0,
+      1.3301539875,
+      3.2757872249999997,
+      4.542204
+     ],
+     "adOperator": [
+      0,
+      0,
+      3.9904619624999995,
+      9.827361674999999,
+      13.626612
+     ],
+     "passGross": [
+      0,
+      0,
+      41.1123492,
+      78.3546504,
+      118.65152520000001
+     ],
+     "passIncr": [
+      0,
+      0,
+      8.22246984,
+      15.67093008,
+      23.730305040000005
+     ],
+     "pgCost": [
+      0,
+      0,
+      0.205561746,
+      0.391773252,
+      0.5932576260000001
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      685230,
+      1315860,
+      2032680
+     ],
+     "paperSaving": [
+      0,
+      0,
+      1.0004358,
+      1.9211556,
+      2.9677128
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      1985.2635833333331,
+      3812.3388333333332,
+      5889.125666666666
+     ],
+     "passHolders": [
+      0,
+      0,
+      33728.54333333333,
+      64769.55333333332,
+      100053.02666666666
+     ],
+     "implFee": [
+      0,
+      4.65,
+      0,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      8.3,
+      8.715000000000002,
+      9.15075
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "govFees": [
+      0,
+      4.65,
+      8.3,
+      9.715000000000002,
+      9.15075
+     ],
+     "govNet": [
+      0,
+      -4.65,
+      2.047497881499999,
+      10.761099652999997,
+      21.496214214000002
+     ],
+     "implCost": [
+      0,
+      3.1,
+      0,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      1.37046,
+      2.63172,
+      4.06536
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0.27409199999999995,
+      0.526344,
+      0.813072
+     ],
+     "smsCost": [
+      0,
+      0,
+      0.091364,
+      0.17544800000000002,
+      0.27102400000000004
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      1.250592,
+      1.250592,
+      1.250592
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0.7980923925,
+      1.9654723349999998,
+      2.7253224
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0.6,
+      0
+     ],
+     "directCost": [
+      0,
+      3.1,
+      3.7846003925,
+      7.149576334999999,
+      9.1253704
+     ]
+    },
+    "tn": {
+     "key": "tn",
+     "opIdx": [
+      0,
+      0,
+      0,
+      1,
+      2
+     ],
+     "dau": {
+      "metro": [
+       0,
+       0,
+       0,
+       183612,
+       344272.5
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       137873.125,
+       275746.25
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       165447.75,
+       330895.5
+      ]
+     },
+     "mau": {
+      "metro": [
+       0,
+       0,
+       0,
+       408026.6666666666,
+       765050
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       306384.7222222222,
+       612769.4444444444
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       367661.6666666667,
+       735323.3333333334
+      ]
+     },
+     "mauTotal": [
+      0,
+      0,
+      0,
+      1082073.0555555555,
+      2113142.777777778
+     ],
+     "impressions": {
+      "metro": [
+       0,
+       0,
+       0,
+       335091900,
+       628297312.5
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       251618453.125,
+       503236906.25
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       301942143.75,
+       603884287.5
+      ]
+     },
+     "adDisplay": {
+      "metro": [
+       0,
+       0,
+       0,
+       3.6189925200000004,
+       6.785610975
+      ],
+      "tier2": [
+       0,
+       0,
+       0,
+       1.6304875762500002,
+       3.2609751525000004
+      ],
+      "rural": [
+       0,
+       0,
+       0,
+       1.0869917175,
+       2.173983435
+      ]
+     },
+     "sponsorship": [
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     "adGross": [
+      0,
+      0,
+      0,
+      6.33647181375,
+      15.2205695625
+     ],
+     "adGovShare": [
+      0,
+      0,
+      0,
+      1.5841179534375,
+      3.805142390625
+     ],
+     "adOperator": [
+      0,
+      0,
+      0,
+      4.7523538603125,
+      11.415427171874999
+     ],
+     "passGross": [
+      0,
+      0,
+      0,
+      76.93492731219511,
+      149.09415128780486
+     ],
+     "passIncr": [
+      0,
+      0,
+      0,
+      15.386985462439023,
+      29.818830257560975
+     ],
+     "pgCost": [
+      0,
+      0,
+      0,
+      0.38467463656097556,
+      0.7454707564390243
+     ],
+     "digitalTripsDaily": [
+      0,
+      0,
+      0,
+      973865.75,
+      1901828.5
+     ],
+     "paperSaving": [
+      0,
+      0,
+      0,
+      1.4218439950000001,
+      2.7766696100000003
+     ],
+     "conductorHoursDaily": [
+      0,
+      0,
+      0,
+      3733.9438024390247,
+      7291.888785365855
+     ],
+     "passHolders": [
+      0,
+      0,
+      0,
+      84433.36876422763,
+      164886.98474796748
+     ],
+     "implFee": [
+      0,
+      0,
+      7.05,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      0,
+      0,
+      10.2,
+      10.709999999999999
+     ],
+     "modules": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "govFees": [
+      0,
+      0,
+      7.05,
+      10.2,
+      11.709999999999999
+     ],
+     "govNet": [
+      0,
+      0,
+      -7.05,
+      7.808272774315548,
+      23.94517150174695
+     ],
+     "implCost": [
+      0,
+      0,
+      4.7,
+      0,
+      0
+     ],
+     "supportCost": [
+      0,
+      0,
+      0,
+      0.6,
+      0.6
+     ],
+     "cloudCost": [
+      0,
+      0,
+      0,
+      1.9477315,
+      3.803657
+     ],
+     "mapsCost": [
+      0,
+      0,
+      0,
+      0.38954629999999996,
+      0.7607314
+     ],
+     "smsCost": [
+      0,
+      0,
+      0,
+      0.12984876666666667,
+      0.25357713333333337
+     ],
+     "telemetryCost": [
+      0,
+      0,
+      0,
+      1.033296,
+      1.033296
+     ],
+     "adCommissionCost": [
+      0,
+      0,
+      0,
+      0.9504707720625,
+      2.283085434375
+     ],
+     "moduleCost": [
+      0,
+      0,
+      0,
+      0,
+      0.6
+     ],
+     "directCost": [
+      0,
+      0,
+      4.7,
+      4.450893338729166,
+      8.734346967708332
+     ]
+    }
+   },
+   "adGross": [
+    0,
+    0.628993404,
+    10.7010941365,
+    31.38648313075,
+    49.03018777450001
+   ],
+   "passGross": [
+    0,
+    6.291055679999999,
+    85.77020931158651,
+    236.70072433573455,
+    387.76946415545285
+   ],
+   "passIncr": [
+    0,
+    1.258211136,
+    17.154041862317307,
+    47.340144867146904,
+    77.55389283109058
+   ],
+   "mau": [
+    0,
+    162690.6666666667,
+    1511549,
+    3894316.8333333335,
+    6364992.111111112
+   ],
+   "digitalTripsDaily": [
+    0,
+    146421.6,
+    1360394.1,
+    3504885.1500000004,
+    5728492.9
+   ],
+   "conductorHoursDaily": [
+    0,
+    461.7080000000001,
+    4090.7436024697417,
+    11333.095457383959,
+    18769.214175290617
+   ],
+   "passHolders": [
+    0,
+    8706.88,
+    72936.80409878965,
+    219664.80829535835,
+    368869.04034495796
+   ],
+   "operator": {
+    "rev": {
+     "implementation": [
+      7.15,
+      7.5,
+      7.05,
+      0,
+      0
+     ],
+     "licence": [
+      0,
+      3.7,
+      17.385,
+      28.454250000000002,
+      29.876962500000005
+     ],
+     "modules": [
+      0,
+      0,
+      1,
+      2,
+      1
+     ],
+     "adOperator": [
+      0,
+      0.471745053,
+      8.025820602375,
+      23.5398623480625,
+      36.772640830875
+     ]
+    },
+    "revenue": [
+     7.15,
+     11.671745052999999,
+     33.460820602375,
+     53.9941123480625,
+     67.64960333087501
+    ],
+    "direct": {
+     "implementation": [
+      4.7635,
+      5,
+      4.7,
+      0,
+      0
+     ],
+     "cloud": [
+      0,
+      0.2928432,
+      2.7207882000000003,
+      7.0097703,
+      11.4569858
+     ],
+     "maps": [
+      0,
+      0.058568640000000005,
+      0.5441576399999999,
+      1.40195406,
+      2.29139716
+     ],
+     "sms": [
+      0,
+      0.019522880000000006,
+      0.18138588000000003,
+      0.46731802,
+      0.7637990533333334
+     ],
+     "telemetry": [
+      0,
+      0.513072,
+      2.254272,
+      3.287568,
+      3.287568
+     ],
+     "adCommission": [
+      0,
+      0.0943490106,
+      1.605164120475,
+      4.7079724696125,
+      7.354528166174999
+     ],
+     "modules": [
+      0,
+      0,
+      0.6,
+      1.2,
+      0.6
+     ]
+    },
+    "directCost": [
+     4.7635,
+     5.978355730600001,
+     12.605767840475,
+     18.074582849612497,
+     25.754278179508333
+    ],
+    "grossProfit": [
+     2.3865000000000007,
+     5.693389322399998,
+     20.8550527619,
+     35.919529498450004,
+     41.89532515136668
+    ],
+    "grossMargin": [
+     0.33377622377622385,
+     0.487792467754136,
+     0.6232678214837247,
+     0.6652490046859512,
+     0.6192989032981634
+    ],
+    "opex": {
+     "coreTeam": [
+      0,
+      2.0159999999999996,
+      2.0159999999999996,
+      2.0159999999999996,
+      2.0159999999999996
+     ],
+     "upgrades": [
+      0,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "security": [
+      0,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ],
+     "compliance": [
+      0,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "marketing": [
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "stateSupport": [
+      0,
+      0.6,
+      1.7999999999999998,
+      2.4,
+      2.4
+     ]
+    },
+    "opexTotal": [
+     0,
+     4.866,
+     6.066,
+     6.666,
+     6.666
+    ],
+    "operatingProfit": [
+     2.3865000000000007,
+     0.8273893223999984,
+     14.789052761900003,
+     29.253529498450003,
+     35.22932515136668
+    ],
+    "operatingMargin": [
+     0.33377622377622385,
+     0.07088822782222559,
+     0.4419811736730179,
+     0.5417910995530927,
+     0.5207617401547742
+    ],
+    "cumulative": [
+     2.3865000000000007,
+     3.213889322399999,
+     18.002942084300003,
+     47.25647158275001,
+     82.48579673411669
+    ],
+    "breakEvenYear": 1
+   },
+   "government": {
+    "adShare": [
+     0,
+     0.157248351,
+     2.675273534125,
+     7.8466207826875,
+     12.257546943625002
+    ],
+    "passIncr": [
+     0,
+     1.258211136,
+     17.154041862317307,
+     47.340144867146904,
+     77.55389283109058
+    ],
+    "paperSaving": [
+     0,
+     0.213775536,
+     1.9861753859999998,
+     5.117132319,
+     8.363599634
+    ],
+    "fees": [
+     7.15,
+     11.200000000000001,
+     25.435000000000002,
+     30.454250000000002,
+     30.876962500000005
+    ],
+    "pgCost": [
+     0,
+     0.031455278399999995,
+     0.4288510465579326,
+     1.1835036216786727,
+     1.9388473207772643
+    ],
+    "net": [
+     -7.15,
+     -9.6022202554,
+     -4.048360264115628,
+     28.66614434715573,
+     65.35922958793832
+    ]
+   },
+   "programme": {
+    "surplus": [
+     -4.7635,
+     -8.774830933000002,
+     10.740692497784375,
+     57.91967384560573,
+     100.588554739305
+    ]
+   },
+   "mauCrossesQ7Year": 5
+  }
+ }
+}

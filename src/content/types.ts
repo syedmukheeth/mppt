@@ -13,7 +13,7 @@ import type { IconName } from '../components/Icon'
 export type Accent = 'marigold' | 'teal' | 'sky' | 'rose'
 
 /** Citation back to a document in docs/source/. */
-export type Source = { doc: string; page?: string | number; note?: string }
+export type Source = { doc: string; page?: string | number; note?: string; /** Short human label for the slide footer (used instead of doc when set) */ label?: string }
 
 export type Traceable = {
   /** true = not yet confirmed by a source document. Rendered with a DRAFT mark in review mode. */

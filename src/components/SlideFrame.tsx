@@ -52,9 +52,9 @@ export function SlideFrame({ headline, intro, children, backdrop = 'a', headline
       </header>
       <main className="relative mt-12 min-h-0 flex-1">{children}</main>
       <footer className="relative mt-8 flex items-center justify-between gap-8 font-mono text-[14px] uppercase tracking-[0.14em] text-faint">
-        <span>Sree Shakthi · Smart Transit Platform</span>
-        <span className="truncate normal-case tracking-[0.04em]">{sourceLine}</span>
-        <span className="tnum">
+        <span className="shrink-0 whitespace-nowrap">Transit · Integrated Public Transport Platform</span>
+        <span className="min-w-0 truncate normal-case tracking-[0.04em]">{sourceLine}</span>
+        <span className="shrink-0 whitespace-nowrap tnum">
           {String(meta.page).padStart(2, '0')} / {String(meta.total).padStart(2, '0')}
         </span>
       </footer>

@@ -12,7 +12,7 @@ const q04: Section = {
     {
       kind: 'architecture',
       id: 'q04-architecture',
-      headline: 'Five-tier multi-tenant core: *validated today in Kurnool*',
+      headline: 'Five-tier multi-tenant core, *tested on Kurnool city routes*',
       sources: [
         { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 6 },
         { doc: 'docs/source/KA-TransitOS-Value-Case.pdf', page: 5 },
@@ -33,12 +33,12 @@ const q04: Section = {
         { value: `<${scale.p95Ms}ms`, label: 'p95 API response', draft: false },
       ],
       notes:
-        'The architecture has been proven on 16 city lines and 134 stops in Kurnool. Multi-tenancy allows 4 RTCs in Karnataka and 8 corporations in Tamil Nadu to operate as distinct tenants on a shared national core.',
+        'The team reports testing on 16 city lines and 134 stops in Kurnool (AP value case); statewide load testing is still to be done. Multi-tenancy allows 4 RTCs in Karnataka and 8 corporations in Tamil Nadu to operate as distinct tenants on a shared national core.',
     },
     {
       kind: 'cards',
       id: 'q04-principles',
-      headline: 'Four architectural safeguards *guarantee zero downtime*',
+      headline: 'Four architectural safeguards *protect uptime at state scale*',
       intro: 'Engineered for uninterrupted field reliability across rural depots and crowded metropolitan terminals.',
       sources: [
         { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 6 },
@@ -73,7 +73,7 @@ const q04: Section = {
         {
           icon: 'cloud',
           title: 'MeitY sovereign hosting',
-          body: 'Auto-scaling infrastructure deployed in MeitY-empaneled Indian data centers, load-tested at 1.2 Cr – 2.05 Cr boardings/day.',
+          body: 'Auto-scaling infrastructure deployed in MeitY-empaneled Indian data centers, to be load-tested at 1.2–2.05 Cr boardings a day before each state launch.',
           accent: 'rose',
           draft: false,
           source: { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 6 },

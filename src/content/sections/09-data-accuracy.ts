@@ -35,7 +35,6 @@ const q09: Section = {
       kind: 'table',
       id: 'q09-by-type',
       headline: 'Empirical data integrity *across all five operational domains*',
-      intro: 'Clear ownership, automated collection, and rapid refresh cadences ensure field data remains dependable.',
       sources: [
         { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 4 },
         { doc: 'docs/source/AP_TransitOS_Executive_Value_Case.pdf', page: 6 },

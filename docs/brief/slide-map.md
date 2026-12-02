@@ -6,7 +6,7 @@ Use this map when ingesting the PDFs: every extracted fact should land in exactl
 |---|---------------|---------------|--------------|------------------------------------|
 | — | Opening | `cover`, `statement`, `agenda` | `src/content/sections/00-opening.ts` | `usage.*` (`registeredUsers`) |
 | 01 | Target users | `divider`, `audiences`, `kpis` | `01-target-users.ts` | — |
-| 02 | Revenue from Sree Shakthi | `divider`, `cards`, `chart` | `02-government-revenue.ts` | `govContracts.*` |
+| 02 | Government contracts & pricing | `divider`, `cards`, `table` ×2 | `02-government-revenue.ts` | `devContract`, `licenceFor()`, `stateImpl()` |
 | 03 | Advertising revenue | `divider`, `cards`, `chart` | `03-ad-revenue.ts` | `ads.*` |
 | 04 | Scalability | `divider`, `architecture`, `cards` | `04-scalability.ts` | `scale.*` |
 | 05 | Four-state expansion | `divider`, `split`, `table` | `05-four-states.ts` | — (state table lives in the content file) |
@@ -21,8 +21,9 @@ Use this map when ingesting the PDFs: every extracted fact should land in exactl
 
 1. **Target users** — one card per segment (children, students, adults, women) with 3–4
    features + the concrete benefit. Women's card leads with the Sree Shakthi free-travel flow.
-2. **Sree Shakthi revenue** — each government payment type (development contract, AMC,
-   per-bus SaaS, per-transaction, funding schemes) with an amount range and how it is procured.
+2. **Government contracts & pricing** — implementation contract (cost build-up, minimum and
+   recommended price), fixed annual state licence, optional modules; **no per-bus or per-ticket
+   fees** (removed in v2.0).
 3. **Ad revenue** — ad formats allowed (and banned categories), the impression math, and a
    conservative/base/optimistic annual figure.
 4. **Scalability** — architecture diagram + capacity targets (users, concurrent sessions,

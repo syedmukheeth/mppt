@@ -1,11 +1,15 @@
-# Sree Shakthi — Smart Transit Platform · Web Presentation
+# Transit — Integrated Public Transport Platform · Web Presentation
 
 A premium, PowerPoint-style presentation that runs as a website. It answers the transport
 department's 10 questions — target users, revenue, ads, scalability, four-state expansion,
 revenue model, government benefits, development cost, data accuracy and implementation.
 
-> **Status:** engine + design + full 35-slide **draft** deck. All figures are placeholders
-> (marked DRAFT) until the source documents are added. See [`PROMPT.md`](PROMPT.md).
+> **Status:** revised proposal v2.0 (50 slides). Revenue model rebuilt around advertising, passes,
+> a one-time implementation contract and a fixed state licence (per-bus SaaS removed), with
+> separate analysis for AP, TG, TN and KA. Full write-up:
+> [`docs/revised-transport-department-proposal.md`](docs/revised-transport-department-proposal.md) ·
+> model spreadsheet [`docs/financial-model.xlsx`](docs/financial-model.xlsx) ·
+> [`docs/change-summary.md`](docs/change-summary.md). All money figures are projections, not guarantees.
 
 ## Quick start
 ```bash
@@ -26,7 +30,10 @@ Requires Node 22.12+ (Vite 8). PDF export uses your installed Chrome or Edge.
 | `npm run typecheck` | TypeScript check |
 | `npm run audit:content` | Lists draft figures, unsourced slides, draft assumptions |
 | `npm run build` | Production build to `dist/` |
-| `npm run export:pdf` | 16:9 PDF → `exports/sree-shakthi-deck.pdf` |
+| `npm run export:pdf` | 16:9 PDF → `exports/transit-deck.pdf` |
+| `npm run export:pptx` | PowerPoint (slide images + speaker notes) → `exports/transit-deck.pptx` (needs `npm run dev` running) |
+| `npm run model:xlsx` | Rebuild `docs/financial-model.xlsx` from `model.ts` and verify its formulas |
+| `npm run docs:proposal` | Regenerate the proposal Markdown and change summary from the model and slides |
 | `npm run check` | typecheck + audit + build |
 
 ## Presenting
