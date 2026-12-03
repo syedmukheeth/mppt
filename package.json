@@ -19,7 +19,8 @@
     "tg:build": "tsx scripts/build-telangana.ts",
     "tg:audit": "tsx scripts/audit-telangana.ts",
     "tg:all": "tsx scripts/build-telangana.ts && python scripts/build_telangana_workbook.py --verify && python scripts/validate_telangana.py && tsx scripts/audit-telangana.ts && tsx scripts/build-telangana-doc.ts",
-    "tg:doc": "tsx scripts/build-telangana-doc.ts"
+    "tg:doc": "tsx scripts/build-telangana-doc.ts",
+    "tg:deck": "tsx scripts/dump-telangana-spec.ts && python scripts/build_telangana_pptx.py && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render-telangana-pptx.ps1 && python scripts/verify_telangana_deliverables.py"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

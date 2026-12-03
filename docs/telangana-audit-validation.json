@@ -1,64 +1,56 @@
 {
  "comparisons": [
   {
-   "case": "A",
    "scenario": "cons",
-   "worstRelDiff": 0.0
+   "worstRelDiff": 3.877141922027799e-16
   },
   {
-   "case": "A",
    "scenario": "base",
-   "worstRelDiff": 0.0
+   "worstRelDiff": 1.1102230246251565e-16
   },
   {
-   "case": "A",
    "scenario": "opt",
-   "worstRelDiff": 0.0
-  },
-  {
-   "case": "B",
-   "scenario": "cons",
-   "worstRelDiff": 0.0
-  },
-  {
-   "case": "B",
-   "scenario": "base",
-   "worstRelDiff": 0.0
-  },
-  {
-   "case": "B",
-   "scenario": "opt",
-   "worstRelDiff": 0.0
+   "worstRelDiff": 4.3588232847255655e-16
   }
  ],
  "checks": [
   {
-   "check": "Independent pricing \u2014 case A recommended",
+   "check": "Independent pricing \u2014 recommended one-time price",
    "pass": true,
    "detail": "\u20b97.06 Cr"
   },
   {
-   "check": "Independent pricing \u2014 case B recommended",
+   "check": "Independent pricing \u2014 minimum viable price",
    "pass": true,
-   "detail": "\u20b93.82 Cr"
+   "detail": "\u20b96.5 Cr"
   },
   {
-   "check": "Independent licence",
+   "check": "Independent monthly recalculation (3 scenarios \u00d7 14 series + 6 cities \u00d7 60 months)",
    "pass": true,
-   "detail": "\u20b95.7 Cr"
+   "detail": "worst relative difference 4.4e-16"
   },
   {
-   "check": "Independent monthly recalculation (6 runs \u00d7 5 series \u00d7 60 months)",
-   "pass": true,
-   "detail": "worst relative difference 3.3e-16"
-  },
-  {
-   "check": "Monthly totals equal annual totals",
+   "check": "City advertising sums to total every month",
    "pass": true,
    "detail": ""
   },
   {
-   "check": "Department share = 25% of gross ad revenue every month",
+   "check": "Display + sponsorship = advertising gross",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "TGSRTC share = 25% of gross advertising every month (base terms)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "TGSRTC share + company share + deductions = gross",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Monthly totals equal annual totals",
    "pass": true,
    "detail": ""
   },
@@ -68,19 +60,39 @@
    "detail": ""
   },
   {
-   "check": "Scenario ordering conservative \u2264 base \u2264 optimistic (ads, case A)",
+   "check": "Build cost equals direct cost",
    "pass": true,
-   "detail": "2.75 / 8.38 / 24.56"
+   "detail": ""
   },
   {
-   "check": "Scenario ordering conservative \u2264 base \u2264 optimistic (ads, case B)",
+   "check": "Scenario ordering conservative \u2264 base \u2264 optimistic (advertising)",
    "pass": true,
-   "detail": "3.00 / 9.18 / 26.98"
+   "detail": "0.62 / 8.33 / 24.46 \u20b9 Cr over 5 years"
   },
   {
-   "check": "Daily app users < passengers (no whole-passenger-base counting)",
+   "check": "Daily app users < riders (no whole-passenger-base counting)",
    "pass": true,
    "detail": "optimistic peak DAU vs riders"
+  },
+  {
+   "check": "Existing pass sales not counted as new (net < 25% of app pass sales)",
+   "pass": true,
+   "detail": "net \u20b916.05 Cr of \u20b9134.43 Cr sales"
+  },
+  {
+   "check": "Company + TGSRTC = value created \u2212 costs (fees cancel)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Revenue-share alternatives (20/25/30%, gross/net) reproduce",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Gross basis pays TGSRTC more than net basis at every rate",
+   "pass": true,
+   "detail": ""
   },
   {
    "check": "Lakh/crore constants",
@@ -93,10 +105,15 @@
    "detail": "0.572 (TG-15 \u00f7 TG-03; different dates)"
   },
   {
+   "check": "Annualised earnings = TG-05 \u00d7 365 \u00f7 100",
+   "pass": true,
+   "detail": "\u20b97625.3 Cr"
+  },
+  {
    "check": "Evidence rows not fully verified (flagged, not hidden)",
    "pass": true,
-   "detail": "TG-04, TG-10, TG-11, TG-13, TG-17, TG-18, TG-20, TG-27, TG-30, TG-29"
+   "detail": "TG-04, TG-10, TG-11, TG-13, TG-17, TG-20, TG-27, TG-31, TG-32, TG-33, TG-34, TG-35, TG-36, TG-37, TG-38, TG-39, TG-40, TG-41, TG-42, TG-29"
   }
  ],
- "worst": 3.3306690738754696e-16
+ "worst": 4.3588232847255655e-16
 }

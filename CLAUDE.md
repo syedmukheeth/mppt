@@ -22,6 +22,7 @@ npm run export:pptx       # exports/transit-deck.pptx (dev server must be runnin
 npm run model:xlsx        # docs/financial-model.xlsx, verified against model.ts
 npm run docs:proposal     # docs/revised-transport-department-proposal.md + change-summary.md
 npm run tg:all            # Telangana edition: register, model JSON, verified xlsx, independent validation, number audit, doc
+npm run tg:deck           # Telangana edition: native PPTX + PDF (PowerPoint) → docs/telangana-proposal.*, deliverable checks
 ```
 URL flags: `?review` show DRAFT marks · `?clean` hide them · `?print` all slides stacked for PDF.
 
@@ -53,7 +54,7 @@ scripts/                ← audit-content.ts, export-pdf.mjs
 - No per-bus fees. `govAdShare` (25% of gross ad revenue to the department) is a fixed baseline.
 - **Telangana edition** (`?edition=tg`, `src/content/telangana/`) is fixed at **exactly 10 slides** (no dividers,
   appendices or source slides; ≤ 5 points and ≤ 45 explanatory words per slide). Every input lives in `evidence.ts` (TG-xx,
-  with classification and verification) or `model.ts` `TA` (A-xx). Run `npm run tg:all` after any change; it must
+  with classification and verification) or `model.ts` `TA` (A-xx). Run `npm run tg:all` then `npm run tg:deck` after any change; they must
   report 10 slides, 0 untraceable numbers and all checks PASS. Never present a press figure as official, never equate
   Mahalakshmi passenger savings with TGSRTC losses, and mark gaps “Requires confirmation from TGSRTC”.
 

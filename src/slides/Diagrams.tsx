@@ -1,6 +1,7 @@
 import type { SlideSpec } from '../content/types'
 import { accentBg, accentHex, accentText } from '../components/accent'
 import { DraftMark } from '../components/DraftMark'
+import { CatTag } from '../components/CatTag'
 import { MetricValue } from '../components/MetricValue'
 import { Grow, Reveal } from '../components/Reveal'
 import { SlideFrame } from '../components/SlideFrame'
@@ -91,6 +92,7 @@ export function Timeline({ s }: { s: Of<'timeline'> }) {
               <div className="py-3">
                 <div className="flex items-center gap-3 text-[25px] leading-tight text-paper">
                   {p.name} <DraftMark draft={p.draft} />
+                  <CatTag cat={p.cat} />
                 </div>
                 <div className="mt-1 text-[17px] leading-snug text-faint">{p.detail}</div>
               </div>

@@ -35,14 +35,24 @@ Requires Node 22.12+ (Vite 8). PDF export uses your installed Chrome or Edge.
 | `npm run model:xlsx` | Rebuild `docs/financial-model.xlsx` from `model.ts` and verify its formulas |
 | `npm run docs:proposal` | Regenerate the proposal Markdown and change summary from the model and slides |
 | `npm run tg:all` | **Telangana edition:** evidence register, monthly model JSON, verified workbook, independent validation, 10-slide audit and `docs/telangana-transport-proposal.md` |
+| `npm run tg:deck` | **Telangana edition:** native PowerPoint + PDF (via PowerPoint) in `docs/`, then deliverable checks |
+| `npm run check` | typecheck + audit + build |
 
 ### Telangana edition
-Open `http://localhost:5173/?edition=tg` — **exactly 10 slides** for TGSRTC and the Government of Telangana. Every figure traces to
-[`docs/telangana-financial-evidence-register.md`](docs/telangana-financial-evidence-register.md);
-model in `src/content/telangana/`, workbook [`docs/telangana-financial-model.xlsx`](docs/telangana-financial-model.xlsx),
-detailed notes for all 10 slides, calculations and validation in [`docs/telangana-transport-proposal.md`](docs/telangana-transport-proposal.md).
-Exports: `EDITION=tg npm run export:pdf`, `EDITION=tg npm run export:pptx`.
-| `npm run check` | typecheck + audit + build |
+**Integrated Digital Public Transport and Revenue Growth Platform for Telangana** — exactly 10 slides for TGSRTC and the
+Government of Telangana. Central objective: additional commercial revenue for TGSRTC while Mahalakshmi continues.
+
+| Deliverable | File |
+|---|---|
+| Presentation (native, editable PowerPoint, 10 slides, speaker notes) | [`docs/telangana-proposal.pptx`](docs/telangana-proposal.pptx) |
+| PDF (exported by PowerPoint, 10 pages) | [`docs/telangana-proposal.pdf`](docs/telangana-proposal.pdf) |
+| Financial model (11 working sheets, live formulas) | [`docs/telangana-financial-model.xlsx`](docs/telangana-financial-model.xlsx) |
+| Presenter document (10 slide sections, calculations, Q&A, budget comparison) | [`docs/telangana-transport-proposal.md`](docs/telangana-transport-proposal.md) |
+| Evidence register (TG-xx sources, A-xx assumptions) | [`docs/telangana-financial-evidence-register.md`](docs/telangana-financial-evidence-register.md) |
+
+Web version: `http://localhost:5173/?edition=tg`. Rebuild everything after any change:
+`npm run tg:all` (model, workbook, independent validation, number audit, proposal document) then `npm run tg:deck`
+(native PPTX → PowerPoint render to PDF → deliverable checks; needs Microsoft PowerPoint on Windows).
 
 ## Presenting
 → / Space next · ← previous · **F** fullscreen · **N** speaker notes · **O** overview ·

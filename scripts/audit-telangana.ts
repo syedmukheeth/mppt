@@ -14,7 +14,7 @@ process.env.EDITION = 'tg'
 const { slides } = await import('../src/content/index')
 const { telanganaSections } = await import('../src/content/telangana/sections')
 const { EVIDENCE } = await import('../src/content/telangana/evidence')
-const { PRICING, TA, TG, WBS, blendedRate, licence, riders, standaloneLicence, sum, teamHeads, validatorCr, yearly } = await import('../src/content/telangana/model')
+const { PRICING, TA, TG, WBS, blendedRate, coreOmCr, currentEarningsAnnualCr, riders, runTG, afterTax, sum, teamHeads, validatorCr, yearly } = await import('../src/content/telangana/model')
 
 const fails: string[] = []
 const fail = (m: string) => fails.push(m)
@@ -22,7 +22,7 @@ const fail = (m: string) => fails.push(m)
 // 1. Exact slide count -------------------------------------------------------------------------
 if (slides.length !== 10) fail(`slide count is ${slides.length}, expected exactly 10`)
 if (slides[0].kind !== 'cover') fail('slide 1 is not the title slide')
-if (slides[9]?.kind !== 'closing') fail('slide 10 is not the closing slide')
+if (slides[9]?.kind !== 'closing') fail('slide 10 is not the closing slide (partnership & roadmap)')
 
 // 2. Text limits ---------------------------------------------------------------------------------
 type Any = Record<string, unknown>
@@ -106,28 +106,33 @@ const walk = (o: unknown): void => {
   }
   if (o && typeof o === 'object') Object.values(o).forEach(walk)
 }
-;[EVIDENCE, TA, PRICING, licence(), standaloneLicence, licence(1), riders(), TG, WBS].forEach(walk)
-;[blendedRate, blendedRate * 1.25, teamHeads, validatorCr, riders().zeroShare * 100].forEach(addNum)
-// Composite lines shown on slides (sums of model series)
-for (const c of ['A', 'B'] as const)
-  for (const s of ['cons', 'base', 'opt'] as const) {
-    const r = TG[c][s]
-    const comb = (f: (i: number) => number) => Array.from({ length: 60 }, (_, i) => f(i))
-    walk([
-      comb((i) => r.display.hyd[i] + r.display.tier2[i] + r.display.rural[i]),
-      comb((i) => r.sponsorHyd[i] + r.sponsorRest[i]),
-      comb((i) => r.cloud[i] + r.maps[i] + r.sms[i] + r.telemetry[i]),
-      comb((i) => r.support[i] + r.core[i] + r.commission[i] + r.adServing[i]),
-      comb((i) => r.passIncr[i] - r.passPg[i]),
-      comb((i) => r.soldImp.hyd[i] + r.soldImp.tier2[i] + r.soldImp.rural[i]),
-      comb((i) => r.deptShare[i] + r.passIncr[i] - r.passPg[i]),
-    ])
-    const y = yearly(r.deptShare)[4] + yearly(r.passIncr)[4] - yearly(r.passPg)[4]
-    addNum(y)
-    addNum((y / EVIDENCE.mahalaxmiBE.value) * 100)
-    addNum((yearly(r.adHyd)[4] / yearly(r.adGross)[4]) * 100)
-    addNum(yearly(r.conductorHours)[4] / 12)
+;[EVIDENCE, TA, PRICING, riders(), TG, WBS].forEach(walk)
+;[blendedRate, teamHeads, validatorCr, riders().zeroShare * 100, coreOmCr(), currentEarningsAnnualCr, EVIDENCE.dailyEarnings.value / 100].forEach(addNum)
+// Composite lines shown on slides (derived from model series)
+const ded = (TA.commission.value as number) + (TA.adServing.value as number)
+const zero = riders().zeroShare
+for (const s of ['cons', 'base', 'opt'] as const) {
+  const r = TG[s]
+  const y5 = (x: number[]) => yearly(x)[4]
+  for (const c of Object.keys(r.adCity) as (keyof typeof r.adCity)[]) {
+    addNum(y5(r.adCity[c]) * ded)
+    addNum(y5(r.adCity[c]) * (1 - ded))
+    addNum((y5(r.adCity[c]) / y5(r.adGross)) * 100)
   }
+  addNum(Object.values(r.soldImp).reduce((x, a) => x + a[59], 0))
+  const up = (TA.passUptake.value as readonly number[])[s === 'cons' ? 0 : s === 'base' ? 1 : 2]
+  addNum(r.mauTotal[59] * (1 - zero) * up)
+  addNum((y5(r.tgInflow) / currentEarningsAnnualCr) * 100)
+  addNum((y5(r.tgInflow) / EVIDENCE.mahalaxmiBE.value) * 100)
+}
+for (const rate of [0.2, 0.25, 0.3])
+  for (const basis of ['gross', 'net'] as const) {
+    const r = runTG('base', 'A', rate, basis)
+    walk([r.tgAdShare, r.coAdShare, r.tgNet, r.coPbt])
+    addNum(afterTax(r).reduce((x, y) => x + y, 0))
+  }
+addNum(afterTax(TG.base).reduce((x, y) => x + y, 0))
+addNum(ded * 100)
 addNum(EVIDENCE.passOrdinary.value * (TA.annualPassFactor.value as number))
 const quoted = (t?: string) => (t ?? '').match(/\d[\d,]*(?:\.\d+)?/g)?.forEach((x) => addNum(Number(x.replace(/,/g, ''))))
 for (const e of Object.values(EVIDENCE)) [e.period, e.location, e.note, e.metric].forEach(quoted)

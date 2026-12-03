@@ -266,11 +266,11 @@ export function Closing({ s }: { s: Of<'closing'> }) {
             <Rich text={s.headline} />
           </h2>
         </Reveal>
-        <div className="mt-16 grid grid-cols-4 gap-6">
+        <div className={`mt-16 grid ${s.asks.length > 4 ? 'grid-cols-5 gap-5' : 'grid-cols-4 gap-6'}`}>
           {s.asks.map((a, i) => (
-            <Reveal key={a.title} delay={0.15 + i * 0.08} className="card flex flex-col p-10">
+            <Reveal key={a.title} delay={0.15 + i * 0.08} className={`card flex flex-col ${s.asks.length > 4 ? 'p-8' : 'p-10'}`}>
               <span className="font-mono text-[18px] text-marigold tnum">{String(i + 1).padStart(2, '0')}</span>
-              <span className="mt-8 text-[32px] leading-tight text-paper">{a.title}</span>
+              <span className={`${s.asks.length > 4 ? 'mt-6 text-[28px]' : 'mt-8 text-[32px]'} leading-tight text-paper`}>{a.title}</span>
               <span className="mt-4 text-small text-mute">{a.detail}</span>
               <DraftMark draft={a.draft} className="mt-6 self-start" />
             </Reveal>

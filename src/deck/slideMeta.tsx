@@ -8,6 +8,7 @@ export type SlideMeta = {
   total: number
   sources?: Source[]
   draft?: boolean
+  legend?: boolean
 }
 
 export const SlideMetaContext = createContext<SlideMeta>({ sectionNum: '', sectionTitle: '', page: 1, total: 1 })

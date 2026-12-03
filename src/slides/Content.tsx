@@ -6,6 +6,7 @@ import { HBars } from '../components/charts/HBars'
 import { RangeChart } from '../components/charts/RangeChart'
 import { Legend, StackedBar } from '../components/charts/StackedBar'
 import { DraftMark } from '../components/DraftMark'
+import { CatTag } from '../components/CatTag'
 import { Icon } from '../components/Icon'
 import { MetricValue } from '../components/MetricValue'
 import { Grow, Reveal } from '../components/Reveal'
@@ -56,6 +57,7 @@ function KpiBlock({ m, i, size, dense = false }: { m: Metric; i: number; size: s
       </div>
       <div className={`${dense ? 'mt-4 text-[26px]' : 'mt-6 text-[28px]'} flex items-center gap-3 leading-tight text-paper`}>
         {m.label} <DraftMark draft={m.draft} />
+        <CatTag cat={m.cat} className="ml-0" />
       </div>
       {m.sub && <div className={`mt-3 text-small text-faint ${dense ? 'max-w-[480px]' : 'max-w-[420px]'}`}>{m.sub}</div>}
     </Reveal>
@@ -109,6 +111,7 @@ export function Cards({ s }: { s: Of<'cards'> }) {
             <div className={anchorBottom ? 'mt-auto pt-8' : dense ? 'mt-5' : 'mt-8'}>
               {c.tag && <div className="eyebrow mb-3 text-faint">{c.tag}</div>}
               <h3 className="text-[32px] leading-tight text-paper">{c.title}</h3>
+              {c.cat && <div className="mt-2"><CatTag cat={c.cat} className="ml-0" /></div>}
               {c.body && <p className="mt-3 text-[21px] leading-snug text-mute">{c.body}</p>}
               {c.bullets && (
                 <ul className="mt-4 flex flex-col gap-2.5">
@@ -229,16 +232,19 @@ export function Split({ s }: { s: Of<'split'> }) {
 /* ── Table ──────────────────────────────────────────────────── */
 
 export function Table({ s }: { s: Of<'table'> }) {
+  // Long financial tables (9+ rows) or dense slides use tighter rows so the whole table fits the 1080px canvas
+  const compact = s.dense || s.rows.length > 8
+  // Dense tables with category tags show them in their own leading column
+  const tagCol = !!s.dense && s.rows.some((r) => r.cat)
   const widths = s.widths ?? s.columns.map(() => 1)
-  const grid = { gridTemplateColumns: widths.map((w) => `${w}fr`).join(' ') }
-  // Long financial tables (9+ rows) use tighter rows so the whole table fits the 1080px canvas
-  const compact = s.rows.length > 8
+  const grid = { gridTemplateColumns: (tagCol ? '200px ' : '') + widths.map((w) => `${w}fr`).join(' ') }
+  const gap = compact ? 'gap-6' : 'gap-8'
   return (
-    <SlideFrame headline={s.headline} intro={s.intro}>
+    <SlideFrame headline={s.headline} intro={s.intro} dense={s.dense}>
       <div className="flex h-full flex-col">
         <Reveal delay={0.1}>
-          <div className="grid gap-8 border-b border-line-strong pb-5" style={grid}>
-            {s.columns.map((c) => (
+          <div className={`grid ${gap} border-b border-line-strong ${compact ? 'pb-3' : 'pb-5'}`} style={grid}>
+            {[...(tagCol ? ['Type'] : []), ...s.columns].map((c) => (
               <div key={c} className="eyebrow text-faint">
                 {c}
               </div>
@@ -249,20 +255,26 @@ export function Table({ s }: { s: Of<'table'> }) {
           {s.rows.map((r, i) => (
             <Reveal key={r.cells[0] + i} delay={0.15 + i * 0.05}>
               <div
-                className={`grid items-start gap-8 border-b border-line ${compact ? 'py-[14px]' : 'py-[22px]'} ${r.highlight ? '-mx-6 rounded-2xl border-transparent bg-marigold/[0.07] px-6' : ''}`}
+                className={`grid items-start ${gap} border-b border-line ${s.dense ? 'py-[11px]' : compact ? 'py-[14px]' : 'py-[22px]'} ${r.highlight ? '-mx-6 rounded-2xl border-transparent bg-marigold/[0.07] px-6' : ''}`}
                 style={grid}
               >
+                {tagCol && (
+                  <div className="pt-[3px]">
+                    <CatTag cat={r.cat} className="!ml-0" />
+                  </div>
+                )}
                 {r.cells.map((cell, j) => (
-                  <div key={j} className={j === 0 ? 'text-[24px] leading-snug text-paper' : 'text-[21px] leading-snug text-mute'}>
+                  <div key={j} className={j === 0 ? `${s.dense ? 'text-[21px]' : 'text-[24px]'} leading-snug text-paper` : `${s.dense ? 'text-[19px]' : 'text-[21px]'} leading-snug text-mute`}>
                     {cell}
                     {j === 0 && <DraftMark draft={r.draft} className="ml-3" />}
+                    {j === 0 && !tagCol && <CatTag cat={r.cat} />}
                   </div>
                 ))}
               </div>
             </Reveal>
           ))}
         </div>
-        {s.footnote && <Reveal delay={0.5}><p className="mt-auto pt-6 text-[18px] text-faint">{s.footnote}</p></Reveal>}
+        {s.footnote && <Reveal delay={0.5}><p className={`mt-auto ${s.dense ? 'pt-3 text-[17px]' : 'pt-6 text-[18px]'} text-faint`}>{s.footnote}</p></Reveal>}
       </div>
     </SlideFrame>
   )

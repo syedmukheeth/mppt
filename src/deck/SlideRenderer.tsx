@@ -50,6 +50,7 @@ export function SlideRenderer({ slide, page, total }: { slide: DeckSlide; page: 
         total,
         sources: slide.sources,
         draft: slide.draft,
+        legend: slide.legend,
       }}
     >
       <Layout s={slide} />

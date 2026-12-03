@@ -31,7 +31,7 @@ export const TA = {
   months: a('A-01', 'Model horizon', 'months', 60, 'Five years of monthly cash flow'),
   daysPerMonth: a('A-02', 'Days per month', 'days', 365 / 12, 'Average month, so 12 months = 365 days exactly'),
   tripsPerRider: a('A-03', 'Trips per unique rider per day', 'trips', 2, 'Outbound + return; converts passenger trips into people', true),
-  tier2Share: a('A-04', 'Tier-2 city share of non-Hyderabad trips', 'ratio', 0.15, 'Warangal, Karimnagar, Nizamabad, Khammam city services; no published split', true),
+  tier2Share: a('A-04', 'Share of non-Hyderabad trips in Warangal, Karimnagar, Nizamabad and Khammam (split between them by Census 2011 population)', 'ratio', 0.15, 'No published city-wise ridership', true),
   eligHyd: a('A-05', 'Riders with a smartphone + data — Hyderabad', 'ratio', [0.6, 0.7, 0.8], 'No state figure read (MoSPI CAMS state tables could not be accessed); national internet use ~58% of 15+', true),
   eligTier2: a('A-06', 'Riders with a smartphone + data — tier-2 cities', 'ratio', [0.45, 0.55, 0.65], 'As A-05; lower than Hyderabad', true),
   eligRural: a('A-07', 'Riders with a smartphone + data — towns & rural', 'ratio', [0.3, 0.4, 0.5], 'As A-05; lowest access', true),
@@ -47,23 +47,25 @@ export const TA = {
   fill: a('A-17', 'Fill rate (sold ÷ sellable)', 'ratio', [0.5, 0.65, 0.8], 'Mix of direct sales and programmatic backfill'),
   consent: a('A-18', 'Users consenting to location-based ads (DPDP Act)', 'ratio', [0.4, 0.55, 0.7], 'Non-consenting users see contextual ads only', true),
   contextual: a('A-19', 'Contextual-ad price as a share of location-based eCPM', 'ratio', 0.6, 'No personal data used'),
-  ecpmHyd: a('A-20', 'Effective CPM (location-based) — Hyderabad', '₹ per 1,000', [60, 100, 150], 'Programmatic Indian banner eCPM ~$0.10–1.50 (falling in 2025); premium for direct-sold metro transit inventory', true),
+  ecpmHyd: a('A-20', 'Effective CPM (location-based) — Hyderabad', '₹ per 1,000', [60, 100, 150], 'No published Indian transit-app eCPM benchmark was verified (audit S2); pure assumption', true),
   ecpmTier2: a('A-21', 'Effective CPM (location-based) — tier-2', '₹ per 1,000', [35, 60, 90], 'As A-20; fewer advertisers', true),
   ecpmRural: a('A-22', 'Effective CPM (location-based) — towns & rural', '₹ per 1,000', [15, 30, 50], 'As A-20; mostly local retail', true),
-  sponsorHyd: a('A-23', 'Brand sponsorships — Hyderabad, per year from 2nd operating year', '₹ crore', [0.5, 1, 2], 'Route/stop/festival sponsorships; none secured', true),
-  sponsorRest: a('A-24', 'Brand sponsorships — rest of Telangana, per year from 2nd operating year', '₹ crore', [0.25, 0.5, 1], 'As A-23', true),
+  sponsorHyd: a('A-23', 'Sponsored campaigns & local business partnerships — Hyderabad, per year from its 2nd operating year', '₹ crore', [0, 1, 2], 'None secured; conservative case assumes none (audit A2)', true),
+  sponsorTier2City: a('A-24', 'Sponsored campaigns & local partnerships — each of Warangal, Karimnagar, Nizamabad, Khammam, per year', '₹ crore', [0, 0.1, 0.2], 'None secured', true),
+  sponsorOther: a('A-24b', 'Sponsored campaigns — other towns, per year', '₹ crore', [0, 0.1, 0.2], 'None secured', true),
   commission: a('A-25', 'Ad sales / agency commission', 'ratio', 0.15, 'Standard agency commission'),
   adServing: a('A-26', 'Ad-serving technology cost', 'ratio', 0.03, 'Ad server, verification, fraud filtering'),
-  deptShare: a('A-27', 'Transport department share of gross ad revenue', 'ratio', 0.25, 'Baseline carried from the v1 proposal, unchanged'),
+  deptShare: a('A-27', 'TGSRTC share of advertising (base case)', 'ratio', 0.25, 'v1 baseline 25%; the proposal range is 20–30% (alternatives shown)'),
+  shareBasisGross: a('A-27b', 'Share basis: 1 = gross advertising collections, 0 = net after agreed deductions', 'flag', 1, 'Base: gross (as in v1); net shown for comparison'),
   cloud: a('A-28', 'Cloud, database, CDN, monitoring per MAU', '₹/MAU/month', 1.5, 'MeitY-empanelled hosting'),
   maps: a('A-29', 'Maps & location APIs per MAU', '₹/MAU/month', 0.3, ''),
   sms: a('A-30', 'SMS/OTP per MAU', '₹/MAU/month', 0.1, 'DLT-registered SMS'),
   telemetry: a('A-31', 'GPS telemetry ingestion per bus', '₹/bus/month', 40, 'Operator cost, not a fee'),
   support: a('A-32', 'Telangana helpdesk & account manager', '₹ crore/year', 0.6, ''),
-  coreTeamCr: a('A-33', 'Shared maintenance team, upgrades, security, compliance, marketing (all states)', '₹ crore/year', 12 * 1.4 * 12 / 100 + 0.8 + 0.45 + 0.4 + 0.6, 'Same as the four-state model'),
+  coreOmCr: a('A-33', 'Shared maintenance team, upgrades, security, compliance (all states; excludes our marketing)', '₹ crore/year', 12 * 1.4 * 12 / 100 + 0.8 + 0.45 + 0.4, 'Audit L4: our marketing/BD removed from the O&M basis'),
   coreShare: a('A-34', 'Telangana share of the shared core', 'ratio', 0.25, 'Four states share it; standalone Telangana would bear 100% (shown separately)'),
-  licenceMargin: a('A-35', 'Margin on cost-based licence', 'ratio', 0.2, 'Proposal'),
-  licenceEsc: a('A-36', 'Licence escalation per year', 'ratio', 0.05, 'Proposal'),
+  omMarkup: a('A-35', 'Margin on annual operations & maintenance (O&M) charge', 'ratio', 0, 'O&M billed at actual cost; replaces the earlier ₹5.7 Cr licence (audit L1, L2)'),
+  salesBD: a('A-36', 'Our advertiser sales & business development cost (Telangana)', '₹ crore/year', 0.15, 'Company cost, not charged to TGSRTC'),
   paperInr: a('A-37', 'Printing cost per paper ticket avoided', '₹', 0.04, 'Thermal roll cost estimate', true),
   zeroFareSec: a('A-38', 'Conductor time saved per zero-fare ticket shown as QR', 'seconds', 6, 'Not measured', true),
   milestones: a('A-39', 'Implementation payment milestones', '% at contract / core ready / go-live', 0, '20% / 40% / 40%'),
@@ -71,11 +73,19 @@ export const TA = {
   tier2Offset: a('A-41', 'Tier-2 city launch after Hyderabad go-live', 'months', 6, 'Phased roll-out: Hyderabad first'),
   ruralOffset: a('A-42', 'Towns & rural launch after Hyderabad go-live', 'months', 12, 'Phased roll-out: wider TGSRTC network last'),
   passUptake: a('A-43', 'Paying app users who buy a pass in the app', 'ratio', [0.05, 0.08, 0.12], 'No TGSRTC data on digital pass penetration', true),
-  passIncremental: a('A-44', 'Share of app pass sales that is new revenue (not migrated from counters, MeeSeva or MeeTicket)', 'ratio', [0.1, 0.15, 0.2], 'Most app pass sales would otherwise happen through existing channels', true),
+  passNewShare: a('A-44', 'Share of app pass sales from genuinely new pass buyers (new riders or lapsed riders)', 'ratio', [0.1, 0.15, 0.2], 'Most app pass sales would otherwise happen through counters, MeeSeva or MeeTicket', true),
+  passSwitchShare: a('A-51', 'Share of app pass sales from existing single-ticket riders switching to a pass', 'ratio', [0.3, 0.2, 0.1], 'Switchers can reduce fare revenue (audit P1)', true),
+  passSwitchDiscount: a('A-52', 'Average revenue lost when a single-ticket rider switches to a pass (share of pass value)', 'ratio', 0.15, 'No TGSRTC fare-spend data; to be confirmed', true),
   tier2PassFactor: a('A-45', 'Average pass value in tier-2 cities vs Hyderabad City Ordinary pass', 'x', 0.75, 'No published tier-2 pass tariff found', true),
   ruralPassFactor: a('A-46', 'Average pass value in towns & rural vs Hyderabad City Ordinary pass', 'x', 0.5, 'No published district pass tariff found', true),
   pgRate: a('A-47', 'Payment-gateway cost on incremental pass sales', 'ratio', 0.005, 'UPI person-to-merchant has zero MDR; cards ~1–2%'),
   annualPassFactor: a('A-48', 'Proposed annual pass price as a multiple of the monthly pass', 'x', 10, 'Two months free; a proposal requiring fare approval — not an approved fare'),
+  mktHydLaunch: a('A-53', 'Marketing — Hyderabad, first 12 months after launch', '₹ crore', 0.6, 'Proposal: digital, social, colleges, corporates, referrals'),
+  mktHydOngoing: a('A-54', 'Marketing — Hyderabad, per year thereafter', '₹ crore/year', 0.3, 'Proposal'),
+  mktCityLaunch: a('A-55', 'Marketing — each tier-2 city, first 12 months', '₹ crore', 0.1, 'Proposal'),
+  mktCityOngoing: a('A-56', 'Marketing — each tier-2 city, per year thereafter', '₹ crore/year', 0.05, 'Proposal'),
+  mktOther: a('A-57', 'Marketing — other towns, per year from launch', '₹ crore/year', 0.1, 'Proposal'),
+  taxRate: a('A-58', 'Corporate tax on company profit', 'ratio', 0.25168, 'Income-tax Act s.115BAA: 22% + 10% surcharge + 4% cess; confirm with tax adviser'),
 }
 const v = (k: keyof typeof TA, s: Scn = 'base') => {
   const x = TA[k].value
@@ -155,33 +165,65 @@ export const pricing = (c: Case) => {
 }
 export const PRICING = { A: pricing('A'), B: pricing('B') }
 
-// ── Riders and users ────────────────────────────────────────────────────────────────────
+// ── Riders by city ──────────────────────────────────────────────────────────────────────
 export type Tier = 'hyd' | 'tier2' | 'rural'
-export const TIERS: Tier[] = ['hyd', 'tier2', 'rural']
-export const TIER_NAME: Record<Tier, string> = { hyd: 'Hyderabad', tier2: 'Other cities (tier-2)', rural: 'Towns & rural' }
+export type City = 'hyd' | 'warangal' | 'karimnagar' | 'nizamabad' | 'khammam' | 'other'
+export const CITIES: City[] = ['hyd', 'warangal', 'karimnagar', 'nizamabad', 'khammam', 'other']
+export const CITY_NAME: Record<City, string> = {
+  hyd: 'Hyderabad',
+  warangal: 'Warangal',
+  karimnagar: 'Karimnagar',
+  nizamabad: 'Nizamabad',
+  khammam: 'Khammam',
+  other: 'Other towns & rural',
+}
+export const CITY_TIER: Record<City, Tier> = { hyd: 'hyd', warangal: 'tier2', karimnagar: 'tier2', nizamabad: 'tier2', khammam: 'tier2', other: 'rural' }
+const POP: Record<'warangal' | 'karimnagar' | 'nizamabad' | 'khammam', number> = {
+  warangal: E.popWarangal.value,
+  karimnagar: E.popKarimnagar.value,
+  nizamabad: E.popNizamabad.value,
+  khammam: E.popKhammam.value,
+}
+const popTotal = Object.values(POP).reduce((x, y) => x + y, 0)
+/** Share of the tier-2 passenger pool given to each named city (Census 2011 population weights). */
+export const cityWeight = (c: City) => (c in POP ? POP[c as keyof typeof POP] / popTotal : 0)
+
 export const riders = () => {
   const tpr = v('tripsPerRider')
   const hydTrips = E.hydPassengers.value
   const rest = E.passengers.value - hydTrips
-  const tier2Trips = rest * v('tier2Share')
-  return {
-    trips: { hyd: hydTrips, tier2: tier2Trips, rural: rest - tier2Trips },
-    riders: { hyd: hydTrips / tpr, tier2: tier2Trips / tpr, rural: (rest - tier2Trips) / tpr },
-    zeroShare: E.womenPerDay.value / E.passengers.value,
-  }
+  const tier2Pool = rest * v('tier2Share')
+  const trips = {} as Record<City, number>
+  for (const c of CITIES) trips[c] = c === 'hyd' ? hydTrips : c === 'other' ? rest - tier2Pool : tier2Pool * cityWeight(c)
+  const ridersBy = Object.fromEntries(CITIES.map((c) => [c, trips[c] / tpr])) as Record<City, number>
+  return { trips, riders: ridersBy, zeroShare: E.womenPerDay.value / E.passengers.value }
 }
 const elig = (t: Tier, s: Scn) => v(t === 'hyd' ? 'eligHyd' : t === 'tier2' ? 'eligTier2' : 'eligRural', s)
 const cap = (t: Tier) => v(t === 'hyd' ? 'capHyd' : t === 'tier2' ? 'capTier2' : 'capRural')
-const ecpm = (t: Tier, s: Scn) => v(t === 'hyd' ? 'ecpmHyd' : t === 'tier2' ? 'ecpmTier2' : 'ecpmRural', s)
+export const ecpmOf = (t: Tier, s: Scn) => v(t === 'hyd' ? 'ecpmHyd' : t === 'tier2' ? 'ecpmTier2' : 'ecpmRural', s)
+const sponsorOf = (c: City, s: Scn) => (c === 'hyd' ? v('sponsorHyd', s) : c === 'other' ? v('sponsorOther', s) : v('sponsorTier2City', s))
+const passFactor = (t: Tier) => (t === 'hyd' ? 1 : t === 'tier2' ? v('tier2PassFactor') : v('ruralPassFactor'))
+const launchOffset = (t: Tier) => (t === 'hyd' ? 0 : t === 'tier2' ? v('tier2Offset') : v('ruralOffset'))
+/** Annual O&M (operations & maintenance) shared-core cost for Telangana — maintenance, upgrades, security, compliance. */
+export const coreOmCr = () => v('coreOmCr') * v('coreShare')
+/** Marketing budget for a city in a given operating month (proposal). */
+const marketingMonthly = (c: City, opC: number) => {
+  if (!opC) return 0
+  const t = CITY_TIER[c]
+  const launch = opC <= 12
+  if (t === 'hyd') return (launch ? v('mktHydLaunch') : v('mktHydOngoing')) / 12
+  if (t === 'tier2') return (launch ? v('mktCityLaunch') : v('mktCityOngoing')) / 12
+  return v('mktOther') / 12
+}
 
-/** Fixed annual licence (first year), cost-based, using base-case MAU at full adoption. NOT per bus. */
+/** Legacy cost-based licence (used only by the four-state deck for its Telangana row). */
 export const licence = (coreShare = v('coreShare')) => {
   const rd = riders()
-  const mau = TIERS.reduce((x, t) => x + (rd.riders[t] * elig(t, 'base') * cap(t)) / v('dauToMau'), 0)
+  const mau = CITIES.reduce((x, c) => x + (rd.riders[c] * elig(CITY_TIER[c], 'base') * cap(CITY_TIER[c])) / v('dauToMau'), 0)
   const variable = (mau * (v('cloud') + v('maps') + v('sms')) * 12) / 1e7
   const telemetry = (E.fleet.value * v('telemetry') * 12) / 1e7
-  const cost = v('support') + variable + telemetry + v('coreTeamCr') * coreShare
-  return { steadyMau: mau, variableCr: variable, telemetryCr: telemetry, costCr: cost, priceCr: Math.round(cost * (1 + v('licenceMargin')) * 10) / 10 }
+  const cost = v('support') + variable + telemetry + (v('coreOmCr') + v('salesBD') * 4) * coreShare
+  return { steadyMau: mau, variableCr: variable, telemetryCr: telemetry, costCr: cost, priceCr: Math.round(cost * 1.2 * 10) / 10 }
 }
 
 // ── Monthly engine ──────────────────────────────────────────────────────────────────────
@@ -192,114 +234,130 @@ const MILESTONES: Record<Case, { month: number; share: number }[]> = {
 }
 type S = number[]
 const z = (): S => Array.from({ length: 60 }, () => 0)
+const perCity = () => Object.fromEntries(CITIES.map((c) => [c, z()])) as Record<City, S>
 
-export function runTG(s: Scn, c: Case = 'A') {
+export type ShareBasis = 'gross' | 'net'
+export function runTG(s: Scn, c: Case = 'A', share = v('deptShare'), basis: ShareBasis = v('shareBasisGross') ? 'gross' : 'net') {
   const N = v('months')
   const D = v('daysPerMonth')
   const rd = riders()
   const p = PRICING[c]
-  const lic = licence().priceCr
   const goLive = GO_LIVE[c]
-  const buildMonths = goLive - 1
   const out = {
     op: z(),
-    dau: { hyd: z(), tier2: z(), rural: z() } as Record<Tier, S>,
-    mau: { hyd: z(), tier2: z(), rural: z() } as Record<Tier, S>,
-    soldImp: { hyd: z(), tier2: z(), rural: z() } as Record<Tier, S>,
-    display: { hyd: z(), tier2: z(), rural: z() } as Record<Tier, S>,
-    sponsorHyd: z(),
-    sponsorRest: z(),
+    dau: perCity(),
+    mau: perCity(),
+    soldImp: perCity(),
+    display: perCity(),
+    sponsor: perCity(),
+    adCity: perCity(),
+    passGross: perCity(),
+    passNet: perCity(),
+    marketing: perCity(),
+    displayTotal: z(),
+    sponsorTotal: z(),
     adGross: z(),
-    adHyd: z(),
-    adRest: z(),
-    deptShare: z(),
-    commission: z(),
-    adServing: z(),
+    deductions: z(),
+    adNetDistributable: z(),
+    tgAdShare: z(),
+    coAdShare: z(),
+    passGrossTotal: z(),
+    passNetTotal: z(),
+    passPg: z(),
+    tgPassNet: z(),
     implFee: z(),
-    licenceFee: z(),
     buildCost: z(),
-    cloud: z(),
-    maps: z(),
-    sms: z(),
-    telemetry: z(),
+    omCost: z(),
+    omCharge: z(),
+    infra: z(),
     support: z(),
     core: z(),
-    paper: z(),
-    passGross: z(),
-    passIncr: z(),
-    passPg: z(),
-    trips: z(),
-    conductorHours: z(),
+    marketingTotal: z(),
+    salesBD: z(),
+    coRevenue: z(),
+    coCost: z(),
+    coPbt: z(),
+    coCum: z(),
+    tgInflow: z(),
+    tgOutflow: z(),
+    tgNet: z(),
+    tgCum: z(),
     mauTotal: z(),
     dauTotal: z(),
-    opRevenue: z(),
-    opCost: z(),
-    opNet: z(),
-    opCum: z(),
-    govNet: z(),
-    govCum: z(),
+    trips: z(),
   }
   for (let m = 1; m <= N; m++) {
     const i = m - 1
     for (const ms of MILESTONES[c]) if (ms.month === m) out.implFee[i] += p.recommended.price * ms.share
-    if (m <= buildMonths) out.buildCost[i] = p.directCr / buildMonths
+    if (m < goLive) out.buildCost[i] = p.directCr / (goLive - 1)
     const op = m >= goLive ? m - goLive + 1 : 0
     out.op[i] = op
-    if (op) {
-      for (const t of TIERS) {
-        // Phased roll-out: Hyderabad at go-live, tier-2 cities and towns later (A-41, A-42)
-        const tierLaunch = goLive + (t === 'hyd' ? 0 : t === 'tier2' ? v('tier2Offset') : v('ruralOffset'))
-        const opT = m >= tierLaunch ? m - tierLaunch + 1 : 0
-        const ramp = Math.min(1, opT / v('rampMonths'))
-        const dau = rd.riders[t] * elig(t, s) * cap(t) * v('adoptMult', s) * ramp
-        const mau = dau / v('dauToMau')
-        const imp = dau * (v('ticketImp', s) * (1 - rd.zeroShare) + v('otherImp', s)) * D
-        const sold = imp * (1 - v('psaReserve')) * v('fill', s)
-        const price = ecpm(t, s) * (v('consent', s) + (1 - v('consent', s)) * v('contextual'))
-        out.dau[t][i] = dau
-        out.mau[t][i] = mau
-        out.soldImp[t][i] = sold
-        out.display[t][i] = (sold / 1000) * price / 1e7
-        const passValue = E.passOrdinary.value * (t === 'hyd' ? 1 : t === 'tier2' ? v('tier2PassFactor') : v('ruralPassFactor'))
-        out.passGross[i] += (mau * (1 - rd.zeroShare) * v('passUptake', s) * passValue) / 1e7
-      }
-      if (op >= 13) out.sponsorHyd[i] = v('sponsorHyd', s) / 12
-      if (op >= 13 + v('tier2Offset')) out.sponsorRest[i] = v('sponsorRest', s) / 12
-      out.passIncr[i] = out.passGross[i] * v('passIncremental', s)
-      out.passPg[i] = out.passIncr[i] * v('pgRate')
-      out.mauTotal[i] = TIERS.reduce((x, t) => x + out.mau[t][i], 0)
-      out.dauTotal[i] = TIERS.reduce((x, t) => x + out.dau[t][i], 0)
-      out.licenceFee[i] = (lic / 12) * (1 + v('licenceEsc')) ** Math.floor((op - 1) / 12)
-      out.cloud[i] = (out.mauTotal[i] * v('cloud')) / 1e7
-      out.maps[i] = (out.mauTotal[i] * v('maps')) / 1e7
-      out.sms[i] = (out.mauTotal[i] * v('sms')) / 1e7
-      out.telemetry[i] = (E.fleet.value * v('telemetry')) / 1e7
-      out.support[i] = v('support') / 12
-      out.core[i] = (v('coreTeamCr') * v('coreShare')) / 12
-      const trips = out.dauTotal[i] * v('tripsPerRider')
-      out.trips[i] = trips
-      out.paper[i] = (trips * D * v('paperInr')) / 1e7
-      out.conductorHours[i] = (trips * (1 - rd.zeroShare) * E.cashSec.value + trips * rd.zeroShare * v('zeroFareSec')) / 3600
+    for (const city of CITIES) {
+      const t = CITY_TIER[city]
+      const launch = goLive + launchOffset(t)
+      const opC = m >= launch ? m - launch + 1 : 0
+      if (!opC) continue
+      const ramp = Math.min(1, opC / v('rampMonths'))
+      const dau = rd.riders[city] * elig(t, s) * cap(t) * v('adoptMult', s) * ramp
+      const mau = dau / v('dauToMau')
+      const imp = dau * (v('ticketImp', s) * (1 - rd.zeroShare) + v('otherImp', s)) * D
+      const sold = imp * (1 - v('psaReserve')) * v('fill', s)
+      const price = ecpmOf(t, s) * (v('consent', s) + (1 - v('consent', s)) * v('contextual'))
+      out.dau[city][i] = dau
+      out.mau[city][i] = mau
+      out.soldImp[city][i] = sold
+      out.display[city][i] = ((sold / 1000) * price) / 1e7
+      out.sponsor[city][i] = opC > 12 ? sponsorOf(city, s) / 12 : 0
+      out.adCity[city][i] = out.display[city][i] + out.sponsor[city][i]
+      const g = (mau * (1 - rd.zeroShare) * v('passUptake', s) * E.passOrdinary.value * passFactor(t)) / 1e7
+      out.passGross[city][i] = g
+      out.passNet[city][i] = g * (v('passNewShare', s) - v('passSwitchShare', s) * v('passSwitchDiscount'))
+      out.marketing[city][i] = marketingMonthly(city, opC)
     }
-    out.adHyd[i] = out.display.hyd[i] + out.sponsorHyd[i]
-    out.adRest[i] = out.display.tier2[i] + out.display.rural[i] + out.sponsorRest[i]
-    out.adGross[i] = out.adHyd[i] + out.adRest[i]
-    out.deptShare[i] = out.adGross[i] * v('deptShare')
-    out.commission[i] = out.adGross[i] * v('commission')
-    out.adServing[i] = out.adGross[i] * v('adServing')
-    out.opRevenue[i] = out.implFee[i] + out.licenceFee[i] + out.adGross[i] - out.deptShare[i]
-    out.opCost[i] =
-      out.buildCost[i] + out.cloud[i] + out.maps[i] + out.sms[i] + out.telemetry[i] + out.support[i] + out.core[i] + out.commission[i] + out.adServing[i]
-    out.opNet[i] = out.opRevenue[i] - out.opCost[i]
-    out.opCum[i] = (i ? out.opCum[i - 1] : 0) + out.opNet[i]
-    out.govNet[i] = out.deptShare[i] + out.passIncr[i] - out.passPg[i] + out.paper[i] - out.implFee[i] - out.licenceFee[i]
-    out.govCum[i] = (i ? out.govCum[i - 1] : 0) + out.govNet[i]
+    const sumC = (x: Record<City, S>) => CITIES.reduce((a, k) => a + x[k][i], 0)
+    out.displayTotal[i] = sumC(out.display)
+    out.sponsorTotal[i] = sumC(out.sponsor)
+    out.adGross[i] = out.displayTotal[i] + out.sponsorTotal[i]
+    out.deductions[i] = out.adGross[i] * (v('commission') + v('adServing'))
+    out.adNetDistributable[i] = out.adGross[i] - out.deductions[i]
+    if (basis === 'gross') {
+      out.tgAdShare[i] = out.adGross[i] * share
+      out.coAdShare[i] = out.adGross[i] * (1 - share) - out.deductions[i]
+    } else {
+      out.tgAdShare[i] = out.adNetDistributable[i] * share
+      out.coAdShare[i] = out.adNetDistributable[i] * (1 - share)
+    }
+    out.passGrossTotal[i] = sumC(out.passGross)
+    out.passNetTotal[i] = sumC(out.passNet)
+    out.passPg[i] = Math.max(0, out.passNetTotal[i]) * v('pgRate')
+    out.tgPassNet[i] = out.passNetTotal[i] - out.passPg[i]
+    out.mauTotal[i] = sumC(out.mau)
+    out.dauTotal[i] = sumC(out.dau)
+    out.trips[i] = out.dauTotal[i] * v('tripsPerRider')
+    out.marketingTotal[i] = sumC(out.marketing)
+    if (op) {
+      out.infra[i] = (out.mauTotal[i] * (v('cloud') + v('maps') + v('sms')) + E.fleet.value * v('telemetry')) / 1e7
+      out.support[i] = v('support') / 12
+      out.core[i] = coreOmCr() / 12
+      out.salesBD[i] = v('salesBD') / 12
+    }
+    out.omCost[i] = out.infra[i] + out.support[i] + out.core[i]
+    out.omCharge[i] = out.omCost[i] * (1 + v('omMarkup'))
+    // Company (platform operator)
+    out.coRevenue[i] = out.implFee[i] + out.omCharge[i] + out.coAdShare[i]
+    out.coCost[i] = out.buildCost[i] + out.omCost[i] + out.marketingTotal[i] + out.salesBD[i]
+    out.coPbt[i] = out.coRevenue[i] - out.coCost[i]
+    out.coCum[i] = (i ? out.coCum[i - 1] : 0) + out.coPbt[i]
+    // TGSRTC
+    out.tgInflow[i] = out.tgAdShare[i] + out.tgPassNet[i]
+    out.tgOutflow[i] = out.implFee[i] + out.omCharge[i]
+    out.tgNet[i] = out.tgInflow[i] - out.tgOutflow[i]
+    out.tgCum[i] = (i ? out.tgCum[i - 1] : 0) + out.tgNet[i]
   }
   return out
 }
 export type TGResult = ReturnType<typeof runTG>
 
-/** Sum a monthly series into 5 years. */
 export const yearly = (x: number[]) => [0, 1, 2, 3, 4].map((y) => x.slice(y * 12, y * 12 + 12).reduce((p, q) => p + q, 0))
 export const sum = (x: number[], n = 60) => x.slice(0, n).reduce((p, q) => p + q, 0)
 /** First month from which the cumulative series stays ≥ 0; null if never within the horizon. */
@@ -307,16 +365,34 @@ export const breakEvenMonth = (cum: number[]) => {
   for (let i = 0; i < cum.length; i++) if (cum.slice(i).every((x) => x >= 0)) return i + 1
   return null
 }
+/** Company profit after tax by year (tax only on positive annual profit; no loss carry-forward modelled). */
+export const afterTax = (r: TGResult) => yearly(r.coPbt).map((p) => (p > 0 ? p * (1 - v('taxRate')) : p))
 
 export const TG = {
-  A: { cons: runTG('cons', 'A'), base: runTG('base', 'A'), opt: runTG('opt', 'A') },
-  B: { cons: runTG('cons', 'B'), base: runTG('base', 'B'), opt: runTG('opt', 'B') },
+  cons: runTG('cons'),
+  base: runTG('base'),
+  opt: runTG('opt'),
 }
 
-/** Telangana-only (no other state shares the core): licence and operator view. */
-export const standaloneLicence = licence(1)
+/** Revenue-share alternatives (Year 5, base unless scenario given). */
+export const shareAlternatives = (s: Scn = 'base') =>
+  ([0.2, 0.25, 0.3] as const).flatMap((rate) =>
+    (['gross', 'net'] as const).map((basis) => {
+      const r = runTG(s, 'A', rate, basis)
+      return {
+        rate,
+        basis,
+        tgY5: yearly(r.tgAdShare)[4],
+        coY5: yearly(r.coAdShare)[4],
+        tg5: sum(r.tgAdShare),
+        co5: sum(r.coAdShare),
+        coPbt5: sum(r.coPbt),
+        tgNet5: sum(r.tgNet),
+      }
+    }),
+  )
 
-/** Validator hardware that TGSRTC may need (outside all totals). */
+/** Current TGSRTC earnings annualised from the official daily average (derived). */
+export const currentEarningsAnnualCr = (E.dailyEarnings.value * 365) / 100
 export const validatorCr = (E.fleet.value * v('validatorInr')) / 1e7
-
 export const tv = v

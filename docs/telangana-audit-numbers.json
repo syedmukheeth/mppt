@@ -6,74 +6,74 @@
    "n": 1,
    "id": "tg-1-title",
    "kind": "cover",
-   "words": 22,
+   "words": 16,
    "points": 0
   },
   {
    "n": 2,
    "id": "tg-2-landscape",
    "kind": "table",
-   "words": 0,
+   "words": 11,
    "points": 0
   },
   {
    "n": 3,
-   "id": "tg-3-platform",
-   "kind": "cards",
-   "words": 37,
-   "points": 5
-  },
-  {
-   "n": 4,
-   "id": "tg-4-advertising",
+   "id": "tg-3-mahalakshmi",
    "kind": "table",
-   "words": 28,
+   "words": 9,
    "points": 0
   },
   {
+   "n": 4,
+   "id": "tg-4-marketing",
+   "kind": "cards",
+   "words": 45,
+   "points": 5
+  },
+  {
    "n": 5,
-   "id": "tg-5-additional",
+   "id": "tg-5-advertising",
    "kind": "table",
-   "words": 16,
+   "words": 23,
    "points": 0
   },
   {
    "n": 6,
-   "id": "tg-6-mahalakshmi",
-   "kind": "kpis",
-   "words": 36,
-   "points": 5
-  },
-  {
-   "n": 7,
-   "id": "tg-7-model",
+   "id": "tg-6-passes",
    "kind": "table",
-   "words": 0,
+   "words": 11,
    "points": 0
   },
   {
+   "n": 7,
+   "id": "tg-7-crowd",
+   "kind": "process",
+   "words": 45,
+   "points": 5
+  },
+  {
    "n": 8,
-   "id": "tg-8-contract",
+   "id": "tg-8-revenue",
    "kind": "table",
-   "words": 19,
+   "words": 20,
    "points": 0
   },
   {
    "n": 9,
-   "id": "tg-9-roadmap",
-   "kind": "timeline",
-   "words": 18,
-   "points": 4
+   "id": "tg-9-sharing",
+   "kind": "table",
+   "words": 14,
+   "points": 0
   },
   {
    "n": 10,
-   "id": "tg-10-conclusion",
+   "id": "tg-10-roadmap",
    "kind": "closing",
-   "words": 43,
-   "points": 4
+   "words": 28,
+   "points": 5
   }
  ],
- "numbersScanned": 373,
+ "numbersScanned": 423,
  "unmatched": [],
  "fails": []
 }

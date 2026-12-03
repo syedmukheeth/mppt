@@ -15,7 +15,11 @@ export type Accent = 'marigold' | 'teal' | 'sky' | 'rose'
 /** Citation back to a document in docs/source/. */
 export type Source = { doc: string; page?: string | number; note?: string; /** Short human label for the slide footer (used instead of doc when set) */ label?: string }
 
+/** Evidence category shown as a visible tag (Telangana edition): verified fact, estimate, proposal, requires TGSRTC confirmation. */
+export type Category = 'fact' | 'estimate' | 'proposal' | 'confirm'
+
 export type Traceable = {
+  cat?: Category
   /** true = not yet confirmed by a source document. Rendered with a DRAFT mark in review mode. */
   draft?: boolean
   source?: Source
@@ -101,6 +105,8 @@ type Base = {
   sources?: Source[]
   /** Whole slide is unverified. */
   draft?: boolean
+  /** Show the four-category evidence legend in the slide header. */
+  legend?: boolean
 }
 
 /** Headlines support *emphasis* — wrapped text renders in italic marigold serif. */
@@ -149,6 +155,8 @@ export type SlideSpec =
       widths?: number[]
       rows: (Traceable & { cells: string[]; highlight?: boolean })[]
       footnote?: string
+      /** Smaller headline and tighter rows for data-heavy slides; category tags get their own column */
+      dense?: boolean
     })
   | (Base & {
       kind: 'process'

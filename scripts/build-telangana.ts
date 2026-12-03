@@ -6,7 +6,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { EVIDENCE, TS } from '../src/content/telangana/evidence'
-import { GO_LIVE, PRICING, PRICE_POINTS, TA, TG, WBS, blendedRate, licence, nonLabour, riders, standaloneLicence, teamHeads, teamMonthlyCr, validatorCr } from '../src/content/telangana/model'
+import { CITIES, CITY_NAME, CITY_TIER, GO_LIVE, PRICING, PRICE_POINTS, TA, TG, WBS, blendedRate, cityWeight, coreOmCr, currentEarningsAnnualCr, nonLabour, riders, shareAlternatives, teamHeads, teamMonthlyCr, validatorCr } from '../src/content/telangana/model'
 import { team } from '../src/content/team'
 
 const json = {
@@ -21,9 +21,11 @@ const json = {
   nonLabour: { A: nonLabour('A'), B: nonLabour('B') },
   pricePoints: PRICE_POINTS,
   pricing: PRICING,
-  licence: licence(),
-  standaloneLicence,
   riders: riders(),
+  cities: CITIES.map((c) => ({ key: c, name: CITY_NAME[c], tier: CITY_TIER[c], weight: cityWeight(c) })),
+  coreOmCr: coreOmCr(),
+  currentEarningsAnnualCr,
+  shareAlternatives: { cons: shareAlternatives('cons'), base: shareAlternatives('base'), opt: shareAlternatives('opt') },
   goLive: GO_LIVE,
   validatorCr,
   results: TG,
@@ -61,24 +63,22 @@ for (const x of Object.values(TA)) {
   w(`| ${x.id} | ${esc(x.label)} | ${vals.join(' | ')} | ${esc(x.unit)} | ${esc(x.rationale)} | ${x.confirm ? '**Requires confirmation from TGSRTC**' : 'Proposal assumption'} |`)
 }
 const rd = riders()
-const lic = licence()
 w(
   '',
   '## 3. Derived figures (formula, inputs)',
   '',
   '| Figure | Value | Formula | Inputs |',
   '|---|---|---|---|',
-  `| Hyderabad riders/day | ${num(rd.riders.hyd)} | TG-04 ÷ A-03 | TG-04, A-03 |`,
-  `| Tier-2 riders/day | ${num(rd.riders.tier2)} | (TG-03 − TG-04) × A-04 ÷ A-03 | TG-03, TG-04, A-04, A-03 |`,
-  `| Town & rural riders/day | ${num(rd.riders.rural)} | (TG-03 − TG-04) × (1 − A-04) ÷ A-03 | TG-03, TG-04, A-04, A-03 |`,
+  ...CITIES.map((c) => `| Riders/day — ${CITY_NAME[c]} | ${num(rd.riders[c])} | ${c === 'hyd' ? 'TG-04 ÷ A-03' : c === 'other' ? '(TG-03 − TG-04) × (1 − A-04) ÷ A-03' : `(TG-03 − TG-04) × A-04 × Census weight ${(cityWeight(c) * 100).toFixed(1)}% ÷ A-03`} | ${c === 'hyd' ? 'TG-04, A-03' : c === 'other' ? 'TG-03, TG-04, A-04, A-03' : 'TG-03, TG-04, A-04, TG-32–TG-35, A-03'} |`),
   `| Zero-fare share of passengers | ${(rd.zeroShare * 100).toFixed(1)}% | TG-15 ÷ TG-03 | TG-15 (Mar 2026), TG-03 (Oct 2026) — different dates |`,
+  `| TGSRTC earnings, annualised | ₹${num(currentEarningsAnnualCr)} Cr | TG-05 × 365 ÷ 100 | TG-05 (Apr–Oct 2026 average); composition not published |`,
+  `| Annual passenger journeys | ${num(EVIDENCE.passengers.value * 365)} | TG-03 × 365 | assumes the Apr–Oct daily average holds all year |`,
   `| Blended labour rate | ₹${num(blendedRate)}/hour | team monthly cost ₹${(teamMonthlyCr * 100).toFixed(1)} lakh ÷ (${teamHeads} × 160 h) | team table (assumption) |`,
-  `| Case A hours | ${num(PRICING.A.hours)} | Σ WBS base hours × complexity | WBS (assumption) |`,
+  `| Case A hours | ${num(PRICING.A.hours)} | team capacity (21 × 8 months + half team × 3 months) distributed over the WBS | WBS (assumption) |`,
   `| Case B hours | ${num(PRICING.B.hours)} | Σ WBS hours × complexity × reuse share | WBS (assumption) |`,
-  `| Licence, first year | ₹${lic.priceCr} Cr | (A-32 + steady MAU × (A-28+A-29+A-30) × 12 + TG-01 × A-31 × 12 + A-33 × A-34) × (1 + A-35) | as listed |`,
-  `| Standalone licence (no other state) | ₹${standaloneLicence.priceCr} Cr | as above with A-34 = 1 | as listed |`,
+  `| Telangana share of shared O&M core | ₹${num(coreOmCr())} Cr/yr | A-33 × A-34 | as listed |`,
   `| Validator hardware if needed (outside totals) | ₹${num(validatorCr)} Cr | TG-01 × A-40 | TG-01, A-40 |`,
-  `| Implied reimbursement per free journey | ₹${((EVIDENCE.mahalaxmiBE.value * 1e7) / (EVIDENCE.womenPerDay.value * 365)).toFixed(1)} | TG-12 ÷ (TG-15 × 365) | budgeted, not actual |`,
+  `| Implied budgeted reimbursement per free journey | ₹${((EVIDENCE.mahalaxmiBE.value * 1e7) / (EVIDENCE.womenPerDay.value * 365)).toFixed(1)} | TG-12 ÷ (TG-15 × 365) | budgeted, not actual |`,
   '',
   '## 4. Requires confirmation from TGSRTC',
   '',
@@ -88,7 +88,7 @@ w(
   ...Object.values(TA)
     .filter((x) => x.confirm)
     .map((x) => `- **${x.id} ${x.label}** — ${x.rationale}`),
-  '- **Mahalakshmi reimbursement actually received and outstanding** — reported figures conflict (≈80% paid per management; ~₹2,700 Cr pending per unions; ₹8,000 Cr “assistance” per the Chief Minister, May 2026).',
+  '- **Mahalakshmi reimbursement actually received and outstanding** — no official figure found. RTC unions alleged ~₹2,700 Cr pending (Feb 2026); a “₹8,000 Cr assistance” statement attributed to the Chief Minister (May 2026) was seen only in a search summary and is not verified.',
   '- **Audited annual accounts** — none were available; FY 2025-26 surplus (₹1,059.2 Cr) is a press figure, while TGSRTC’s own page shows a provisional loss of ₹575.30 Cr for Apr–Oct 2026.',
   '- **API and data access** to i-TIMS, MeeSeva MeTicket / MeeTicket, OPRS and bus GPS feeds — not assumed; every integration requires TGSRTC (and, for MeeSeva, ESD / ITE&C) approval.',
   '',
