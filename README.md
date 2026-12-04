@@ -2,6 +2,9 @@
 
 An 18-slide, 16:9 executive web presentation built for formal ministerial review by the **Government of Telangana** and **Telangana State Road Transport Corporation (TGSRTC)** (Vite + React 19 + TypeScript + Tailwind CSS v4 + Motion).
 
+> **Next developer:** the redesign to 10 slides on a light "Ivory and Forest" theme with real
+> visuals is specified in [`HANDOVER.md`](HANDOVER.md). Start there.
+
 ## Quick Start
 
 ```bash
