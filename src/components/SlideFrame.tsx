@@ -1,68 +1,103 @@
 import type { ReactNode } from 'react'
-import { formatSources, useSlideMeta } from '../deck/slideMeta'
-import { useDeck } from '../deck/context'
+import { useSlideMeta } from '../deck/slideMeta'
 import { Backdrop } from './Backdrop'
-import { DraftMark } from './DraftMark'
 import { Reveal } from './Reveal'
 import { Rich } from './Rich'
-import { CatLegend } from './CatTag'
 
 type Props = {
+  eyebrow?: string
   headline: string
   intro?: string
+  footnote?: string
   children: ReactNode
   backdrop?: 'a' | 'b' | 'c'
-  /** Narrow headline column for side-by-side layouts */
   headlineWidth?: number
-  /** Smaller headline and spacing for data-heavy slides */
   dense?: boolean
+  badge?: { label: string; tone?: 'gold' | 'emerald' | 'sky' | 'teal' | 'rose' }
 }
 
-/** Standard shell for content slides: eyebrow → headline (the answer) → body → footer. */
-export function SlideFrame({ headline, intro, children, backdrop = 'a', headlineWidth = 1540, dense = false }: Props) {
+const badgeStyles = {
+  gold: 'border-marigold/45 bg-marigold/12 text-marigold',
+  emerald: 'border-emerald/45 bg-emerald/12 text-emerald',
+  sky: 'border-sky/45 bg-sky/12 text-sky',
+  teal: 'border-teal/45 bg-teal/12 text-teal',
+  rose: 'border-rose/45 bg-rose/12 text-rose',
+}
+
+/**
+ * Standard 1920x1080 executive presentation frame for Government of Telangana & TGSRTC slides.
+ * Engineered for effortless readability from the back of a ministerial conference room.
+ */
+export function SlideFrame({
+  eyebrow,
+  headline,
+  intro,
+  footnote,
+  children,
+  backdrop = 'a',
+  headlineWidth = 1620,
+  dense = false,
+  badge,
+}: Props) {
   const meta = useSlideMeta()
-  const { showDraft } = useDeck()
-  const sourceLine = formatSources(meta.sources) || (showDraft ? 'Draft estimate — pending source documents' : '')
+  const label = eyebrow ?? meta.sectionTitle
+
   return (
-    <div className={`relative flex h-[1080px] w-[1920px] flex-col overflow-hidden bg-ink px-[112px] pb-[60px] ${dense ? 'pt-[64px]' : 'pt-[84px]'}`}>
+    <div className={`relative flex h-[1080px] w-[1920px] flex-col overflow-hidden bg-ink px-[92px] pb-[48px] ${dense ? 'pt-[50px]' : 'pt-[64px]'}`}>
       <Backdrop variant={backdrop} />
-      <header className="relative">
-        <Reveal y={12}>
-          <div className="eyebrow flex items-center gap-4">
-            {meta.sectionNum && (
-              <>
-                <span className="text-marigold">{meta.sectionNum}</span>
-                <span className="h-px w-10 bg-line-strong" />
-              </>
-            )}
-            <span className="text-mute">{meta.sectionTitle}</span>
-            <DraftMark draft={meta.draft} className="ml-2" />
-            {meta.legend && (
-              <span className="ml-auto normal-case tracking-normal">
-                <CatLegend />
+
+      <header className="relative shrink-0">
+        <Reveal y={10}>
+          <div className="flex items-center justify-between gap-6">
+            <div className="eyebrow flex items-center gap-4">
+              {meta.sectionNum && (
+                <>
+                  <span className="font-semibold text-marigold tnum">{meta.sectionNum}</span>
+                  <span className="h-px w-10 bg-line-strong" />
+                </>
+              )}
+              <span className="text-mute">{label}</span>
+            </div>
+            {badge && (
+              <span className={`rounded-full border px-4 py-1.5 font-mono text-[16px] uppercase tracking-[0.11em] ${badgeStyles[badge.tone ?? 'gold']}`}>
+                {badge.label}
               </span>
             )}
           </div>
         </Reveal>
-        <Reveal delay={0.06}>
+
+        <Reveal delay={0.05}>
           <h2
-            className={`${dense ? 'mt-5 text-h2' : 'mt-7 text-h1'} font-display tracking-[-0.012em] text-paper text-balance`}
+            className={`${dense ? 'mt-3.5 text-[66px] leading-[1.05]' : 'mt-4 text-[74px] leading-[1.04]'} font-display tracking-[-0.012em] text-paper text-balance`}
             style={{ maxWidth: headlineWidth }}
           >
             <Rich text={headline} />
           </h2>
         </Reveal>
+
         {intro && (
-          <Reveal delay={0.12}>
-            <p className={`${dense ? 'mt-4 text-[26px] leading-snug' : 'mt-6 text-lead'} max-w-[1400px] text-mute text-pretty`}>{intro}</p>
+          <Reveal delay={0.1}>
+            <p className={`${dense ? 'mt-2.5 text-[27px] leading-[1.35]' : 'mt-3.5 text-[30px] leading-[1.38]'} max-w-[1580px] text-mute text-pretty`}>
+              {intro}
+            </p>
           </Reveal>
         )}
       </header>
-      <main className={`relative ${dense ? 'mt-8' : 'mt-12'} min-h-0 flex-1`}>{children}</main>
-      <footer className="relative mt-8 flex items-center justify-between gap-8 font-mono text-[14px] uppercase tracking-[0.14em] text-faint">
-        <span className="shrink-0 whitespace-nowrap">Transit · Integrated Public Transport Platform</span>
-        <span className="min-w-0 truncate normal-case tracking-[0.04em]">{sourceLine}</span>
-        <span className="shrink-0 whitespace-nowrap tnum">
+
+      <main className={`relative ${dense ? 'mt-6' : 'mt-8'} min-h-0 flex-1`}>{children}</main>
+
+      <footer className="relative mt-5 flex shrink-0 items-center justify-between gap-6 border-t border-line pt-4">
+        <span className="shrink-0 whitespace-nowrap font-mono text-[16px] uppercase tracking-[0.11em] text-faint">
+          Transit · Telangana &amp; TGSRTC
+        </span>
+        {footnote ? (
+          <span className="min-w-0 flex-1 truncate text-center text-[20px] leading-snug text-faint" title={footnote}>
+            {footnote}
+          </span>
+        ) : (
+          <span className="flex-1" />
+        )}
+        <span className="shrink-0 whitespace-nowrap font-mono text-[18px] font-semibold tracking-[0.1em] text-paper tnum">
           {String(meta.page).padStart(2, '0')} / {String(meta.total).padStart(2, '0')}
         </span>
       </footer>

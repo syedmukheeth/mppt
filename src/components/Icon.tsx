@@ -1,10 +1,14 @@
 import {
+  Activity,
+  ArrowRight,
   Backpack,
   BadgeCheck,
   Ban,
+  BarChart3,
   Briefcase,
   Building2,
   Bus,
+  CheckCircle2,
   Clock,
   Cloud,
   Coins,
@@ -25,6 +29,8 @@ import {
   Lock,
   MapPin,
   Megaphone,
+  MessageCircle,
+  QrCode,
   Radio,
   RefreshCw,
   Rocket,
@@ -32,6 +38,7 @@ import {
   Scale,
   Server,
   ShieldCheck,
+  ShoppingBag,
   Siren,
   Smartphone,
   Sparkles,
@@ -41,18 +48,23 @@ import {
   TrendingUp,
   Users,
   Video,
+  WifiOff,
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
 
 /** Curated icon set — add here (named import keeps the bundle small), then use the key in content. */
 export const icons = {
+  activity: Activity,
+  arrowRight: ArrowRight,
   backpack: Backpack,
   badge: BadgeCheck,
   ban: Ban,
+  barChart: BarChart3,
   briefcase: Briefcase,
   building: Building2,
   bus: Bus,
+  check: CheckCircle2,
   clock: Clock,
   cloud: Cloud,
   coins: Coins,
@@ -73,6 +85,8 @@ export const icons = {
   lock: Lock,
   pin: MapPin,
   megaphone: Megaphone,
+  message: MessageCircle,
+  qr: QrCode,
   radio: Radio,
   refresh: RefreshCw,
   rocket: Rocket,
@@ -80,6 +94,7 @@ export const icons = {
   scale: Scale,
   server: Server,
   shield: ShieldCheck,
+  shoppingBag: ShoppingBag,
   siren: Siren,
   phone: Smartphone,
   sparkles: Sparkles,
@@ -89,6 +104,7 @@ export const icons = {
   trending: TrendingUp,
   users: Users,
   video: Video,
+  wifiOff: WifiOff,
   wrench: Wrench,
 } satisfies Record<string, LucideIcon>
 
@@ -96,5 +112,5 @@ export type IconName = keyof typeof icons
 
 export function Icon({ name, size = 32, className }: { name: IconName; size?: number; className?: string }) {
   const C = icons[name]
-  return <C size={size} strokeWidth={1.6} className={className} aria-hidden />
+  return <C size={size} strokeWidth={1.75} className={className} aria-hidden />
 }

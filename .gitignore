@@ -14,6 +14,9 @@ Thumbs.db
 .impeccable/
 exports/*.pptx
 exports/qa/
+exports/qa-1920/
+exports/qa-1280/
+exports/notes-18.json
 exports/slide-notes.json
 exports/qa-tg/
 exports/slide-notes-tg.json

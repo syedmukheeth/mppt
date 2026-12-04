@@ -1,29 +1,45 @@
 import type { Accent } from '../content/types'
 
-/** Literal class strings so Tailwind can see them. */
+/** Literal class strings so Tailwind v4 can see every utility statically. */
 export const accentText: Record<Accent, string> = {
   marigold: 'text-marigold',
+  emerald: 'text-emerald',
   teal: 'text-teal',
   sky: 'text-sky',
   rose: 'text-rose',
 }
+
 export const accentBg: Record<Accent, string> = {
   marigold: 'bg-marigold',
+  emerald: 'bg-emerald',
   teal: 'bg-teal',
   sky: 'bg-sky',
   rose: 'bg-rose',
 }
+
 export const accentTint: Record<Accent, string> = {
-  marigold: 'bg-marigold/12 text-marigold',
-  teal: 'bg-teal/12 text-teal',
-  sky: 'bg-sky/12 text-sky',
-  rose: 'bg-rose/12 text-rose',
+  marigold: 'bg-marigold/15 text-marigold border border-marigold/30',
+  emerald: 'bg-emerald/15 text-emerald border border-emerald/30',
+  teal: 'bg-teal/15 text-teal border border-teal/30',
+  sky: 'bg-sky/15 text-sky border border-sky/30',
+  rose: 'bg-rose/15 text-rose border border-rose/30',
 }
-export const accentHex: Record<Accent | 'faint' | 'mute', string> = {
-  marigold: '#f4a93b',
-  teal: '#3cc8b4',
-  sky: '#7aa7ff',
-  rose: '#ec7a93',
-  mute: '#6b6962',
-  faint: '#3a3d45',
+
+export const accentBorder: Record<Accent, string> = {
+  marigold: 'border-marigold/45',
+  emerald: 'border-emerald/45',
+  teal: 'border-teal/45',
+  sky: 'border-sky/45',
+  rose: 'border-rose/45',
+}
+
+export const accentHex: Record<Accent | 'faint' | 'mute' | 'paper', string> = {
+  marigold: '#F4B544',
+  emerald: '#49C69B',
+  teal: '#42BDB1',
+  sky: '#79A9F5',
+  rose: '#E58AA7',
+  paper: '#F5F2E9',
+  mute: '#D0D5DB',
+  faint: '#B6BEC8',
 }
