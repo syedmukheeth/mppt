@@ -1,89 +1,91 @@
-# Transit — Telangana Financial Assumptions & Audit Register
+# Transit — Telangana Financial Assumptions & Audit Register (12-Slide Final Revision)
 
-**Document Purpose:** Single source of truth linking every operational baseline, formula, revenue scenario, savings illustration, and investment figure in the 18-slide Government of Telangana & TGSRTC presentation (`src/content/telangana/blueprintModel.ts`).
-
----
-
-## 1. Classification of Figures
-
-Every figure in the presentation is strictly separated into one of five categories:
-
-1. **Reported Proposal Baseline (`reported_baseline`):** Operational figures from the Blueprint PDF pending formal TGSRTC sign-off.
-2. **Budget / Allocation Baseline (`budget_estimate`):** Stated annual scheme allocation used as the denominator for sensitivity analysis.
-3. **Commercial Projection (`projection`):** Modeled gross revenue assuming 30% adoption and illustrative per-ticket yields (not guaranteed receipts).
-4. **Hypothetical Savings Scenario (`hypothetical`):** Mathematical sensitivity percentages (1%, 3%, 5%, 8%) showing what avoided expenditure would equal if achieved (not measured existing fraud).
-5. **Proposed Commercial Term (`proposed_term`):** Revenue-share split (30%–40%), ₹0 pilot State capex, and 60-day schedule subject to contract.
+**Primary Source:** `TGSRTC_Digital_Transformation___Non-Fare_Revenue_Blueprint(2).pdf` (Pages 1–5)  
+**Centralized Model:** `src/content/telangana/blueprintModel.ts`
 
 ---
 
-## 2. Reported TGSRTC & Mahalakshmi Baselines
+## 1. Source Values & Revised Presentation Parameters
 
-| Metric | Value in Presentation | Audit & Verification Notes |
-|---|---|---|
-| Daily passenger journeys | **61.14 lakh / day** | Matches TGSRTC YTD Oct 2026 operational indicator (61.14 lakh passengers/day). Represents daily journeys, not unique registered users. |
-| Estimated annual journeys | **223.16 crore / year** | Derived: `61.14 lakh × 365 days = 22,316.10 lakh = 223.161 crore`. |
-| Buses | **10,221 buses** | Matches TGSRTC official fleet snapshot (6,633 owned + 3,588 hired). |
-| Routes | **2,889 routes** | Blueprint PDF baseline; pending official TGSRTC master verification. |
-| Depots | **97 depots** | Blueprint PDF baseline (TGSRTC Oct 2026 website snapshot lists 98 depots; confirm master list in pilot). |
-| Occupancy ratio | **87.90%** | Matches TGSRTC YTD Oct 2026 operational indicator (87.90%). |
-| Mahalakshmi daily free journeys | **34.4–35 lakh / day** | Blueprint PDF / TGSRTC reported range (~35 lakh women/day). |
-| Mahalakshmi annual journeys | **~126.5 crore / year** | Derived from midpoint ~34.65 lakh × 365 = 126.47 crore. |
-| Mahalakshmi annual allocation | **₹3,305 crore / year** | Blueprint PDF baseline. *(Note: Telangana Budget in Brief 2026–27 lists ₹4,305 Cr BE; audited State budget figure governs final reconciliation.)* |
-
----
-
-## 3. Funnel & Advertising Inventory Formula (30% Baseline)
-
-- **Daily passenger journeys:** `61.14 lakh`
-- **Assumed digital adoption (planning baseline):** `30%`
-- **Daily digital ticket sessions:** `61.14 lakh × 30% = 18.342 lakh` (rounded planning baseline: **18.34 lakh**)
-- **Potential impressions per ticket:** `2.5` (booking, active ticket view, conductor inspection)
-- **Potential daily advertising impressions:** `18.342 lakh × 2.5 = 45.855 lakh` → **45.86 lakh**
-- **Potential monthly impressions (30-day month):** `45.855 lakh × 30 = 1,375.65 lakh` → **13.76 crore**
-
-> **Distinction:** `13.76 crore` monthly impressions represent **potential inventory capacity**, not guaranteed monetized impressions. Actual billable impressions depend on fill rate, viewability, and ad-policy exclusions.
+| Parameter | Value | Basis / Status |
+|---|---:|---|
+| Daily passenger journeys | **61,14,000** (61.14 lakh) | Reported baseline in supplied PDF |
+| Statewide fleet / routes / depots | **10,221 buses · 2,889 routes · 97 depots** | Reported baseline in supplied PDF |
+| Occupancy ratio | **87.90%** | Reported baseline in supplied PDF |
+| Digital adoption (planning assumption) | **30%** | Assumed baseline (`18,34,200` daily sessions; `66,94,83,000` annual sessions) |
+| Monthly / Annual calculation days | **30 days / 365 days** | Standardized presentation calculation basis |
+| Ad impressions per digital ticket | **2.5** | Assumed inventory capacity (`45.855 lakh/day`; `13.7565 Cr/month`) |
+| Revised commercial yields | **₹0.25 / ₹0.50 / ₹1.00** | **Revised presentation assumptions** (replacing PDF's original ₹0.12 / ₹0.35 / ₹0.85) |
+| TGSRTC FY 2026–27 annual operating revenue | **₹9,639.50 Crore** | Proposal estimate reported in PDF (Page 2) |
+| TGSRTC FY 2026–27 annual operating expenditure | **₹8,520.60 Crore** | Proposal estimate reported in PDF (Page 2) |
+| Implied FY 2026–27 operating surplus | **₹1,118.90 Crore** | Calculated (`9,639.50 − 8,520.60`); distinct from reported FY 2025–26 surplus (`₹1,059.27 Cr`) |
+| Mahalakshmi annual allocation | **₹3,305 Crore** | Proposal allocation baseline (Page 2) |
+| Illustrative subsidy reduction range | **5%–8%** | Hypothetical accountability sensitivity (`₹165.25–₹264.40 Cr`) |
+| Paper replacement & unit cost | **30%–50% · ₹0.08–₹0.12/ticket** | Calculated direct paper savings (`₹5.36–₹13.39 Cr`) |
+| Paid fare collection improvement | **₹40–₹75 Crore** | Potential improvement estimated in PDF (requires validation) |
+| Proposed TGSRTC commercial share | **30%–40%** | Proposed contractual arrangement (not yet approved) |
+| Pilot duration & target fleet | **60 days · 200 buses · 1–2 depots** | Revised from PDF's 90-day pilot; ~1.5 lakh daily journeys in pilot scope |
 
 ---
 
-## 4. Gross Commercial Revenue Formula & Scenarios
+## 2. Commercial Revenue Calculations (25 Paise, 50 Paise, ₹1)
 
-**Core Formula:**
-$$\text{Annual Gross Revenue (₹ Cr)} = \frac{\text{Daily Journeys (lakh)} \times \text{Adoption} \times \text{Revenue per Digital Ticket (₹)} \times 365}{100}$$
+**Formula:**  
+`Annual Gross Commercial Revenue = Daily Passenger Journeys × 30% Adoption × Yield per Digital Ticket × 365 Days`
 
-### 4.1 Planning Baseline (30% Adoption = 18.34 Lakh Sessions/Day)
+All calculations retain full floating-point precision internally (`18,34,200` daily sessions; `66,94,83,000` annual sessions) and round only for display:
 
-| Scenario | Yield / Ticket | Daily Revenue | Monthly Revenue (30 days) | Annual Gross Revenue | TGSRTC Share (30%–40%) |
+| Scenario | Yield / Ticket | Daily (Exact → Display) | Monthly 30d (Exact → Display) | Annual 365d (Exact → Display) | TGSRTC Share (30%–40%) |
 |---|---:|---:|---:|---:|---:|
-| **Conservative** | ₹0.12 | ₹2.20 lakh | ₹66.02 lakh | **₹8.03 Cr** | **₹2.41–₹3.21 Cr** |
-| **Moderate** *(Planning Case)* | ₹0.35 | ₹6.42 lakh | ₹1.93 Cr | **₹23.43 Cr** | **₹7.03–₹9.37 Cr** *(₹8.20 Cr @ 35%)* |
-| **Aggressive** | ₹0.85 | ₹15.59 lakh | ₹4.68 Cr | **₹56.90 Cr** | **₹17.07–₹22.76 Cr** |
+| **Conservative** | ₹0.25 | ₹4.5855L → **₹4.59 lakh** | ₹1.37565 Cr → **₹1.38 crore** | ₹16.737075 Cr → **₹16.74 Crore** | **₹5.02–₹6.69 Crore** |
+| **Moderate** | ₹0.50 | ₹9.1710L → **₹9.17 lakh** | ₹2.75130 Cr → **₹2.75 crore** | ₹33.474150 Cr → **₹33.47 Crore** | **₹10.04–₹13.39 Crore** |
+| **Aggressive** | ₹1.00 | ₹18.3420L → **₹18.34 lakh** | ₹5.50260 Cr → **₹5.50 crore** | ₹66.948300 Cr → **₹66.95 Crore** | **₹20.08–₹26.78 Crore** |
 
-### 4.2 Adoption Sensitivity Matrix (Exact Unrounded Formula `61.14 × Adoption × Yield × 365 / 100`)
-
-| Digital Adoption | Exact Daily Sessions | Conservative (₹0.12) | Moderate (₹0.35) | Aggressive (₹0.85) |
-|---|---:|---:|---:|---:|
-| **10%** | 6.11 lakh | ₹2.68 Cr | ₹7.81 Cr | ₹18.97 Cr |
-| **30%** *(Baseline)* | 18.34 lakh | ₹8.03 Cr | ₹23.43 Cr | ₹56.91 Cr *(₹56.90 Cr using 18.34L)* |
-| **50%** | 30.57 lakh | ₹13.39 Cr | ₹39.05 Cr | ₹94.84 Cr |
-| **75%** | 45.86 lakh | ₹20.08 Cr | ₹58.58 Cr | ₹142.27 Cr |
-
-*Note on rounding reconciliation:* Using the exact unrounded `61.14 × 0.75 = 45.855` gives ₹20.08 Cr (Cons) and ₹142.27 Cr (Agg) vs. ₹20.09 Cr / ₹142.26 Cr from rounded intermediate multipliers; Slide 12 uses the exact recalculated formula and documents this transparently.
+*Important boundaries:*
+- Revenue comes from advertisers and commercial partners—passengers are never charged an extra 25 paise, 50 paise, or ₹1.
+- Projections represent statewide gross commercial revenue, not net profit or guaranteed receipts, and are not expected from the 200-bus pilot alone.
 
 ---
 
-## 5. Savings & Cost Improvement Benchmarks (Separate Categories)
+## 3. Government Savings & Combined Improvement Reconciliation
 
-| Category | Ledger | Stated Range / Figures | Basis & Condition |
-|---|---|---|---|
-| **Subsidy Accountability** | State Fiscal Expenditure | 1% = **₹33.05 Cr** · 3% = **₹99.15 Cr** · 5% = **₹165.25 Cr** · 8% = **₹264.40 Cr** | Hypothetical % reduction in avoidable expenditure on ₹3,305 Cr allocation. Not measured fraud. |
-| **Paper Ticket Reduction** | TGSRTC Operating Cost | **₹5.36–₹13.39 Cr / year** | Illustrative direct thermal paper savings from Blueprint PDF ticket volumes & unit costs. |
-| **Paid Fare Improvement** | TGSRTC Farebox | **₹40–₹75 Cr / year** | Potential improvement estimated in Blueprint PDF; requires validation against actual paid collections. |
+1. **Mahalakshmi Subsidy Accountability (`₹3,305 Cr` allocation):**  
+   - `1% = ₹33.05 Cr` · `3% = ₹99.15 Cr` · `5% = ₹165.25 Cr` · `8% = ₹264.40 Cr`.  
+   - Hypothetical expenditure reduction scenarios only; not proven fraud or confirmed leakage.
+2. **Thermal Paper Cost Reduction:**  
+   - `223.161 Cr annual tickets × 30% × ₹0.08 = ₹5.355864 Cr → ₹5.36 Cr`  
+   - `223.161 Cr annual tickets × 50% × ₹0.12 = ₹13.389660 Cr → ₹13.39 Cr`  
+   - *(Documented discrepancy: The original PDF cites ₹10–₹25 Cr by referencing unquantified procurement, logistics, and waste; this deck uses the directly calculable ₹5.36–₹13.39 Cr range as primary.)*
+3. **Paid Fare Collection Improvement:** **₹40–₹75 Cr** (PDF estimate requiring audit verification).
+4. **Illustrative Combined Financial Improvement (Slide 04 & Slide 12):**  
+   - Lower bound: `₹165.25 + ₹5.36 + ₹40.00 = ₹210.61 Crore`  
+   - Upper bound: `₹264.40 + ₹13.39 + ₹75.00 = ₹352.79 Crore`  
+   - Assumes zero overlap across the three categories, includes both expenditure savings and fare improvements, and excludes commercial ad revenue.
 
 ---
 
-## 6. Investment & Pilot Assumptions
+## 4. CSR Funding Conditions & Budget Breakdown
 
-- **Government Upfront Pilot Capex:** **₹0**
-- **Phase 1 — 60-Day Hyderabad Pilot:** **₹35–₹55 lakh** (100% technology partner-funded), covering ~200 buses across 1–2 depots (proposed: KPHB & Dilsukhnagar).
-  - *Schedule Adjustment Note:* Original Blueprint PDF priced ₹35–₹55 lakh for a 90-day pilot; retaining this budget for an accelerated 60-day schedule is provisional and requires feasibility confirmation.
-- **Phase 2 — Statewide Deployment (Year 1 Indicative):** **₹3.20–₹4.80 crore** (unapproved; gated on 60-day pilot outcomes).
+- **Phase 1 — 60-Day Hyderabad Pilot (`₹35–₹55 Lakh`, Page 5):**
+  - Mobile app, WhatsApp QR bot & offline QR engine: **₹15–22 Lakh**
+  - iTIMS integration & government monitoring dashboard: **₹6–10 Lakh**
+  - Advertising server, cloud hosting & security audit: **₹9–14 Lakh**
+  - Passenger onboarding & field support: **₹5–9 Lakh**
+- **Phase 2 — Statewide Year 1 (`₹3.20–₹4.80 Crore`, Page 5):**
+  - Enterprise cloud infrastructure & WhatsApp APIs: **₹1.55–₹2.20 Cr**
+  - Regional advertising sales operations: **₹0.85–₹1.30 Cr**
+  - Statewide promotion & depot technical support: **₹0.80–₹1.30 Cr**
+- **CSR Governance Conditions:**
+  - Target ₹0 upfront government capex is conditional on securing external/CSR funding.
+  - Commercial ad servers, sales ops, and profit-generating modules must be funded separately from commercial/private sources.
+  - All CSR contributions remain subject to Companies Act Schedule VII eligibility, implementing agency eligibility, corporate approvals, and legal review; no CSR donor is committed yet, and no commercial ad rights are promised in exchange for CSR.
+
+---
+
+## 5. Source Inconsistencies Documented
+
+1. Original PDF rates (`₹0.12`, `₹0.35`, `₹0.85`) were revised to `₹0.25`, `₹0.50`, `₹1.00` as requested.
+2. Original PDF 90-day partner-funded pilot was revised to a 60-day CSR-supported and externally funded pilot.
+3. Daily operating revenue in the PDF does not reconcile directly with the annual `₹9,639.50 Cr` estimate; annual estimates are used on Slide 04.
+4. Calculated FY 2026–27 implied surplus (`₹1,118.90 Cr`) differs from the reported FY 2025–26 surplus (`₹1,059.27 Cr`).
+5. Original PDF paper savings (`₹10–₹25 Cr`) exceeds directly calculable paper savings (`₹5.36–₹13.39 Cr`).

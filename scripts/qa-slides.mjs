@@ -5,10 +5,12 @@
  *   3. Checks overflow, clipped text, footer collisions, broken images, and loaded fonts
  *   4. Tests interactive presentation mode at 1920x1080 and 1280x720 (keyboard arrows, Space, N notes, O overview, F fullscreen)
  */
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, rmSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
+rmSync('exports/qa-1920', { recursive: true, force: true })
+rmSync('exports/qa-1280', { recursive: true, force: true })
 mkdirSync('exports/qa-1920', { recursive: true })
 mkdirSync('exports/qa-1280', { recursive: true })
 
@@ -108,7 +110,7 @@ try {
   console.log(`✓ 1280x720 interactive checks: ArrowRight->${hash2}, Space->${hash3}, Notes=${notesVisible}`)
   console.log(`Layout issues: ${bad.length} slides`)
   for (const r of bad) console.log(`  Slide #${r.n}: ${r.issues.join(' | ')}`)
-  if (bad.length > 0 || report.count !== 18 || hash2 !== '#2' || hash3 !== '#3' || !notesVisible) {
+  if (bad.length > 0 || report.count !== 12 || hash2 !== '#2' || hash3 !== '#3' || !notesVisible) {
     process.exitCode = 1
   }
 } finally {

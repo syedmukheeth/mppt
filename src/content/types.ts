@@ -1,13 +1,6 @@
 import type { IconName } from '../components/Icon'
 
-export type Accent = 'marigold' | 'emerald' | 'teal' | 'sky' | 'rose'
-
-export type Source = {
-  doc: string
-  page?: string | number
-  note?: string
-  label?: string
-}
+export type Accent = 'marigold' | 'emerald' | 'teal' | 'sky' | 'rose' | 'orange'
 
 export type SpeakerNotes = {
   explain: string
@@ -31,44 +24,26 @@ export type AudienceCard = {
   benefit: string
 }
 
-export type FinancialKpi = {
-  value: string
-  label: string
-  sub: string
-  tag: string
-  accent: Accent
-}
-
 export type RevenueChannel = {
   num: string
   title: string
   icon: IconName
   accent: Accent
   description: string
-  whoPays: string
-  howEarned: string
+  highlight?: string
   visualTag: string
 }
 
 export type ScenarioCard = {
   key: 'conservative' | 'moderate' | 'aggressive'
   label: string
+  yieldTag: string
   annualCr: string
-  revenuePerTicket: string
-  dailyLakh: string
+  annualNumeric: number
+  dailyText: string
   monthlyText: string
   accent: Accent
   featured?: boolean
-  tgsrtcShareRange: string
-}
-
-export type SensitivityRow = {
-  adoptionLabel: string
-  sessionsLakh: string
-  conservativeCr: number
-  moderateCr: number
-  aggressiveCr: number
-  isBaseline?: boolean
 }
 
 export type TimelineStage = {
@@ -105,67 +80,31 @@ export type SlideSpec =
       id: string
       sectionTitle: string
       headline: string
+      image: string
       audiences: AudienceCard[]
       footnote: string
       notes: SpeakerNotes
     }
   | {
-      kind: 'tg-financial-opportunity'
+      kind: 'tg-financial-position'
       id: string
       sectionTitle: string
       headline: string
-      intro: string
-      kpis: FinancialKpi[]
-      flowSteps: { label: string; sub: string; accent: Accent }[]
-      footnote: string
-      notes: SpeakerNotes
-    }
-  | {
-      kind: 'tg-baseline'
-      id: string
-      sectionTitle: string
-      headline: string
-      support: string
-      dominantStat: { value: string; unit: string; label: string; sub: string }
-      stats: { value: string; label: string; sub: string; accent: Accent; icon: IconName }[]
-      image: string
-      footnote: string
-      notes: SpeakerNotes
-    }
-  | {
-      kind: 'tg-before-after'
-      id: string
-      sectionTitle: string
-      headline: string
-      intro: string
-      challenges: { title: string; detail: string; icon: IconName }[]
-      solutions: { title: string; detail: string; icon: IconName }[]
-      image: string
-      footnote: string
-      notes: SpeakerNotes
-    }
-  | {
-      kind: 'tg-how-it-works'
-      id: string
-      sectionTitle: string
-      headline: string
-      steps: { num: string; title: string; detail: string; icon: IconName }[]
-      itimsNote: string
-      nonSmartphoneNote: string
-      image: string
-      footnote: string
-      notes: SpeakerNotes
-    }
-  | {
-      kind: 'tg-mahalakshmi'
-      id: string
-      sectionTitle: string
-      headline: string
-      stats: { value: string; label: string; sub: string; accent: Accent }[]
-      processSteps: string[]
-      benefits: string[]
-      safeguardNote: string
-      image: string
+      leftSection: {
+        title: string
+        subtitle: string
+        bars: { label: string; value: string; numeric: number; accent: Accent; note: string }[]
+        surplusNote: string
+      }
+      rightSection: {
+        title: string
+        items: { value: string; label: string; sub: string; accent: Accent }[]
+        combinedTotal: {
+          value: string
+          label: string
+          disclaimer: string
+        }
+      }
       footnote: string
       notes: SpeakerNotes
     }
@@ -174,18 +113,8 @@ export type SlideSpec =
       id: string
       sectionTitle: string
       headline: string
-      businessModel: string
-      funnelSteps: { value: string; label: string; sub: string; accent: Accent; widthPct: number }[]
-      footnote: string
-      notes: SpeakerNotes
-    }
-  | {
-      kind: 'tg-revenue-channels'
-      id: string
-      sectionTitle: string
-      headline: string
-      whatsappBanner: string
-      channels: RevenueChannel[]
+      prominentStatement: string
+      funnelSteps: { value: string; exactNote?: string; label: string; sub: string; accent: Accent; widthPct: number }[]
       footnote: string
       notes: SpeakerNotes
     }
@@ -194,61 +123,76 @@ export type SlideSpec =
       id: string
       sectionTitle: string
       headline: string
+      supportingHeadline: string
+      baselineSummary: string
       formula: string
       scenarios: ScenarioCard[]
+      disclaimers: string[]
       footnote: string
       notes: SpeakerNotes
     }
   | {
-      kind: 'tg-adoption-growth'
+      kind: 'tg-revenue-channels'
       id: string
       sectionTitle: string
       headline: string
-      support: string
-      rows: SensitivityRow[]
+      channels: RevenueChannel[]
+      complianceNote: string
       footnote: string
       notes: SpeakerNotes
     }
   | {
-      kind: 'tg-revenue-share'
+      kind: 'tg-gov-benefits'
       id: string
       sectionTitle: string
       headline: string
-      arrangementBadge: string
-      scenarios: ScenarioCard[]
-      exampleSplit: {
-        scenarioLabel: string
-        totalCr: number
-        tgsrtcCr: number
-        tgsrtcPct: number
-        partnerCr: number
-        partnerPct: number
-        disclaimer: string
+      subsidySection: {
+        title: string
+        allocation: string
+        highlight: string
+        explain: string
+        bars: { pctLabel: string; savingsCr: number; highlighted?: boolean }[]
+      }
+      paperSection: {
+        title: string
+        value: string
+        formulaText: string
+      }
+      fareSection: {
+        title: string
+        value: string
+        explain: string
+      }
+      commercialSection: {
+        title: string
+        highlight: string
+        rows: { label: string; gross: string; share: string; accent: Accent }[]
+        note: string
       }
       footnote: string
       notes: SpeakerNotes
     }
   | {
-      kind: 'tg-gov-savings'
-      id: string
-      sectionTitle: string
-      headline: string
-      allocationBaseCr: number
-      subsidyBars: { pctLabel: string; savingsCr: number; highlighted?: boolean }[]
-      paperSaving: { range: string; label: string; detail: string }
-      fareImprovement: { range: string; label: string; detail: string }
-      footnote: string
-      notes: SpeakerNotes
-    }
-  | {
-      kind: 'tg-investment'
+      kind: 'tg-csr-investment'
       id: string
       sectionTitle: string
       headline: string
       heroZero: { value: string; label: string; sub: string }
-      phase1: { title: string; budget: string; funding: string; items: string[]; note: string }
-      phase2: { title: string; budget: string; funding: string; items: string[]; note: string }
-      responsibilities: { tgsrtc: string[]; partner: string[] }
+      phase1: {
+        title: string
+        total: string
+        fundingBullets: string[]
+        breakdown: { label: string; range: string; maxLakh: number; accent: Accent }[]
+      }
+      csrFlow: string[]
+      socialOutcomes: string[]
+      phase2: {
+        title: string
+        total: string
+        items: { label: string; range: string }[]
+        note: string
+      }
+      governanceNote: string
       footnote: string
       notes: SpeakerNotes
     }
@@ -259,8 +203,8 @@ export type SlideSpec =
       headline: string
       indicators: { value: string; label: string; sub: string; accent: Accent }[]
       stages: TimelineStage[]
-      successIndicators: string[]
       locationsNote: string
+      successIndicators: string[]
       footnote: string
       notes: SpeakerNotes
     }
@@ -271,11 +215,9 @@ export type SlideSpec =
       headline: string
       phases: string[]
       cities: { name: string; x: number; y: number; primary?: boolean }[]
-      coverage: string
-      multiStateScale: { title: string; states: string[]; detail: string }
-      dashboardMetrics: { label: string; value: string; sub: string; accent: Accent }[]
-      securityNote: string
-      image: string
+      statewideStats: { value: string; label: string; accent: Accent }[]
+      dashboardMetrics: { label: string; value: string; accent: Accent }[]
+      approvalStatement: string
       footnote: string
       notes: SpeakerNotes
     }
@@ -285,9 +227,9 @@ export type SlideSpec =
       sectionTitle: string
       headline: string
       highlights: { value: string; label: string; accent: Accent }[]
+      zeroCapexNote: string
       approvalTitle: string
       approvalRequest: string
-      supportStatement: string
       brand: { name: string; tagline: string; preparedFor: string }
       image: string
       notes: SpeakerNotes
@@ -295,5 +237,3 @@ export type SlideSpec =
 
 export type SlideKind = SlideSpec['kind']
 export type DeckSlide = SlideSpec & { sectionNum: string }
-
-export type SectionId = 'opening' | 'q01' | 'q02' | 'q03' | 'q04' | 'q05' | 'q06' | 'q07' | 'q08' | 'q09' | 'q10' | 'closing'

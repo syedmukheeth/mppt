@@ -1,16 +1,14 @@
 /**
- * Export the 18-slide Telangana presentation to a 16:9 PDF (one slide per page).
+ * Export the 12-slide Telangana presentation to a 16:9 PDF (one slide per page).
  *
- *   npm run export:pdf  → exports/transit-telangana-18-slides.pdf
- *
- * Uses installed Chrome or Edge via playwright-core against the built production bundle.
+ *   npm run export:pdf  → exports/transit-telangana-12-slides.pdf
  */
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
-const out = resolve('exports', 'transit-telangana-18-slides.pdf')
+const out = resolve('exports', 'transit-telangana-12-slides.pdf')
 
 async function launch() {
   if (process.env.CHROME_PATH) return chromium.launch({ executablePath: process.env.CHROME_PATH })
