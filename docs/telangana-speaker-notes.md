@@ -1,90 +1,92 @@
-# Transit — Government of Telangana & TGSRTC Presentation
-## Speaker Notes (12 Slides · Target Duration: 15 Minutes)
+# Transit: Government of Telangana and TGSRTC presentation
+## Speaker notes (12 slides, about 15 to 20 minutes)
 
-Audience: Government of Telangana, Transport Department, TGSRTC Leadership & Senior Officials.
+Audience: the Hon’ble Transport Minister of Telangana, the TGSRTC Managing Director, and Transport and Finance Department officials.
+
+Generated from `src/content/telangana/presentation12.ts` by `npm run export:notes`. Do not edit by hand.
 
 ---
 
-### Slide 01 — Cover: Transit
+### Slide 01. Transit · Proposal to TGSRTC: Transit: Digital tickets, verified Mahalakshmi travel and advertising income for TGSRTC buses across Telangana.
 
-- **What to explain:** Open by presenting Transit as a proposed digital public transportation infrastructure platform for Telangana—designed to protect public expenditure, generate new commercial non-fare revenue, and improve daily commuter services.
-- **How to explain the numbers:** Anchor on TGSRTC's statewide footprint (10,221 buses, 2,889 routes, 97 depots), starting with a proposed 60-day Hyderabad pilot supported by CSR and external funding.
-- **Why it matters to the government:** Sets a clear, responsible tone for senior Transport and Finance officials: proposed external/CSR funding for the pilot, zero guaranteed claims, and full government governance.
-- **Transition to next slide:** Let us walk through the ten core questions every senior official asks before approving a pilot.
+- **What to explain:** Introduce Transit as a digital ticketing and verification layer on the buses, routes and depots TGSRTC already runs. It is a proposal for a pilot, not a request to buy a system.
+- **How to explain the numbers:** TGSRTC runs 10,221 buses on 2,889 routes from 97 depots. The pilot runs 60 days in Hyderabad. The target is ₹0 of upfront State capital, because the pilot is meant to be paid by CSR and external partners; that is subject to funding confirmation.
+- **Why it matters to the government:** Officials see from the first slide that fares do not change, Mahalakshmi stays free, and the State is not asked for capital.
+- **Transition to the next slide:** Here are the ten questions you asked, and where each one is answered.
 
-### Slide 02 — Presentation Agenda: Ten questions. Clear answers.
+### Slide 02. The 10 questions: Each of your ten questions is answered on a named slide
 
-- **What to explain:** Provide a crisp roadmap of the 12-slide ministerial briefing so Transport and Finance leaders see how citizen service, fiscal savings, commercial revenue, and CSR pilot execution fit together.
-- **How to explain the numbers:** Point out that financial baselines and savings appear immediately on Slide 04, followed by the revised ₹0.25–₹1.00 commercial projections on Slide 06.
-- **Why it matters to the government:** Respects senior officials’ time by putting financial accountability and execution clarity upfront.
-- **Transition to next slide:** First, let us see how Transit serves four major citizen groups across Telangana.
+- **What to explain:** This table replaces an agenda. Officials can tick off every question as we go. The order is who and where first, then money, then cost and the pilot, because the money only makes sense once the service is clear.
+- **How to explain the numbers:** No figures on this slide. Each number appears once, on the slide shown.
+- **Why it matters to the government:** It shows the brief has been answered in full, including scalability (slide 11) and data verification (slide 10).
+- **Transition to the next slide:** First, who uses Transit.
 
-### Slide 03 — Citizen Benefits: One platform, four tailored journeys.
+### Slide 03. Q1 · Target users: Children, students, adults and women each get a ticket that fits how they travel
 
-- **What to explain:** Walk across the four passenger groups—children, students, adults, and women—emphasizing that these are proposed features to be validated during the pilot rather than claims of existing deployment.
-- **How to explain the numbers:** Highlight how one unified platform serves all commuter segments, with non-smartphone passengers supported through assisted smart cards.
-- **Why it matters to the government:** Delivers visible citizen convenience while protecting Mahalakshmi zero-fare dignity and student access.
-- **Transition to next slide:** Now let us examine TGSRTC’s existing annual revenue, expenditure, and potential savings.
+- **What to explain:** Walk left to right. Children travel on a ticket a parent books on WhatsApp, with a boarding message. Students renew concession passes online. Adults pay by UPI and show a QR. Women show the Mahalakshmi zero fare pass, verified once at enrolment.
+- **How to explain the numbers:** No figures on this slide. Route numbers are shown only to make the screens readable; these are designs, not a live product.
+- **Why it matters to the government:** One system serves every group, in Telugu and English. Nobody is excluded for not having a smartphone: smart cards and conductor issued tickets stay. Live tracking and safety alerts are proposed features, tested in the pilot.
+- **Transition to the next slide:** Before the new income, where TGSRTC stands today.
 
-### Slide 04 — TGSRTC Financial Position: Understanding TGSRTC's financial opportunity.
+### Slide 04. Q7 · TGSRTC today: TGSRTC expects revenue to cover costs in 2026-27, with an implied surplus of 11.6%
 
-- **What to explain:** Present TGSRTC’s macro financial scale on the left and the four-part operational & fiscal improvement potential on the right, keeping commercial ad revenue completely separate.
-- **How to explain the numbers:** FY 2026–27 proposal estimates show ₹9,639.50 Cr operating revenue vs ₹8,520.60 Cr expenditure (implied surplus ₹1,118.90 Cr, distinct from FY 2025–26’s ₹1,059.27 Cr). Note transparently that the PDF’s daily operating revenue figure does not reconcile directly with the annual estimate, so annual estimates are shown here. On the right: ₹165.25–264.40 Cr (5%–8% of ₹3,305 Cr) + ₹5.36–13.39 Cr direct paper savings + ₹40–75 Cr paid fare improvement = ₹210.61–352.79 Cr illustrative combined improvement.
-- **Why it matters to the government:** Gives Finance and Transport leadership an honest baseline with zero inflation or overlap—showing why even modest verification gains matter significantly.
-- **Transition to next slide:** Next, let us see how digital tickets themselves create a brand-new commercial revenue engine.
+- **What to explain:** Two bars on one axis: revenue and expenditure. The gap between them is the implied surplus. This is context only; what Transit adds is on slide 8, kept apart so the baseline is not mixed with estimates.
+- **How to explain the numbers:** FY 2026-27 estimates in the Blueprint: ₹9,639.50 Cr operating revenue, ₹8,520.60 Cr operating expenditure (88.4% of revenue), implied surplus ₹1,118.90 Cr (11.6%). This is distinct from the reported FY 2025-26 surplus of ₹1,059.27 Cr. The Blueprint's daily revenue figure does not reconcile with its annual estimate, so the annual estimates are used.
+- **Why it matters to the government:** Finance officials get an honest baseline before any new figure. Transit is not presented as a rescue; it adds income and evidence to an operation that already covers its costs on these estimates.
+- **Transition to the next slide:** Now, how a digital ticket earns money.
 
-### Slide 05 — Ticket Monetization: Every digital ticket creates a new revenue opportunity.
+### Slide 05. Q3 · Advertising revenue: Advertisers pay for a slot on each digital ticket, so revenue grows without raising fares
 
-- **What to explain:** Show visually on the phone mockup how an approved local supermarket, clinic, or coaching center ad appears cleanly below the QR ticket without affecting ticket scanning or fares.
-- **How to explain the numbers:** 61.14 lakh daily journeys × 30% = 18.342 lakh sessions (rounded 18.34 lakh) × 2.5 = 45.855 lakh daily impressions (rounded 45.86 lakh) × 30 days = 13.7565 crore monthly impressions (rounded 13.76 crore).
-- **Why it matters to the government:** Makes clear to Ministers that revenue is generated by commercial advertisers paying for commuter reach—never by charging commuters extra.
-- **Transition to next slide:** Let us look at the revised annual commercial revenue projections from 25 paise to ₹1 per digital ticket.
+- **What to explain:** Revenue comes from advertisers, not passengers. Show where the ad sits on the ticket, then walk the bars: journeys, digital tickets, ad views a day, ad views a month.
+- **How to explain the numbers:** 61.14 lakh journeys × 30% = 18.342 lakh digital tickets a day (18,34,200). × 2.5 views (booking, active ticket, inspection) = 45.855 lakh ad views a day. × 30 days = 13.7565 crore a month. That is capacity; how much sells depends on advertiser demand and fill rate.
+- **Why it matters to the government:** Fares do not change and no passenger pays for the ad. TGSRTC keeps a written veto over every advertiser and category.
+- **Transition to the next slide:** What is that inventory worth in rupees a year?
 
-### Slide 06 — Commercial Revenue Projections: From 25 paise to ₹1 per digital ticket.
+### Slide 06. Q6, Q3 · Revenue projections: At 25 paise a ticket, Transit earns ₹16.74 Cr a year
 
-- **What to explain:** Present the three revised commercial yield scenarios clearly—Conservative (25 paise), Moderate (50 paise), and Aggressive (₹1)—highlighting the exact 1:2:4 proportional scaling.
-- **How to explain the numbers:** Using exact unrounded math on 18,34,200 daily sessions (66,94,83,000 annual sessions): Conservative (₹0.25) = ₹4.5855L/day (₹4.59L), ₹1.37565 Cr/mo (₹1.38 Cr), ₹16.737075 Cr/yr (₹16.74 Cr). Moderate (₹0.50) = ₹9.171L/day (₹9.17L), ₹2.7513 Cr/mo (₹2.75 Cr), ₹33.47415 Cr/yr (₹33.47 Cr). Aggressive (₹1.00) = ₹18.342L/day (₹18.34L), ₹5.5026 Cr/mo (₹5.50 Cr), ₹66.9483 Cr/yr (₹66.95 Cr). Note: these are revised presentation assumptions replacing the PDF’s ₹0.12/₹0.35/₹0.85 rates.
-- **Why it matters to the government:** Clearly emphasizes that commuters are never charged 25p, 50p, or ₹1—these are commercial yields paid by advertisers, and statewide projections do not represent pilot-fleet receipts.
-- **Transition to next slide:** Now let us examine the six concrete commercial channels that generate this per-ticket revenue.
+- **What to explain:** One chart: annual revenue at three rates per digital ticket. Plan on the lowest; the other two are upside if advertisers pay more.
+- **How to explain the numbers:** Exact math on 18,34,200 digital tickets a day (66,94,83,000 a year). 25 paise: ₹4.59 lakh a day, ₹1.38 Cr a month, ₹16.74 Cr a year. 50 paise: ₹9.17 lakh a day, ₹2.75 Cr a month, ₹33.47 Cr a year. ₹1: ₹18.34 lakh a day, ₹5.50 Cr a month, ₹66.95 Cr a year. These rates replace the Blueprint's earlier yield assumptions.
+- **Why it matters to the government:** Statewide figures are not pilot receipts: the pilot covers about 200 buses. Commuters are never charged 25 paise, 50 paise or ₹1; advertisers pay.
+- **Transition to the next slide:** Where does that per ticket rate come from? Six channels.
 
-### Slide 07 — Commercial Revenue Verticals: How Transit generates commercial revenue.
+### Slide 07. Q6, Q2 · Revenue sources: Six channels earn the per ticket rate, and none of them charges the passenger
 
-- **What to explain:** Present all six revenue verticals from Page 4 of the Blueprint PDF clearly, highlighting how each matches Telangana’s commuter ecosystem without inventing per-channel totals.
-- **How to explain the numbers:** Note indicative PDF benchmarks (₹15–₹150 affiliate conversion, ₹3–₹8 last-mile referral) as unguaranteed examples included inside—not added onto—the ₹16.74–₹66.95 Cr per-ticket yield model.
-- **Why it matters to the government:** Gives TGSRTC policy control over every vertical, especially WhatsApp consent and non-intrusive Telugu audio governance.
-- **Transition to next slide:** Now let us bring together all four financial benefits to the Government of Telangana and TGSRTC.
+- **What to explain:** Six ways advertisers and partners pay, from the Blueprint. Each row says who pays and how it is counted. The last column is honest about status: three need a TGSRTC policy decision before they can run.
+- **How to explain the numbers:** No totals per channel. The Blueprint gives indicative benchmarks, not firm figures: ₹15 to 150 per affiliate conversion and ₹3 to 8 per last mile referral. They sit inside the per ticket rate on slide 6, not on top of it.
+- **Why it matters to the government:** TGSRTC controls every channel. WhatsApp messages need passenger consent, and Telugu audio spots need TGSRTC sign off and never interrupt bus announcements.
+- **Transition to the next slide:** How much of this reaches TGSRTC, and what else does it gain?
 
-### Slide 08 — Government Savings & Share: Generate additional revenue. Protect public expenditure.
+### Slide 08. Q7, Q2 · Government benefits and partnership: TGSRTC gains ₹10 to 40 Cr a year from its ad share and paper savings, plus ₹40 to 75 Cr if fare collection improves
 
-- **What to explain:** Present all four government financial levers cleanly on one structured slide, visually separating State subsidy accountability, TGSRTC paper operating savings, paid fare improvement, and the 30%–40% commercial revenue share.
-- **How to explain the numbers:** Mahalakshmi sensitivity on ₹3,305 Cr: 1% = ₹33.05 Cr, 3% = ₹99.15 Cr, 5% = ₹165.25 Cr, 8% = ₹264.40 Cr. Direct thermal paper savings: ₹5.36–₹13.39 Cr (documenting that the original PDF cites ₹10–₹25 Cr by including unquantified logistics, procurement & waste). Paid fare improvement: ₹40–₹75 Cr (pending validation). TGSRTC 30%–40% commercial share recalculated on unrounded revised yields: Conservative ₹5.02–₹6.69 Cr, Moderate ₹10.04–₹13.39 Cr, Aggressive ₹20.08–₹26.78 Cr (overall ₹5.02–₹26.78 Cr).
-- **Why it matters to the government:** Avoids double-counting or conflating State subsidy savings with TGSRTC commercial income, giving Finance officials complete confidence.
-- **Transition to next slide:** Now let us see how the 60-day Hyderabad pilot can be funded through CSR and external support.
+- **What to explain:** Left: what TGSRTC could gain each year, line by line, low end solid and high end lighter. The fare line is hatched because it is a Blueprint estimate the pilot must prove. Right, kept apart: a what-if on the Mahalakshmi allocation. It is not a saving and is never added in.
+- **How to explain the numbers:** Ad share: 30 to 40% of gross. The low end is 30% of the 25 paise case, ₹5.02 Cr; the high end is 40% of the ₹1 case, ₹26.78 Cr (at 50 paise: ₹10.04 to 13.39 Cr). Paper: ₹5.36 to 13.39 Cr, from 223.16 crore tickets a year × 30 to 50% digital × ₹0.08 to 0.12 a ticket (the Blueprint's ₹10 to 25 Cr includes unquantified logistics and waste). Fare collection: ₹40 to 75 Cr, unvalidated. Total ₹50.38 to 115.17 Cr. Mahalakshmi what-if, 1 to 8% of ₹3,305 Cr: ₹33.05 to 264.40 Cr. Budget in Brief 2026-27 lists a different allocation, which requires confirmation.
+- **Why it matters to the government:** Each line sits in a different ledger (commercial income, paper operating cost, farebox) and is audited separately in the pilot. The what-if belongs to the State budget, is not a claim of existing misuse, and Mahalakshmi passenger savings are not TGSRTC losses: the State reimburses those trips.
+- **Transition to the next slide:** What does it cost, and who pays?
 
-### Slide 09 — CSR Funding & Investment: Public benefit through CSR-supported innovation.
+### Slide 09. Q8, Q10 · Cost and funding: The pilot costs ₹35 to 55 lakh, to be paid by CSR and external partners, not the State
 
-- **What to explain:** Present the revised CSR-supported pilot financing model honestly and legally cleanly: separating eligible public-benefit citizen/accessibility components from commercial advertising infrastructure.
-- **How to explain the numbers:** Phase 1 (₹35–55 lakh): Mobile/WhatsApp/offline QR ₹15–22L, iTIMS & govt dashboard ₹6–10L, Ad server/cloud/security ₹9–14L, Onboarding/field support ₹5–9L. Phase 2 indicative Year 1 (₹3.20–4.80 Cr): Cloud/APIs ₹1.55–2.20 Cr, Ad sales ops ₹0.85–1.30 Cr, Promotion/depot support ₹0.80–1.30 Cr.
-- **Why it matters to the government:** Protects government and corporate CSR donors from Companies Act compliance risk by explicitly refusing to exchange commercial ad rights for CSR funds and stating no CSR sponsor is committed yet.
-- **Transition to next slide:** Once approvals and funding readiness are confirmed, here is the 60-day execution roadmap.
+- **What to explain:** Two bars: the pilot and the first statewide year, each split into what the money buys. On the right, the target of no upfront State capital. Below, the running costs the Blueprint does not cover yet, shown rather than left out.
+- **How to explain the numbers:** Pilot ₹35 to 55 lakh: app, WhatsApp and QR ₹15 to 22 lakh; iTIMS link and dashboard ₹6 to 10 lakh; ad server, cloud and security ₹9 to 14 lakh; onboarding ₹5 to 9 lakh. Statewide year 1 ₹3.20 to 4.80 Cr: cloud and APIs ₹1.55 to 2.20 Cr, ad sales ₹0.85 to 1.30 Cr, promotion and depot support ₹0.80 to 1.30 Cr. Statewide year 1 is indicative, unapproved and gated on the pilot. Maintenance, salaries and upgrades after year 1 are not in the Blueprint and need figures from the team.
+- **Why it matters to the government:** Keeping CSR money away from ad rights protects TGSRTC and any CSR donor under the Companies Act. The State is not asked for capital; that target holds only once funding is confirmed.
+- **Transition to the next slide:** Once funding and approvals are in place, here is the 60 day plan.
 
-### Slide 10 — 60-Day Pilot Plan: From approval to measurable outcomes in 60 days.
+### Slide 10. Q10, Q9 · Pilot plan and data verification: A 60 day Hyderabad pilot, with an approval gate at each stage, decides the statewide step
 
-- **What to explain:** Walk cleanly across the four 60-day phases, noting that Days 01–10 verify both funding readiness and iTIMS compatibility before any passenger deployment begins.
-- **How to explain the numbers:** 60 days · 200 buses · 1–2 Hyderabad depots (KPHB & Dilsukhnagar) · ~1.5 lakh daily passenger journeys in pilot scope · ₹35–55 lakh indicative budget · 7 hard success indicators at Day 60.
-- **Why it matters to the government:** Ensures the government never commits to statewide rollout before seeing audited 60-day Hyderabad results.
-- **Transition to next slide:** If the 60-day pilot succeeds and government approves expansion, here is how Transit scales statewide.
+- **What to explain:** Top: four phases over 60 days, with a diamond at each approval and the body that approves it. Bottom: how each kind of record is checked, how often and by whom, which answers the data accuracy question.
+- **How to explain the numbers:** 60 days, 200 buses, 1 to 2 Hyderabad depots (KPHB and Dilsukhnagar proposed), about 1.5 lakh daily journeys in scope. Days 1 to 10 confirm funding and test compatible Android iTIMS handhelds before any passenger uses the system. Day 60 measures seven things: digital adoption, QR reliability, actual ad revenue, reimbursement accuracy, paper reduction, passenger satisfaction, and accessibility and safety.
+- **Why it matters to the government:** The government never commits to statewide rollout before it sees audited Hyderabad results. Tickets use a QR that changes every few seconds, so a screenshot cannot be reused. Access is role based and logged, and data handling is designed for the DPDP Act.
+- **Transition to the next slide:** If the pilot works, here is how it reaches the whole state.
 
-### Slide 11 — Statewide Expansion & Monitoring: Start in Hyderabad. Scale across Telangana.
+### Slide 11. Q5, Q4 · Statewide rollout and scale: Transit starts in Hyderabad and scales to every depot in Telangana without a rebuild
 
-- **What to explain:** Show the geographic progression solely across Telangana (Hyderabad → Regional corridors → Statewide across Warangal, Karimnagar, Nizamabad, Khammam, and 97 depots) alongside the simplified government command dashboard.
-- **How to explain the numbers:** Statewide target footprint: 10,221 buses, 2,889 routes, 97 depots, and 61.14 lakh daily passenger journeys. Dashboard metrics shown are illustrative.
-- **Why it matters to the government:** Gives Transport and Finance leadership live audit visibility while keeping statewide deployment strictly gated on pilot verification.
-- **Transition to next slide:** We conclude with our final summary and formal pilot approval request.
+- **What to explain:** Left: the real Telangana boundary. Hyderabad first, then Warangal, Karimnagar, Nizamabad and Khammam, then every remaining depot, each step after a government decision. Right: one ticket from the passenger phone to the headquarters dashboard.
+- **How to explain the numbers:** The statewide network is 2,889 routes and 97 depots carrying 61.14 lakh journeys a day at 87.9% occupancy. The TGSRTC website lists 98 depots; the depot master list is confirmed in the pilot. The dashboard shows real column names with no invented values.
+- **Why it matters to the government:** Adding depots is configuration, not new development, so statewide rollout needs no rebuild and no new hardware. Each depot sees only its own data; headquarters sees everything.
+- **Transition to the next slide:** Which brings us to the one decision we ask for.
 
-### Slide 12 — Final Proposal: A smarter transport system. A stronger financial future for Telangana.
+### Slide 12. The decision: One decision today; the Day 60 evidence decides the rest
 
-- **What to explain:** Close cleanly with the four revised financial & pilot highlights, the conditional ₹0 State capex statement, and the exact non-exclusive 60-day Hyderabad proof-of-concept request.
-- **How to explain the numbers:** Summarize accurately: ₹16.74–₹66.95 Cr potential gross commercial revenue (25p–₹1/ticket), ₹210.61–₹352.79 Cr illustrative combined expenditure & fare improvement (no overlap), ₹35–₹55 lakh CSR-supported/externally funded pilot budget, and 60 days across ~200 Hyderabad buses.
-- **Why it matters to the government:** Frames a financially responsible, low-risk decision for Telangana leadership: prove the numbers on 200 buses before any statewide commitment.
-- **Transition to next slide:** Thank you. We are ready for your questions and guidance on the pilot review.
+- **What to explain:** Left: what happens after a yes, and what TGSRTC would provide. Right: the single decision we ask for today. No summary numbers here; slide 2 maps every answer.
+- **How to explain the numbers:** The ask: 60 days, about 200 buses in Hyderabad, ₹35 to 55 lakh funded by CSR and external partners, with a target of ₹0 upfront State capital subject to funding confirmation.
+- **Why it matters to the government:** Non exclusive, no State capital, and gated on evidence. The government keeps every option open after Day 60.
+- **Transition to the next slide:** Thank you. We welcome your questions and your guidance on choosing the pilot depots.

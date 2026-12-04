@@ -4,6 +4,8 @@ from the verified 1920x1080 slide renders (exports/qa-1920/NN.png) and embed
 structured ministerial speaker notes on every slide.
 """
 import json
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
 from pathlib import Path
 from pptx import Presentation
 from pptx.util import Inches
@@ -30,7 +32,7 @@ for entry in notes_data:
     slide = prs.slides.add_slide(blank_layout)
     bg = slide.background.fill
     bg.solid()
-    bg.fore_color.rgb = RGBColor(0x0B, 0x0F, 0x12)
+    bg.fore_color.rgb = RGBColor(0xF6, 0xF3, 0xEC)
 
     slide.shapes.add_picture(
         str(img_path),
@@ -42,7 +44,7 @@ for entry in notes_data:
 
     n = entry["notes"]
     notes_text = (
-        f"Slide {num:02d} — {entry['sectionTitle']}: {entry['headline']}\n\n"
+        f"Slide {num:02d}. {entry['footer']}: {entry['headline']}\n\n"
         f"WHAT TO EXPLAIN:\n{n['explain']}\n\n"
         f"HOW TO EXPLAIN THE NUMBERS:\n{n['numbers']}\n\n"
         f"WHY IT MATTERS TO GOVERNMENT:\n{n['matters']}\n\n"
@@ -50,5 +52,7 @@ for entry in notes_data:
     )
     slide.notes_slide.notes_text_frame.text = notes_text
 
+if len(notes_data) != 12:
+    sys.exit(f"Expected 12 slides of notes, found {len(notes_data)}")
 prs.save(str(OUT_PATH))
 print(f"✓ PPTX written: {OUT_PATH} ({len(prs.slides)} slides, {OUT_PATH.stat().st_size / 1e6:.2f} MB)")

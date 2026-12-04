@@ -1,292 +1,173 @@
-import { motion } from 'motion/react'
-import { Backdrop } from '../components/Backdrop'
-import { Icon } from '../components/Icon'
 import { Reveal } from '../components/Reveal'
-import { Rich } from '../components/Rich'
-import { SlideFrame } from '../components/SlideFrame'
-import { accentBorder, accentHex, accentText, accentTint } from '../components/accent'
-import type { SlideSpec } from '../content/types'
-import { useIsStatic } from '../deck/context'
+import { SlideFooter, SlideFrame, cols } from '../components/SlideFrame'
+import { PhoneFrame, PhoneScreenView } from '../components/visuals/PhoneMockups'
+import type { DeckSlide } from '../content'
+import type { RiderGroup } from '../content/types'
 
-type Of<K extends SlideSpec['kind']> = Extract<SlideSpec, { kind: K }>
+type S<K extends DeckSlide['kind']> = Extract<DeckSlide, { kind: K }>
 
-const COVER_ROUTES = [
-  { d: 'M 100 840 C 340 670, 520 710, 680 540 S 940 280, 1180 180', c: '#F4B544', w: 3 },
-  { d: 'M 40 620 C 300 580, 440 430, 660 410 S 960 470, 1180 340', c: '#42BDB1', w: 2.5 },
-  { d: 'M 180 960 C 400 860, 590 890, 740 710 S 920 460, 1160 540', c: '#79A9F5', w: 2 },
-]
-
-function CoverRouteLines() {
-  const isStatic = useIsStatic()
+/** Slide 1: forest panel left (56%), real photograph right (44%). */
+export function TgCover({ s }: { s: S<'tg-cover'> }) {
   return (
-    <svg width="1180" height="1080" viewBox="0 0 1180 1080" className="pointer-events-none absolute right-0 top-0" aria-hidden>
-      <defs>
-        <radialGradient id="tg-route-fade" cx="65%" cy="45%" r="62%">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <mask id="tg-route-mask">
-          <rect width="1180" height="1080" fill="url(#tg-route-fade)" />
-        </mask>
-      </defs>
-      <g mask="url(#tg-route-mask)">
-        {COVER_ROUTES.map((r, i) =>
-          isStatic ? (
-            <path key={i} d={r.d} stroke={r.c} strokeWidth={r.w} fill="none" strokeLinecap="round" opacity={0.75} />
-          ) : (
-            <motion.path
-              key={i}
-              d={r.d}
-              stroke={r.c}
-              strokeWidth={r.w}
-              fill="none"
-              strokeLinecap="round"
-              opacity={0.75}
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.8, delay: 0.2 + i * 0.2, ease: [0.65, 0, 0.35, 1] }}
-            />
-          ),
-        )}
-      </g>
-    </svg>
-  )
-}
-
-/* ── Slide 01 — Transit Cover Page ────────────────────────────────────────────── */
-export function TgCover({ s }: { s: Of<'tg-cover'> }) {
-  return (
-    <div className="relative h-[1080px] w-[1920px] overflow-hidden bg-ink">
-      <img
-        src={s.image}
-        alt="Modern Telangana public transit bus on elevated Hyderabad corridor at dusk"
-        className="absolute inset-0 h-full w-full object-cover object-right opacity-75"
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(90deg, #0B0F12 0%, rgba(11,15,18,0.92) 40%, rgba(11,15,18,0.52) 70%, rgba(11,15,18,0.28) 100%), linear-gradient(180deg, rgba(11,15,18,0.38) 0%, transparent 25%, rgba(11,15,18,0.90) 85%, #0B0F12 100%)',
-        }}
-      />
-      <Backdrop variant="c" />
-      <CoverRouteLines />
-
-      <div className="relative flex h-full flex-col justify-between px-[96px] pb-[72px] pt-[76px]">
-        <Reveal y={10}>
-          <div className="flex items-center justify-between">
-            <div className="eyebrow flex items-center gap-4 text-marigold">
-              <span className="h-2.5 w-2.5 rounded-full bg-marigold" />
-              {s.supportingTitle}
-            </div>
-            <span className="rounded-full border border-line-strong bg-ink-2/85 px-4 py-1.5 font-mono text-[15px] uppercase tracking-[0.14em] text-mute">
-              Illustrative Visual · 01 / 12
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="max-w-[1160px]">
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-[148px] leading-[0.88] tracking-[-0.02em] text-paper">{s.title}</h1>
+    <div className="relative flex h-[1080px] w-[1920px] bg-paper">
+      <div className="flex w-[1075px] shrink-0 flex-col bg-forest-deep px-[96px] pb-[56px] pt-[72px] text-paper">
+        <div className="mt-[150px]">
+          <Reveal>
+            <h1 className="font-display text-cover font-medium tracking-[-0.02em]">{s.title}</h1>
           </Reveal>
-          <Reveal delay={0.12}>
-            <div className="mt-4 font-display text-[68px] italic leading-[1.02] text-marigold">{s.subtitle}</div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-9 max-w-[940px] text-[31px] leading-[1.42] text-mute text-pretty">{s.description}</p>
+          <Reveal delay={0.06}>
+            <p className="mt-8 max-w-[840px] text-[34px] leading-[1.35] text-paper/90 text-pretty">{s.line}</p>
           </Reveal>
         </div>
 
-        <Reveal delay={0.28}>
-          <dl className="grid grid-cols-4 gap-8 border-t border-line-strong pt-8">
-            {s.meta.map((m) => (
-              <div key={m.label}>
-                <dt className="eyebrow text-marigold">{m.label}</dt>
-                <dd className="mt-3 space-y-1 text-[23px] leading-snug text-paper">
-                  {m.lines.map((line) => (
-                    <div key={line}>{line}</div>
-                  ))}
-                </dd>
+        <div className="mt-auto grid grid-cols-3 gap-8">
+          {s.facts.map((f, i) => (
+            <Reveal key={f.label} delay={0.12 + i * 0.06} className="border-t border-paper/25 pt-5">
+              <div className="flex items-baseline gap-3">
+                <span className={`text-[76px] font-light leading-none tnum ${f.highlight ? 'text-on-dark-accent' : 'text-paper'}`}>{f.value}</span>
+                {f.unit && <span className="font-mono text-[24px] text-paper/70">{f.unit}</span>}
               </div>
-            ))}
-          </dl>
-        </Reveal>
-      </div>
-    </div>
-  )
-}
-
-/* ── Slide 02 — Presentation Agenda ───────────────────────────────────────────── */
-export function TgAgenda({ s }: { s: Of<'tg-agenda'> }) {
-  return (
-    <div className="relative flex h-[1080px] w-[1920px] flex-col overflow-hidden bg-ink px-[96px] pb-[52px] pt-[72px]">
-      <Backdrop variant="a" />
-      <div className="relative grid min-h-0 flex-1 grid-cols-[480px_1fr] gap-14">
-        <div className="flex flex-col justify-between border-r border-line pr-10">
-          <div>
-            <Reveal y={10}>
-              <div className="eyebrow text-marigold">02 · Presentation Agenda</div>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <h2 className="mt-7 font-display text-[104px] leading-[0.94] tracking-[-0.02em] text-paper">
-                <Rich text={s.headline} />
-              </h2>
-            </Reveal>
-          </div>
-          <Reveal delay={0.18}>
-            <div className="rounded-2xl border border-line bg-ink-2 p-7">
-              <div className="font-mono text-[15px] uppercase tracking-[0.14em] text-marigold">Executive Focus</div>
-              <p className="mt-3 text-[24px] leading-[1.4] text-mute">{s.support}</p>
-            </div>
-          </Reveal>
-        </div>
-
-        <ol className="grid grid-flow-col grid-cols-2 grid-rows-5 gap-x-12 gap-y-2">
-          {s.items.map((item, i) => (
-            <Reveal as="li" key={item.num} delay={0.08 + i * 0.03} className="flex gap-5 border-t border-line pt-4">
-              <span className="w-12 shrink-0 pt-1 font-mono text-[22px] font-semibold text-marigold tnum">{item.num}</span>
-              <div className="min-w-0">
-                <div className="text-[26px] font-semibold leading-tight text-paper">{item.title}</div>
-                <p className="mt-1.5 text-[21px] leading-[1.35] text-mute">{item.description}</p>
-              </div>
+              <div className="mt-3 text-[20px] leading-snug text-paper/75">{f.label}</div>
             </Reveal>
           ))}
-        </ol>
+        </div>
+
+        <div className="mt-12 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[14px] text-paper/60">
+          {s.meta.map((m) => (
+            <span key={m}>{m}</span>
+          ))}
+        </div>
       </div>
 
-      <footer className="relative mt-5 flex shrink-0 items-center justify-between border-t border-line pt-4">
-        <span className="font-mono text-[16px] uppercase tracking-[0.11em] text-faint">
-          Transit · Telangana &amp; TGSRTC
-        </span>
-        <span className="font-mono text-[18px] font-semibold tracking-[0.1em] text-paper tnum">02 / 12</span>
-      </footer>
+      <div className="relative flex-1 overflow-hidden">
+        <img src={s.image} alt={s.imageAlt} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute bottom-0 right-0 bg-paper/90 px-4 py-1.5 font-mono text-[12px] text-ink-2">{s.imageCredit}</div>
+      </div>
     </div>
   )
 }
 
-/* ── Slide 03 — One Platform, Four Tailored Journeys ──────────────────────────── */
-export function TgAudiences({ s }: { s: Of<'tg-audiences'> }) {
+const pad2 = (n: number) => String(n).padStart(2, '0')
+
+/** Slide 2: the client's ten questions and the slide that answers each. No figures. */
+export function TgAgenda({ s }: { s: S<'tg-agenda'> }) {
   return (
-    <SlideFrame eyebrow="03 · Citizen Benefits" headline={s.headline} footnote={s.footnote} backdrop="a">
-      <div className="grid h-full grid-cols-4 gap-7 pb-1">
-        {s.audiences.map((a, i) => (
-          <Reveal
-            key={a.name}
-            delay={0.1 + i * 0.06}
-            className={`card relative flex flex-col overflow-hidden p-8 ${accentBorder[a.accent]}`}
-          >
-            <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: accentHex[a.accent] }} />
-            <div className="flex items-center justify-between">
-              <span className={`flex h-16 w-16 items-center justify-center rounded-2xl ${accentTint[a.accent]}`}>
-                <Icon name={a.icon} size={34} />
-              </span>
-              <span className={`font-mono text-[16px] font-bold uppercase tracking-[0.14em] ${accentText[a.accent]}`}>
-                0{i + 1}
-              </span>
-            </div>
-
-            <h3 className="mt-7 font-display text-[58px] leading-none text-paper">{a.name}</h3>
-            <p className={`mt-2.5 text-[24px] font-semibold ${accentText[a.accent]}`}>{a.tagline}</p>
-
-            <ul className="mt-6 flex flex-col gap-4 border-t border-line pt-6">
-              {a.features.map((f) => (
-                <li key={f} className="flex items-start gap-3.5 text-[26px] leading-[1.35] text-paper">
-                  <span className="mt-[13px] h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accentHex[a.accent] }} />
-                  <span>{f}</span>
-                </li>
+    <SlideFrame headline={s.headline}>
+      <div className="flex h-full flex-col" style={{ width: cols(10) }}>
+        <Reveal>
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-rule font-mono text-[16px] text-ink-3">
+                <th className="w-[96px] pb-2.5 font-normal">{s.columns[0]}</th>
+                <th className="pb-2.5 font-normal">{s.columns[1]}</th>
+                <th className="w-[200px] pb-2.5 text-right font-normal">{s.columns[2]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.rows.map((r) => (
+                <tr key={r.q} className="border-b border-rule align-baseline">
+                  <td className="py-[13px] font-mono text-[18px] text-ink-3">{r.q}</td>
+                  <td className="py-[13px] pr-6 text-[23px] leading-snug text-ink">{r.question}</td>
+                  <td className="py-[13px] text-right font-mono text-[20px] text-forest tnum">{r.slides.map(pad2).join(', ')}</td>
+                </tr>
               ))}
-            </ul>
-
-            <div className="mt-auto rounded-2xl border border-line bg-ink/85 p-5">
-              <div className={`font-mono text-[14px] font-semibold uppercase tracking-[0.14em] ${accentText[a.accent]}`}>
-                Primary Benefit
-              </div>
-              <div className="mt-1.5 text-[24px] font-bold leading-snug text-paper">{a.benefit}</div>
-            </div>
-          </Reveal>
-        ))}
+            </tbody>
+          </table>
+        </Reveal>
+        <Reveal delay={0.1} className="mt-auto">
+          <p className="text-[20px] leading-snug text-ink-2">{s.note}</p>
+        </Reveal>
       </div>
     </SlideFrame>
   )
 }
 
-/* ── Slide 12 — Final Proposal to Telangana Government ────────────────────────── */
-export function TgClosing({ s }: { s: Of<'tg-closing'> }) {
+/** Rider groups everywhere: women brick, students slate, adults forest, children ochre. */
+const riderRule: Record<RiderGroup, string> = {
+  women: 'bg-brick',
+  students: 'bg-slate',
+  adults: 'bg-forest',
+  children: 'bg-ochre',
+}
+
+/** Slide 3 (Q1): four phone screens, one per rider group. */
+export function TgAudiences({ s }: { s: S<'tg-audiences'> }) {
   return (
-    <div className="relative flex h-[1080px] w-[1920px] flex-col overflow-hidden bg-ink px-[92px] pb-[56px] pt-[66px]">
-      <img
-        src={s.image}
-        alt="Modern Telangana public transit bus in Hyderabad"
-        className="absolute inset-0 h-full w-full object-cover object-right opacity-50"
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(100deg, #0B0F12 0%, rgba(11,15,18,0.90) 50%, rgba(11,15,18,0.62) 100%)',
-        }}
-      />
-      <Backdrop variant="c" />
-
-      <div className="relative flex h-full flex-col justify-between">
-        <div>
-          <Reveal y={10}>
-            <div className="eyebrow flex items-center gap-4 text-marigold">
-              <span className="h-2 w-2 rounded-full bg-marigold" />
-              12 · Final Proposal to Telangana Government
-            </div>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="mt-4 max-w-[1480px] font-display text-[76px] leading-[1.03] tracking-[-0.015em] text-paper">
-              <Rich text={s.headline} />
-            </h2>
-          </Reveal>
-        </div>
-
-        {/* 4 large financial & implementation highlight cards */}
-        <div className="grid grid-cols-4 gap-5">
-          {s.highlights.map((h, i) => (
-            <Reveal
-              key={h.label}
-              delay={0.12 + i * 0.06}
-              className={`card relative flex flex-col justify-between overflow-hidden bg-ink-2/92 p-6 ${accentBorder[h.accent]}`}
-            >
-              <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: accentHex[h.accent] }} />
-              <div className={`whitespace-nowrap text-[35px] font-extrabold leading-[1.08] tracking-tight tnum ${accentText[h.accent]}`}>
-                {h.value}
+    <SlideFrame headline={s.headline}>
+      <div className="flex h-full flex-col">
+        <div className="grid grid-cols-4 gap-8">
+          {s.riders.map((r, i) => (
+            <Reveal key={r.group} delay={i * 0.06} className="flex flex-col">
+              <div className={`h-1 w-full ${riderRule[r.group]}`} />
+              <div className="mt-6 flex justify-center">
+                <PhoneFrame width={296} height={496}>
+                  <PhoneScreenView screen={r.screen} qr={128} />
+                </PhoneFrame>
               </div>
-              <div className="mt-4 text-[21px] font-medium leading-snug text-paper">{h.label}</div>
+              <div className="mt-6 text-[26px] font-medium leading-tight text-ink">{r.name}</div>
+              <p className="mt-2 text-[21px] leading-snug text-ink-2">{r.benefit}</p>
             </Reveal>
           ))}
         </div>
+        <Reveal delay={0.3} className="mt-auto border-t border-rule pt-4">
+          <p className="text-[20px] text-ink-2">{s.note}</p>
+        </Reveal>
+      </div>
+    </SlideFrame>
+  )
+}
 
-        {/* Separate target ₹0 upfront capex statement + formal approval ask */}
-        <Reveal delay={0.28}>
-          <div className="rounded-3xl border-2 border-marigold/60 bg-ink-2/95 p-8 shadow-2xl">
-            <div className="flex items-center justify-between gap-6 border-b border-line pb-4">
-              <span className="eyebrow text-marigold">{s.approvalTitle}</span>
-              <span className="rounded-full border border-emerald/45 bg-emerald/15 px-4 py-1 text-[19px] font-semibold text-emerald">
-                {s.zeroCapexNote}
-              </span>
-            </div>
-            <p className="mt-4 text-[32px] font-semibold leading-[1.32] text-paper">{s.approvalRequest}</p>
-          </div>
+/** Slide 12: what happens after a yes (left), the single decision on a forest panel (right). */
+export function TgClosing({ s }: { s: S<'tg-closing'> }) {
+  return (
+    <div className="relative flex h-[1080px] w-[1920px] bg-paper text-ink">
+      <div className="flex w-[1152px] shrink-0 flex-col pb-[56px] pl-[96px] pr-[72px] pt-[72px]">
+        <Reveal>
+          <h2 className="font-display text-headline font-medium tracking-[-0.01em] text-balance" style={{ maxWidth: cols(7) }}>
+            {s.headline}
+          </h2>
         </Reveal>
 
-        <Reveal delay={0.36}>
-          <div className="flex items-end justify-between border-t border-line-strong pt-5">
-            <div>
-              <div className="font-display text-[54px] leading-none text-paper">{s.brand.name}</div>
-              <div className="mt-2 text-[22px] font-medium text-marigold">{s.brand.tagline}</div>
-            </div>
-            <div className="text-right">
-              <div className="text-[22px] text-paper">{s.brand.preparedFor}</div>
-              <div className="mt-1 font-mono text-[16px] text-faint">
-                12 / 12 · Estimates subject to verification &amp; 60-day pilot audit
-              </div>
-            </div>
-          </div>
+        <Reveal delay={0.06} className="mt-14">
+          <ol className="grid grid-cols-3 gap-8">
+            {s.steps.map((st, i) => (
+              <li key={st.title} className="border-t-2 border-forest pt-4">
+                <div className="font-mono text-[16px] text-ink-3 tnum">{pad2(i + 1)}</div>
+                <div className="mt-2 text-[26px] font-medium leading-tight text-ink">{st.title}</div>
+                <p className="mt-2 text-[20px] leading-snug text-ink-2">{st.line}</p>
+              </li>
+            ))}
+          </ol>
         </Reveal>
+
+        <Reveal delay={0.12} className="mt-14">
+          <div className="font-mono text-[16px] text-ink-3">{s.providesLabel}</div>
+          <ul className="mt-3 grid grid-cols-2 gap-x-8">
+            {s.provides.map((p) => (
+              <li key={p} className="border-t border-rule py-3.5 text-[22px] leading-snug text-ink">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <div className="mt-auto">
+          <SlideFooter />
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col bg-forest-deep px-[72px] pb-[56px] pt-[72px] text-paper">
+        <Reveal className="mt-[120px]">
+          <div className="font-mono text-[16px] uppercase tracking-[0.06em] text-on-dark-accent">{s.decisionLabel}</div>
+          <p className="mt-6 font-display text-[52px] font-medium leading-[1.15] text-balance">{s.decision}</p>
+          <p className="mt-6 text-[22px] leading-snug text-paper/75">{s.condition}</p>
+        </Reveal>
+
+        <div className="mt-auto border-t border-paper/20 pt-4 font-mono text-[14px] leading-relaxed text-paper/60">
+          {s.contact.map((c) => (
+            <div key={c}>{c}</div>
+          ))}
+        </div>
       </div>
     </div>
   )

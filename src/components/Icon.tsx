@@ -53,7 +53,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-/** Curated icon set — add here (named import keeps the bundle small), then use the key in content. */
+/** Curated icon set: add here (named import keeps the bundle small), then use the key in content. */
 export const icons = {
   activity: Activity,
   arrowRight: ArrowRight,

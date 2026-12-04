@@ -1,19 +1,7 @@
-import { Fragment } from 'react'
-
-/** Renders "Save *₹105 Cr* a year" with the *wrapped* part in italic marigold serif. */
-export function Rich({ text, accentClass = 'text-marigold' }: { text: string; accentClass?: string }) {
-  const parts = text.split('*')
-  return (
-    <>
-      {parts.map((p, i) =>
-        i % 2 === 1 ? (
-          <em key={i} className={`font-display italic font-normal ${accentClass}`}>
-            {p}
-          </em>
-        ) : (
-          <Fragment key={i}>{p}</Fragment>
-        ),
-      )}
-    </>
-  )
+/**
+ * Plain headline text. Legacy `*emphasis*` markers are stripped: the Ivory and Forest system
+ * has no italic accent phrases (HANDOVER.md section 6). Brick is applied in layouts, once per slide.
+ */
+export function Rich({ text }: { text: string }) {
+  return <>{text.replaceAll('*', '')}</>
 }

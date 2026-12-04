@@ -4,11 +4,11 @@
  * All derived financial metrics use full numerical precision internally and round ONLY for display.
  * No financial calculations are hardcoded independently across slides.
  *
- * Primary source: TGSRTC_Digital_Transformation___Non-Fare_Revenue_Blueprint(2).pdf (Pages 1–5)
+ * Primary source: TGSRTC_Digital_Transformation___Non-Fare_Revenue_Blueprint(2).pdf (pages 1 to 5)
  * Revised presentation parameters explicitly specified for ministerial briefing:
  *   - Yield assumptions: ₹0.25 (Conservative), ₹0.50 (Moderate), ₹1.00 (Aggressive)
- *   - Pilot timeline: 60 days (~200 buses, 1–2 Hyderabad depots)
- *   - Funding model: Proposed CSR-supported & externally funded pilot (target ₹0 State capex, subject to confirmation)
+ *   - Pilot timeline: 60 days (about 200 buses, 1 to 2 Hyderabad depots)
+ *   - Funding model: Proposed CSR supported and externally funded pilot (target ₹0 State capex, subject to confirmation)
  */
 
 export const SOURCE_INPUTS = {
@@ -149,7 +149,9 @@ export const TGSRTC_FINANCE = {
   minFareImprovementCr: SOURCE_INPUTS.minPaidFareImprovementCr, // 40
   maxFareImprovementCr: SOURCE_INPUTS.maxPaidFareImprovementCr, // 75
 
-  // Illustrative combined annual improvement (no overlap; excludes commercial ad revenue)
+  // Legacy combined figure from PR #4. It INCLUDES the hypothetical Mahalakshmi sensitivity, so it is
+  // never shown on a slide (HANDOVER.md open decision B). Kept for audit parity and the assumptions doc.
+  // Slides use TGSRTC_GAIN below, which keeps the sensitivity apart.
   get minCombinedImprovementCr() {
     return this.minSubsidySavingCr + this.minPaperSavingCr + this.minFareImprovementCr // 210.605864 -> 210.61 Cr
   },
@@ -161,7 +163,7 @@ export const TGSRTC_FINANCE = {
 // ── Revised Commercial Revenue Scenarios (Slide 06, Slide 08, Slide 12) ────────
 export type ScenarioKey = 'conservative' | 'moderate' | 'aggressive'
 
-export function computeScenario(key: ScenarioKey, label: string, yieldInr: number, accent: 'sky' | 'marigold' | 'emerald') {
+export function computeScenario(key: ScenarioKey, label: string, yieldInr: number) {
   const dailyInr = DERIVED_OPERATIONS.dailyDigitalSessions * yieldInr
   const monthlyInr = dailyInr * SOURCE_INPUTS.monthlyDays
   const annualInr = dailyInr * SOURCE_INPUTS.annualDays
@@ -173,7 +175,6 @@ export function computeScenario(key: ScenarioKey, label: string, yieldInr: numbe
   return {
     key,
     label,
-    accent,
     yieldInr,
     yieldLabel: yieldInr >= 1 ? `₹${yieldInr.toFixed(2)}` : `${Math.round(yieldInr * 100)} Paise`,
     dailyLakhExact: dailyInr / 1e5,
@@ -185,9 +186,9 @@ export function computeScenario(key: ScenarioKey, label: string, yieldInr: numbe
 }
 
 export const COMMERCIAL_SCENARIOS = {
-  conservative: computeScenario('conservative', 'Conservative', SOURCE_INPUTS.conservativeYieldInr, 'sky'),
-  moderate: computeScenario('moderate', 'Moderate', SOURCE_INPUTS.moderateYieldInr, 'marigold'),
-  aggressive: computeScenario('aggressive', 'Aggressive', SOURCE_INPUTS.aggressiveYieldInr, 'emerald'),
+  conservative: computeScenario('conservative', 'Conservative', SOURCE_INPUTS.conservativeYieldInr),
+  moderate: computeScenario('moderate', 'Moderate', SOURCE_INPUTS.moderateYieldInr),
+  aggressive: computeScenario('aggressive', 'Aggressive', SOURCE_INPUTS.aggressiveYieldInr),
 } as const
 
 export const SCENARIO_LIST = [
@@ -217,4 +218,28 @@ export const INVESTMENT_TOTALS = {
     SOURCE_INPUTS.statewideYear1BreakdownCr.cloudWhatsappApi[1] +
     SOURCE_INPUTS.statewideYear1BreakdownCr.regionalAdSales[1] +
     SOURCE_INPUTS.statewideYear1BreakdownCr.promotionDepotSupport[1], // 4.80
+} as const
+
+// ── What TGSRTC gains a year (Slide 08 range waterfall) ─────────────────────────
+// Decision B: the Mahalakshmi sensitivity is NOT part of any total. It is shown on its own, hatched.
+// Revenue share low end = 30% of the 25 paise case; high end = 40% of the ₹1 case.
+export const TGSRTC_GAIN = {
+  shareMinCr: COMMERCIAL_SCENARIOS.conservative.tgsrtcMinCrExact, // 5.02
+  shareMaxCr: COMMERCIAL_SCENARIOS.aggressive.tgsrtcMaxCrExact, // 26.78
+  paperMinCr: TGSRTC_FINANCE.minPaperSavingCr, // 5.36
+  paperMaxCr: TGSRTC_FINANCE.maxPaperSavingCr, // 13.39
+  fareMinCr: TGSRTC_FINANCE.minFareImprovementCr, // 40 (Blueprint estimate, unvalidated)
+  fareMaxCr: TGSRTC_FINANCE.maxFareImprovementCr, // 75
+  get shareAndPaperMinCr() {
+    return this.shareMinCr + this.paperMinCr // 10.38
+  },
+  get shareAndPaperMaxCr() {
+    return this.shareMaxCr + this.paperMaxCr // 40.17
+  },
+  get totalMinCr() {
+    return this.shareAndPaperMinCr + this.fareMinCr // 50.38
+  },
+  get totalMaxCr() {
+    return this.shareAndPaperMaxCr + this.fareMaxCr // 115.17
+  },
 } as const

@@ -1,46 +1,64 @@
-# Transit — Government of Telangana & TGSRTC Presentation (12 Slides)
+# Transit: proposal to the Government of Telangana and TGSRTC
 
-A 12-slide, 16:9 executive web presentation built for the **Government of Telangana**, **Transport Department**, and **TGSRTC leadership** (Vite + React 19 + TypeScript + Tailwind CSS v4 + Motion).
+A 12 slide, 16:9 presentation that runs as a website (Vite, React 19, TypeScript, Tailwind CSS 4, Motion). It answers the client's ten questions about Transit for the **Government of Telangana**, the **Transport Department** and **TGSRTC** leadership.
 
-> **Next developer:** the redesign of these 12 slides on a light "Ivory and Forest" theme with
-> real visuals is specified in [`HANDOVER.md`](HANDOVER.md). Start there.
+The design is the light "Ivory and Forest" system in [`HANDOVER.md`](HANDOVER.md) (v4), summarised in [`.claude/skills/deck-design-system/SKILL.md`](.claude/skills/deck-design-system/SKILL.md).
 
-## Slide Structure (12 Slides)
+## The 12 slides
 
-1. **Transit: Integrated Public Transport Platform** — Cover page (Telangana scope, CSR-supported pilot model, 60-day pilot)
-2. **Presentation Agenda** — Ten questions, clear answers
-3. **One Platform, Four Tailored Journeys** — Children, Students, Adults, Women
-4. **TGSRTC Annual Revenue, Expenditure & Potential Savings** — FY 2026–27 financial baseline (`₹9,639.50 Cr` revenue, `₹8,520.60 Cr` expenditure, `₹1,118.90 Cr` implied surplus) & illustrative improvement (`₹210.61–₹352.79 Cr`)
-5. **Turning Digital Tickets into Revenue** — Funnel (`61.14L` journeys → `30%` → `18.34L` sessions → `2.5×` → `45.86L/day` → `13.76 Cr/mo`) & smartphone ad mockup
-6. **Annual Commercial Revenue Projections** — Revised yields: 25p (`₹16.74 Cr`), 50p (`₹33.47 Cr`), ₹1 (`₹66.95 Cr`) with exact 1:2:4 proportional bars
-7. **Six Revenue Generation Channels** — Hyperlocal ads, affiliate offers, SHG marketplace, last-mile referrals, corporate/institutional passes, WhatsApp & Telugu audio
-8. **Government Financial Savings & Benefits** — Mahalakshmi sensitivity (`₹3,305 Cr`), paper reduction (`₹5.36–₹13.39 Cr`), fare improvement (`₹40–₹75 Cr`), and TGSRTC 30%–40% share (`₹5.02–₹26.78 Cr`)
-9. **CSR Funding & Investment Model** — Target `₹0` upfront State capex (conditional), `₹35–₹55 Lakh` Phase 1 breakdown, CSR Schedule VII governance, and `₹3.20–₹4.80 Cr` Phase 2
-10. **60-Day Pilot Implementation** — 5 scope indicators (`60 Days`, `200 Buses`, `1–2 Depots`, `1.5 Lakh` daily journeys, `₹35–₹55 Lakh`) & 4-stage timeline
-11. **Statewide Expansion & Government Monitoring** — Telangana expansion map, statewide metrics, and illustrative monitoring dashboard
-12. **Final Proposal to Telangana Government** — Revised highlights & non-exclusive 60-day Hyderabad pilot approval request
+| # | Slide | Answers |
+|---|-------|---------|
+| 1 | Cover | |
+| 2 | The 10 questions, with the slide that answers each | all |
+| 3 | Who it serves: children, students, adults, women | Q1 |
+| 4 | TGSRTC today: revenue, expenditure, implied surplus | Q7 |
+| 5 | How a ticket earns: the ad funnel | Q3 |
+| 6 | What it earns a year at 25 paise, 50 paise and ₹1 | Q6, Q3 |
+| 7 | Six revenue channels | Q6, Q2 |
+| 8 | What TGSRTC and the government gain (Mahalakshmi sensitivity kept apart) | Q7, Q2 |
+| 9 | Cost and who pays | Q8, Q10 |
+| 10 | The 60 day pilot and data verification | Q10, Q9 |
+| 11 | Statewide rollout and how it scales | Q5, Q4 |
+| 12 | The decision | |
 
-## Quick Start & Commands
+## Quick start
 
 ```bash
 npm install
-npm run dev           # Live deck at http://localhost:5173
-npm run check         # Typecheck + 12-slide Telangana financial audit + Vite build
-npm run qa            # Playwright 1920x1080 & 1280x720 screenshot + overflow/navigation QA
-npm run export:pdf    # Export 16:9 PDF → exports/transit-telangana-12-slides.pdf
-npm run export:pptx   # Export 16:9 PPTX with speaker notes → exports/transit-telangana-12-slides.pptx
-npm run export:notes  # Export speaker notes → docs/telangana-speaker-notes.md
+npm run dev          # http://localhost:5173
 ```
 
-## Controls
+Requires Node 22.12+. Fonts (Source Serif 4, IBM Plex Sans, IBM Plex Mono, Noto Sans Telugu), the cover photo and the map geometry are bundled locally, so the deck needs no network at runtime.
 
-- `→` / `Space` / `PgDn`: Next slide · `←` / `Shift+Space` / `PgUp`: Previous slide
-- `N`: Structured speaker notes · `O`: 12-slide overview grid · `F`: Fullscreen (`Esc` to exit)
+## Presenting
 
-## Key Documentation
+- `→` / `Space` / `PgDn`: next slide · `←` / `Shift+Space` / `PgUp`: previous slide
+- `Home` / `End`: slide 01 / slide 12
+- `N`: speaker notes · `O`: overview · `F`: fullscreen (`Esc` to exit)
+- `?print`: all slides stacked at 1920x1080 for PDF
 
-- [src/content/telangana/blueprintModel.ts](src/content/telangana/blueprintModel.ts) — Centralized financial model (full internal precision)
-- [src/content/telangana/presentation12.ts](src/content/telangana/presentation12.ts) — 12-slide content & speaker notes
-- [docs/telangana-financial-assumptions.md](docs/telangana-financial-assumptions.md) — Formulas, assumptions, CSR conditions, and source discrepancy log
-- [docs/telangana-government-qa.md](docs/telangana-government-qa.md) — Ministerial Q&A brief
-- [docs/telangana-speaker-notes.md](docs/telangana-speaker-notes.md) — Printable 12-slide speaker notes
+## Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run check` | `tsc --noEmit`, the content and number audit (`audit:telangana`) and a production build |
+| `npm run audit:telangana` | 12 slides in the fixed order, Q1 to Q10 mapped on slide 2, complete notes, no dashes or banned words, each precise figure on one slide, Mahalakshmi sensitivity outside every total, parity with `blueprintModel.ts` |
+| `npm run qa` | Playwright visual and interactive QA at 1920x1080 and 1280x720 (renders to `exports/qa-1920/` and `exports/qa-1280/`) |
+| `npm run export:notes` | Speaker notes to `docs/telangana-speaker-notes.md` and `exports/notes-12.json` |
+| `npm run export:pdf` | `exports/transit-telangana-12-slides.pdf` |
+| `npm run export:pptx` | `exports/transit-telangana-12-slides.pptx` (image slides from `npm run qa`, with notes; needs `python-pptx`) |
+
+Run `npm run qa` before `npm run export:pptx`, because the PPTX is built from the QA renders.
+
+To rebuild the map geometry from the DataMeet state shapefile: `python scripts/build-telangana-map.py path/to/Admin2.shp` (writes `src/components/visuals/telanganaBoundary.ts`).
+
+## Key files
+
+- `src/content/telangana/blueprintModel.ts`: every number (`SOURCE_INPUTS` with source pages, derived figures, `TGSRTC_GAIN` for slide 8)
+- `src/content/telangana/presentation12.ts`: the 12 slides and their speaker notes
+- `src/slides/Telangana*.tsx`: slide layouts
+- `src/components/visuals/`: phone mockups, the government dashboard, the Telangana map
+- `public/images/CREDITS.md`: photo and map licences
+- `docs/telangana-financial-assumptions.md`: formulas, assumptions, CSR conditions and the source discrepancy log
+- `docs/telangana-government-qa.md`: question and answer brief for officials
+- `docs/telangana-speaker-notes.md`: printable notes (generated)

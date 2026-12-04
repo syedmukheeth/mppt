@@ -1,16 +1,14 @@
 /**
- * Comprehensive QA for the 18-slide Government of Telangana & TGSRTC presentation:
+ * Comprehensive QA for the 12-slide Government of Telangana & TGSRTC presentation:
  *   1. Starts Vite preview from the production build
- *   2. Captures all 18 slides at 1920x1080 (exports/qa-1920/NN.png)
+ *   2. Captures all 12 slides at 1920x1080 (exports/qa-1920/NN.png)
  *   3. Checks overflow, clipped text, footer collisions, broken images, and loaded fonts
  *   4. Tests interactive presentation mode at 1920x1080 and 1280x720 (keyboard arrows, Space, N notes, O overview, F fullscreen)
  */
-import { mkdirSync, rmSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { build, preview } from 'vite'
 
-rmSync('exports/qa-1920', { recursive: true, force: true })
-rmSync('exports/qa-1280', { recursive: true, force: true })
 mkdirSync('exports/qa-1920', { recursive: true })
 mkdirSync('exports/qa-1280', { recursive: true })
 
