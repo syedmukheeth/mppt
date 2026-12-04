@@ -50,6 +50,8 @@ Requires Node 22.12+. Fonts (Source Serif 4, IBM Plex Sans, IBM Plex Mono, Noto 
 
 Run `npm run qa` before `npm run export:pptx`, because the PPTX is built from the QA renders.
 
+`exports/` is gitignored. The shareable copies are committed as [`docs/transit-telangana-12-slides.pptx`](docs/transit-telangana-12-slides.pptx) and [`docs/transit-telangana-12-slides.pdf`](docs/transit-telangana-12-slides.pdf). After re-exporting, copy both files there and commit them.
+
 To rebuild the map geometry from the DataMeet state shapefile: `python scripts/build-telangana-map.py path/to/Admin2.shp` (writes `src/components/visuals/telanganaBoundary.ts`).
 
 ## Key files

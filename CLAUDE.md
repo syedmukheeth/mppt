@@ -55,7 +55,8 @@ docs/source/                              source PDFs, gitignored: get them from
   rounding only for display. Never hand type a derived number into a slide or a layout.
 - After any number change: update `docs/telangana-financial-assumptions.md`, update the parity checks
   in `scripts/audit-telangana-12.ts` if the change is intended, run `npm run check` and
-  `npm run export:notes`, then re-export the PDF and PPTX.
+  `npm run export:notes`, then re-export the PDF and PPTX and copy both from `exports/` (gitignored)
+  to `docs/transit-telangana-12-slides.pdf` / `.pptx`, the committed copies people share.
 - **Content is data, layout is code.** Copy lives in `presentation12.ts`; components never hold copy.
 - **Exactly 12 slides in the order the audit checks.** Change the order or count only with the
   client's sign-off, and update `audit-telangana-12.ts` in the same change.
@@ -79,7 +80,8 @@ docs/source/                              source PDFs, gitignored: get them from
 
 ## Docs: current and legacy
 Current, kept in step with the deck: `docs/telangana-financial-assumptions.md`,
-`docs/telangana-government-qa.md`, `docs/telangana-speaker-notes.md` (written by `npm run export:notes`).
+`docs/telangana-government-qa.md`, `docs/telangana-speaker-notes.md` (written by `npm run export:notes`),
+`docs/transit-telangana-12-slides.pptx` / `.pdf` (copies of the latest exports).
 
 Legacy: produced by scripts and files that PR #3 removed (`src/content/telangana/model.ts`,
 `evidence.ts`, `scripts/build-telangana.ts`, `npm run tg:all` / `tg:deck`). Nothing regenerates them
