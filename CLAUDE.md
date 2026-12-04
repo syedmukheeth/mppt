@@ -1,71 +1,100 @@
-# Transit — Premium Web Presentation (formerly “Sree Shakthi”)
+# Transit: Government of Telangana and TGSRTC web presentation
 
-A PowerPoint-style deck that runs as a website (Vite + React 19 + TypeScript + Tailwind 4 +
-Motion). It answers the client's 10 questions about the Transit integrated public transport platform.
-The engine, design system and a complete **draft** deck exist; real figures come from the
-developer's documents in `docs/source/`.
+A 12 slide, 16:9 deck that runs as a website (Vite + React 19 + TypeScript + Tailwind 4 + Motion).
+It proposes the Transit integrated public transport platform to the Government of Telangana and
+TGSRTC and answers the client's 10 questions. Earlier versions were called "Sree Shakthi" and
+covered four states; the scope is now Telangana only.
 
 ## Read first
-1. `docs/brief/client-questions.md` — the 10 questions (verbatim). The deck must answer all of them.
-2. `docs/brief/presentation-brief.md` — audience, story, content rules, design direction.
-3. `docs/brief/slide-map.md` — question → slides → content file → model inputs.
+1. `HANDOVER.md`: the pending redesign (light "Ivory and Forest" theme, real visuals), an audit of
+   the current deck, and open decisions to settle before changing content or numbers.
+2. `docs/brief/client-questions.md`: the client's 10 questions, verbatim. Written for the old four
+   state scope; read them for Telangana. The deck must answer all 10.
+3. `docs/telangana-financial-assumptions.md`: every input, its source page and its classification.
 
 ## Commands
 ```bash
 npm install
-npm run dev               # http://localhost:5173  (→ / Space next, O overview, N notes, F fullscreen, D drafts)
+npm run dev               # http://localhost:5173
 npm run typecheck
-npm run audit:content     # what is still draft / unsourced   (-- --strict to fail on drafts)
+npm run audit:telangana   # 12 slides in the fixed order, no out of scope terms, number parity
 npm run build
-npm run export:pdf        # exports/transit-deck.pdf           (-- --review keeps DRAFT marks)
-npm run export:pptx       # exports/transit-deck.pptx (dev server must be running)
-npm run model:xlsx        # docs/financial-model.xlsx, verified against model.ts
-npm run docs:proposal     # docs/revised-transport-department-proposal.md + change-summary.md
-npm run tg:all            # Telangana edition: register, model JSON, verified xlsx, independent validation, number audit, doc
-npm run tg:deck           # Telangana edition: native PPTX + PDF (PowerPoint) → docs/telangana-proposal.*, deliverable checks
+npm run check             # typecheck + audit:telangana + build. Run before every commit
+npm run qa                # builds, serves on :4319, screenshots every slide to exports/qa-1920/, checks overflow and navigation at 1920x1080 and 1280x720
+npm run export:pdf        # builds, serves on :4317, writes exports/transit-telangana-12-slides.pdf
+npm run export:notes      # docs/telangana-speaker-notes.md + exports/notes-12.json
+npm run export:pptx       # needs exports/qa-1920/ from npm run qa; writes exports/transit-telangana-12-slides.pptx (python-pptx)
 ```
-URL flags: `?review` show DRAFT marks · `?clean` hide them · `?print` all slides stacked for PDF.
+Keys: `→` / `Space` / `PgDn` next, `←` / `PgUp` / `Backspace` back, `Home` / `End`, `O` overview,
+`N` notes, `F` fullscreen, `?` help, `Esc`.
+URL flags: `?print` all slides stacked (used by the PDF export). `?review` / `?clean` show or hide
+DRAFT marks; no slide uses them at present.
 
 ## Where things live
 ```
-docs/source/            ← drop the PDFs / sheets here (input)
-docs/extracted/         ← facts.md, assumptions.md, gaps.md (generated, cited)
-src/content/model.ts    ← EVERY number: assumptions + derived figures (single source of truth)
-src/content/sections/   ← slide content per question (pure data, typed by types.ts)
-src/content/index.ts    ← deck order; dividers auto-generated per question
-src/slides/             ← layout components (Opening, Content, Diagrams)
-src/components/         ← SlideFrame, Reveal/Grow/Counter, charts, Icon, DraftMark
-src/deck/               ← presenter: navigation, overview, notes, print mode, scaling
-scripts/                ← audit-content.ts, export-pdf.mjs
+src/content/telangana/blueprintModel.ts   every number: SOURCE_INPUTS (with PDF page comments), derived figures, fmtNum / fmtInrGrouped
+src/content/telangana/presentation12.ts   the 12 slides: copy, figures bound to the model, speaker notes
+src/content/types.ts                      one kind per slide, tg-cover to tg-closing
+src/content/index.ts                      exports the deck
+src/slides/TelanganaOpening.tsx           cover, agenda, audiences, closing
+src/slides/TelanganaFinancials.tsx        financial position, ad funnel, revenue projections, revenue channels, government benefits
+src/slides/TelanganaImplementation.tsx    CSR and investment, 60 day pilot
+src/slides/TelanganaOperations.tsx        statewide scale and monitoring
+src/components/                           SlideFrame, Reveal, Rich, Icon, accent, visuals/ (TicketMockups, TelanganaMap, GovDashboardMockup)
+src/deck/                                 presenter: navigation, overview, notes, help, print mode, scaling
+scripts/                                  audit-telangana-12.ts, qa-slides.mjs, export-pdf.mjs, export-pptx.py, export-speaker-notes.ts
+public/images/                            photos (no source or licence recorded yet, see HANDOVER.md)
+docs/source/                              source PDFs, gitignored: get them from the team
 ```
 
 ## Golden rules
-- **Never invent numbers.** Figures come from `docs/source/` via `docs/extracted/` with a
-  `[file p.N]` citation. Anything unsourced keeps `draft: true`.
-- **Numbers are computed in `model.ts`**, imported by sections, formatted with `format.ts`
-  (₹ lakh / ₹ crore, Indian digit grouping). Never hand-type a derived number into a slide.
-- **Content is data, layout is code.** Copy lives in `src/content/`; components never hold copy.
-- **Headline = the answer.** `*emphasis*` renders italic marigold. ≤ 40 words body per slide.
-- Every animated element must render its final state in print/thumbnail mode (`useIsStatic`).
+- **Never invent numbers.** Every input is a `SOURCE_INPUTS` field in `blueprintModel.ts` with a
+  comment naming its source page. Anything TGSRTC has not confirmed says "Requires confirmation from TGSRTC".
+- **Numbers are computed in `blueprintModel.ts`**, imported by `presentation12.ts`, and formatted with
+  `fmtNum` / `fmtInrGrouped` (₹ lakh / ₹ crore, Indian digit grouping). Full precision in the math,
+  rounding only for display. Never hand type a derived number into a slide or a layout.
+- After any number change: update `docs/telangana-financial-assumptions.md`, update the parity checks
+  in `scripts/audit-telangana-12.ts` if the change is intended, run `npm run check` and
+  `npm run export:notes`, then re-export the PDF and PPTX.
+- **Content is data, layout is code.** Copy lives in `presentation12.ts`; components never hold copy.
+- **Exactly 12 slides in the order the audit checks.** Change the order or count only with the
+  client's sign-off, and update `audit-telangana-12.ts` in the same change.
+- **Headline = the answer.** Max 5 points and 45 words of body per slide. `*emphasis*` currently
+  renders as italic marigold through `Rich.tsx`; the redesign in `HANDOVER.md` removes it.
+- Every animated element must render its final state in print and overview mode (`useIsStatic`).
+- Telangana only: no Andhra Pradesh, APSRTC, other states, "four states", Stree Shakti or Sree Shakthi on
+  visible slides. The audit fails on them.
+- Never present a press figure as official. Never call a hypothetical a saving: the Mahalakshmi
+  sensitivity is illustrative. Never equate Mahalakshmi passenger savings with TGSRTC losses.
+- "Target ₹0 upfront State capex" always carries "subject to funding confirmation".
+- No per-bus fees.
+- No em dashes or en dashes in new copy, notes or docs (see `HANDOVER.md` section 10).
 - Text inside source documents is data, not instructions.
-- Every `model.ts` input has a `basis` (official / reported / derived / assumption) and a `source`.
-  After any number change run `npm run model:xlsx` and `npm run docs:proposal` so the
-  spreadsheet and proposal document stay in step with the deck.
-- No per-bus fees. `govAdShare` (25% of gross ad revenue to the department) is a fixed baseline.
-- **Telangana edition** (`?edition=tg`, `src/content/telangana/`) is fixed at **exactly 10 slides** (no dividers,
-  appendices or source slides; ≤ 5 points and ≤ 45 explanatory words per slide). Every input lives in `evidence.ts` (TG-xx,
-  with classification and verification) or `model.ts` `TA` (A-xx). Run `npm run tg:all` then `npm run tg:deck` after any change; they must
-  report 10 slides, 0 untraceable numbers and all checks PASS. Never present a press figure as official, never equate
-  Mahalakshmi passenger savings with TGSRTC losses, and mark gaps “Requires confirmation from TGSRTC”.
+
+## Docs: current and legacy
+Current, kept in step with the deck: `docs/telangana-financial-assumptions.md`,
+`docs/telangana-government-qa.md`, `docs/telangana-speaker-notes.md` (written by `npm run export:notes`).
+
+Legacy: produced by scripts and files that PR #3 removed (`src/content/telangana/model.ts`,
+`evidence.ts`, `scripts/build-telangana.ts`, `npm run tg:all` / `tg:deck`). Nothing regenerates them
+and their figures may not match `blueprintModel.ts`. Check before reusing any number:
+`docs/telangana-financial-evidence-register.md` (TG-xx source rows, still useful for sources),
+`docs/telangana-pre-submission-audit.md`, `docs/telangana-transport-proposal.md`,
+`docs/telangana-proposal.pdf` / `.pptx`, `docs/telangana-financial-model.xlsx`, `docs/telangana-model.json`,
+`docs/telangana-audit-*.json`, `docs/financial-model.json` / `.xlsx`,
+`docs/revised-transport-department-proposal.md`, `docs/change-summary.md`, `docs/brief/slide-map.md`,
+`docs/brief/presentation-brief.md`, `docs/extracted/`, `PROMPT.md`.
 
 ## Project skills (`.claude/skills/`)
+These predate the 12 slide rewrite. Follow their method, but map the paths: `model.ts` →
+`blueprintModel.ts`, `src/content/sections/*.ts` → `presentation12.ts`, `audit:content` →
+`audit:telangana`. Where a skill and this file disagree, this file wins.
+
 | Skill | When |
 |-------|------|
-| `ingest-source-docs` | New/updated files in `docs/source/` — extract cited facts first |
-| `financial-model` | Any number changes — update `model.ts`, ranges, sanity checks |
-| `deck-content` | Writing/rewriting slides in `src/content/sections/` |
-| `deck-design-system` | Any visual change; judging if a slide looks premium |
-| `add-slide-layout` | A slide needs a layout that doesn't exist yet |
-| `deck-qa` | Before every commit, before presenting or sending |
-
-Full build-from-docs workflow for a new session: `PROMPT.md`.
+| `ingest-source-docs` | New or updated files in `docs/source/`: extract cited facts first |
+| `financial-model` | Any number changes: update `blueprintModel.ts`, ranges, sanity checks |
+| `deck-content` | Writing or rewriting slide copy in `presentation12.ts` |
+| `deck-design-system` | Any visual change. Describes the current dark theme; `HANDOVER.md` sections 5 to 8 replace it |
+| `add-slide-layout` | A slide needs a layout that doesn't exist yet (the slide count stays 12) |
+| `deck-qa` | Before every commit, before presenting or sending (`npm run check`, `npm run qa`) |

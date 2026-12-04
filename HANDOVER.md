@@ -41,7 +41,7 @@ Checked in code on `main` at `9eb48e1`, after PR #4.
 7. **Photos.** Slide 1 captions its own photo "Illustrative Visual". `hyderabad-commuters-bus.jpg` (slide 3) is unchanged from the v3 audit. `conductor-qr-scan.jpg` (new, slide 10, shown at 96 x 58 px) has no source or licence recorded, and its glowing green scan beam reads as generated. There is no `public/images/CREDITS.md`.
 8. **The map is not a map.** `TelanganaMap.tsx` still draws a "geometric border silhouette" with hand placed city dots.
 9. **Colour lives in the model.** `computeScenario()` in `blueprintModel.ts` takes `'sky' | 'marigold' | 'emerald'`. Colour is a layout decision; move it to the slide component.
-10. **Tooling and docs lag.** `scripts/qa-slides.mjs` header still says 18 slides. `scripts/export-pptx.py` hardcodes the dark background (`RGBColor(0x0B, 0x0F, 0x12)`). `CLAUDE.md` still says the Telangana edition is "exactly 10 slides" and describes `model.ts`, `src/content/sections/`, `npm run tg:all` and `npm run tg:deck`, none of which exist. `docs/brief/slide-map.md` describes the old sections layout.
+10. **Tooling and docs lag.** `scripts/qa-slides.mjs` header still says 18 slides. `scripts/export-pptx.py` hardcodes the dark background (`RGBColor(0x0B, 0x0F, 0x12)`). `docs/brief/slide-map.md` describes the old sections layout. `CLAUDE.md` lists which docs are current and which are legacy.
 
 ---
 
@@ -279,7 +279,8 @@ All text colours above pass WCAG AA on `paper` (ratios in the table were compute
 | `scripts/export-pptx.py` | Light background instead of the hardcoded `0B0F12` |
 | `scripts/qa-slides.mjs` | Fix the header comment (says 18 slides) |
 | `package.json` | Font swap (section 6) |
-| `CLAUDE.md`, `docs/brief/slide-map.md`, `docs/brief/presentation-brief.md` | Bring up to date: real file paths and scripts, 12 slides, the new design direction |
+| `CLAUDE.md` | Replace the `Rich.tsx` emphasis note and the `deck-design-system` row once the new design lands |
+| `docs/brief/slide-map.md`, `docs/brief/presentation-brief.md` | Bring up to date: real file paths and scripts, 12 slides, the new design direction |
 | `.claude/skills/deck-design-system/SKILL.md` | Replace with sections 5 to 8 of this file so future work follows the new system |
 
 ---
