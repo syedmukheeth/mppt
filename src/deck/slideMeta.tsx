@@ -7,5 +7,5 @@ export type SlideMeta = {
   total: number
 }
 
-export const SlideMetaContext = createContext<SlideMeta>({ sectionNum: '', sectionTitle: '', page: 1, total: 18 })
+export const SlideMetaContext = createContext<SlideMeta>({ sectionNum: '', sectionTitle: '', page: 1, total: 12 })
 export const useSlideMeta = () => useContext(SlideMetaContext)

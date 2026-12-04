@@ -7,6 +7,7 @@ export const accentText: Record<Accent, string> = {
   teal: 'text-teal',
   sky: 'text-sky',
   rose: 'text-rose',
+  orange: 'text-orange',
 }
 
 export const accentBg: Record<Accent, string> = {
@@ -15,6 +16,7 @@ export const accentBg: Record<Accent, string> = {
   teal: 'bg-teal',
   sky: 'bg-sky',
   rose: 'bg-rose',
+  orange: 'bg-orange',
 }
 
 export const accentTint: Record<Accent, string> = {
@@ -23,6 +25,7 @@ export const accentTint: Record<Accent, string> = {
   teal: 'bg-teal/15 text-teal border border-teal/30',
   sky: 'bg-sky/15 text-sky border border-sky/30',
   rose: 'bg-rose/15 text-rose border border-rose/30',
+  orange: 'bg-orange/15 text-orange border border-orange/30',
 }
 
 export const accentBorder: Record<Accent, string> = {
@@ -31,6 +34,7 @@ export const accentBorder: Record<Accent, string> = {
   teal: 'border-teal/45',
   sky: 'border-sky/45',
   rose: 'border-rose/45',
+  orange: 'border-orange/45',
 }
 
 export const accentHex: Record<Accent | 'faint' | 'mute' | 'paper', string> = {
@@ -39,6 +43,7 @@ export const accentHex: Record<Accent | 'faint' | 'mute' | 'paper', string> = {
   teal: '#42BDB1',
   sky: '#79A9F5',
   rose: '#E58AA7',
+  orange: '#F28C48',
   paper: '#F5F2E9',
   mute: '#D0D5DB',
   faint: '#B6BEC8',

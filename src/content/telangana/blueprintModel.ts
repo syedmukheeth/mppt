@@ -1,187 +1,220 @@
 /**
- * Single source of truth for the 18-slide Government of Telangana & TGSRTC presentation.
+ * Centralized financial calculation system for the 12-slide Government of Telangana & TGSRTC presentation.
  *
- * Every operational baseline, financial formula, sensitivity scenario, revenue share split,
- * illustrative subsidy saving, and investment figure is computed here from explicitly tagged inputs.
+ * All derived financial metrics use full numerical precision internally and round ONLY for display.
+ * No financial calculations are hardcoded independently across slides.
  *
- * Classification discipline:
- *   - reported_baseline : Reported proposal baseline pending official TGSRTC verification
- *   - budget_estimate   : Stated annual scheme allocation in proposal / budget context
- *   - projection        : Commercial projection under stated assumptions (not guaranteed receipts)
- *   - hypothetical      : Illustrative sensitivity / scenario analysis (not measured existing leakage)
- *   - proposed_term     : Proposed commercial / partnership term subject to contract
+ * Primary source: TGSRTC_Digital_Transformation___Non-Fare_Revenue_Blueprint(2).pdf (Pages 1–5)
+ * Revised presentation parameters explicitly specified for ministerial briefing:
+ *   - Yield assumptions: ₹0.25 (Conservative), ₹0.50 (Moderate), ₹1.00 (Aggressive)
+ *   - Pilot timeline: 60 days (~200 buses, 1–2 Hyderabad depots)
+ *   - Funding model: Proposed CSR-supported & externally funded pilot (target ₹0 State capex, subject to confirmation)
  */
 
-export const TG_BASELINE = {
-  dailyPassengerJourneysLakh: 61.14,
+export const SOURCE_INPUTS = {
+  // Network & ridership baseline (Blueprint PDF)
+  dailyPassengerJourneys: 6_114_000,
   buses: 10_221,
   routes: 2_889,
   depots: 97,
   occupancyPct: 87.9,
-  daysPerYear: 365,
-  daysPerMonth: 30,
-  get annualPassengerJourneysCr() {
-    // 61.14 lakh * 365 days = 22,316.10 lakh = 223.161 crore
-    return round2((this.dailyPassengerJourneysLakh * this.daysPerYear) / 100)
-  },
-} as const
 
-export const MAHALAKSHMI = {
-  dailyFreeJourneysMinLakh: 34.4,
-  dailyFreeJourneysMaxLakh: 35.0,
-  dailyFreeJourneysMidLakh: 34.65,
-  annualFreeJourneysCr: 126.5, // ~34.65 lakh * 365 = 126.47 Cr (~126.5 Cr)
-  annualAllocationCr: 3_305, // Estimated annual scheme allocation per Blueprint PDF
-  savingsRates: [0.01, 0.03, 0.05, 0.08] as const,
-} as const
-
-export const FUNNEL_ASSUMPTIONS = {
-  planningAdoptionPct: 0.3,
+  // Adoption & time horizon
+  digitalAdoption: 0.3,
+  monthlyDays: 30,
+  annualDays: 365,
   impressionsPerTicket: 2.5,
-  get dailyDigitalSessionsLakh() {
-    // 61.14 * 0.30 = 18.342 lakh -> 18.34 lakh
-    return round2(TG_BASELINE.dailyPassengerJourneysLakh * this.planningAdoptionPct)
-  },
-  get dailyImpressionsLakh() {
-    // 18.342 * 2.5 = 45.855 lakh -> 45.86 lakh
-    return round2(TG_BASELINE.dailyPassengerJourneysLakh * this.planningAdoptionPct * this.impressionsPerTicket)
-  },
-  get monthlyImpressionsCr() {
-    // 45.855 * 30 / 100 = 13.7565 Cr -> 13.76 Cr
-    return round2((TG_BASELINE.dailyPassengerJourneysLakh * this.planningAdoptionPct * this.impressionsPerTicket * TG_BASELINE.daysPerMonth) / 100)
-  },
-} as const
 
-export type ScenarioKey = 'conservative' | 'moderate' | 'aggressive'
+  // Revised commercial yield assumptions (₹ per digital ticket)
+  conservativeYieldInr: 0.25,
+  moderateYieldInr: 0.5,
+  aggressiveYieldInr: 1.0,
 
-export const YIELD_SCENARIOS: Record<
-  ScenarioKey,
-  {
-    key: ScenarioKey
-    label: string
-    accent: 'sky' | 'marigold' | 'emerald'
-    revenuePerTicketInr: number
-    planningNote: string
-  }
-> = {
-  conservative: {
-    key: 'conservative',
-    label: 'Conservative',
-    accent: 'sky',
-    revenuePerTicketInr: 0.12,
-    planningNote: 'Low initial fill rate and entry-level local CPM yields',
-  },
-  moderate: {
-    key: 'moderate',
-    label: 'Moderate',
-    accent: 'marigold',
-    revenuePerTicketInr: 0.35,
-    planningNote: 'Illustrative planning case — balanced direct + programmatic demand',
-  },
-  aggressive: {
-    key: 'aggressive',
-    label: 'Aggressive',
-    accent: 'emerald',
-    revenuePerTicketInr: 0.85,
-    planningNote: 'High advertiser fill rate, hyperlocal + brand sponsorships',
-  },
-}
+  // TGSRTC FY 2026-27 estimates reported in supplied PDF (Page 2 & Page 4)
+  annualOperatingRevenueCr: 9639.5,
+  annualOperatingExpenditureCr: 8520.6,
+  reportedFy2526SurplusCr: 1059.27, // Separate historical reference only
 
-export const REVENUE_SHARE = {
-  minShare: 0.3,
-  midpointShare: 0.35,
-  maxShare: 0.4,
-} as const
+  // Mahalakshmi scheme & savings assumptions (Page 2 & Page 4)
+  mahalakshmiAnnualAllocationCr: 3305,
+  minSubsidyReduction: 0.05,
+  maxSubsidyReduction: 0.08,
+  subsidySensitivityRates: [0.01, 0.03, 0.05, 0.08] as const,
 
-export const SAVINGS_BENCHMARKS = {
-  paperSavingsMinCr: 5.36,
-  paperSavingsMaxCr: 13.39,
-  paidFareImprovementMinCr: 40,
-  paidFareImprovementMaxCr: 75,
-} as const
+  // Paper savings assumptions
+  minPaperReplacement: 0.3,
+  maxPaperReplacement: 0.5,
+  minPaperUnitCostInr: 0.08,
+  maxPaperUnitCostInr: 0.12,
+  pdfPaperSavingsRangeCr: [10, 25] as const, // Original unverified PDF estimate
 
-export const INVESTMENT = {
-  pilotUpfrontGovtCr: 0,
-  pilotBudgetMinLakh: 35,
-  pilotBudgetMaxLakh: 55,
-  pilotDays: 60,
+  // Paid fare collection improvement (PDF estimate)
+  minPaidFareImprovementCr: 40,
+  maxPaidFareImprovementCr: 75,
+
+  // Proposed TGSRTC commercial revenue share (Page 4)
+  minTgsrtcRevenueShare: 0.3,
+  maxTgsrtcRevenueShare: 0.4,
+
+  // Pilot & statewide budget parameters (Page 5, revised 60-day schedule)
+  pilotDurationDays: 60,
   originalPdfPilotDays: 90,
-  pilotBuses: 200,
-  pilotDepotsText: '1–2 Depots',
-  pilotLocations: ['KPHB', 'Dilsukhnagar'],
-  statewideYear1MinCr: 3.2,
-  statewideYear1MaxCr: 4.8,
+  pilotTargetBuses: 200,
+  pilotDailyJourneys: 150_000,
+  pilotBreakdownLakh: {
+    appWhatsappQr: [15, 22] as const,
+    itimsDashboard: [6, 10] as const,
+    adServerCloudSecurity: [9, 14] as const,
+    onboardingFieldSupport: [5, 9] as const,
+  },
+  statewideYear1BreakdownCr: {
+    cloudWhatsappApi: [1.55, 2.2] as const,
+    regionalAdSales: [0.85, 1.3] as const,
+    promotionDepotSupport: [0.8, 1.3] as const,
+  },
 } as const
 
-function round2(n: number) {
-  return Math.round(n * 100) / 100
+/** Standard round-half-up helper for display formatting (never used in intermediate math). */
+export function roundDisplay(n: number, decimals = 2): number {
+  const factor = 10 ** decimals
+  return Math.round((n + Number.EPSILON) * factor) / factor
 }
 
-/**
- * Planning baseline projections at 30% adoption (18.34 lakh daily digital sessions).
- * Matches the verified Slide 11 & Slide 13 baseline figures:
- *   Conservative: ₹2.20L/day · ₹66.02L/mo · ₹8.03 Cr/yr (TGSRTC 30–40%: ₹2.41–₹3.21 Cr)
- *   Moderate:     ₹6.42L/day · ₹1.93 Cr/mo · ₹23.43 Cr/yr (TGSRTC 30–40%: ₹7.03–₹9.37 Cr; 35%: ₹8.20 Cr)
- *   Aggressive:   ₹15.59L/day · ₹4.68 Cr/mo · ₹56.90 Cr/yr (TGSRTC 30–40%: ₹17.07–₹22.76 Cr)
- */
-export function getPlanningScenarioMetrics(key: ScenarioKey) {
-  const s = YIELD_SCENARIOS[key]
-  const sessionsLakh = FUNNEL_ASSUMPTIONS.dailyDigitalSessionsLakh // 18.34 lakh
-  const dailyLakh = round2(sessionsLakh * s.revenuePerTicketInr)
-  const monthlyLakh = round2(sessionsLakh * s.revenuePerTicketInr * TG_BASELINE.daysPerMonth)
-  const monthlyCr = round2(monthlyLakh / 100)
-  const annualCr = round2((sessionsLakh * s.revenuePerTicketInr * TG_BASELINE.daysPerYear) / 100)
-  const tgsrtcMinCr = round2(annualCr * REVENUE_SHARE.minShare)
-  const tgsrtcMidCr = round2(annualCr * REVENUE_SHARE.midpointShare)
-  const tgsrtcMaxCr = round2(annualCr * REVENUE_SHARE.maxShare)
-  const partnerMidCr = round2(annualCr - tgsrtcMidCr)
-
-  return {
-    ...s,
-    sessionsLakh,
-    dailyLakh,
-    monthlyLakh,
-    monthlyCr,
-    annualCr,
-    tgsrtcMinCr,
-    tgsrtcMidCr,
-    tgsrtcMaxCr,
-    partnerMidCr,
-  }
-}
-
-export const PLANNING_SCENARIOS = {
-  conservative: getPlanningScenarioMetrics('conservative'),
-  moderate: getPlanningScenarioMetrics('moderate'),
-  aggressive: getPlanningScenarioMetrics('aggressive'),
-} as const
-
-/**
- * Sensitivity analysis computed directly from the exact underlying formula:
- * Annual Gross Revenue (₹ Cr) = 61.14 lakh × adoption × revenue_per_ticket × 365 / 100
- */
-export const ADOPTION_LEVELS = [0.1, 0.3, 0.5, 0.75] as const
-
-export function getSensitivityMatrix() {
-  return ADOPTION_LEVELS.map((adoption) => {
-    const exactSessionsLakh = TG_BASELINE.dailyPassengerJourneysLakh * adoption
-    const calcAnnualCr = (rpt: number) => round2((exactSessionsLakh * rpt * TG_BASELINE.daysPerYear) / 100)
-    return {
-      adoption,
-      adoptionLabel: `${Math.round(adoption * 100)}%`,
-      isPlanningBaseline: adoption === FUNNEL_ASSUMPTIONS.planningAdoptionPct,
-      sessionsLakh: round2(exactSessionsLakh),
-      conservativeCr: calcAnnualCr(YIELD_SCENARIOS.conservative.revenuePerTicketInr),
-      moderateCr: calcAnnualCr(YIELD_SCENARIOS.moderate.revenuePerTicketInr),
-      aggressiveCr: calcAnnualCr(YIELD_SCENARIOS.aggressive.revenuePerTicketInr),
-    }
+export function fmtNum(n: number, decimals = 2): string {
+  return roundDisplay(n, decimals).toLocaleString('en-IN', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   })
 }
 
-export function getSubsidySavingsScenarios() {
-  return MAHALAKSHMI.savingsRates.map((rate) => ({
+export function fmtInrGrouped(n: number): string {
+  return Math.round(n).toLocaleString('en-IN')
+}
+
+// ── Derived Operational & Funnel Metrics ───────────────────────────────────────
+export const DERIVED_OPERATIONS = {
+  annualPassengerJourneys: SOURCE_INPUTS.dailyPassengerJourneys * SOURCE_INPUTS.annualDays, // 2,23,16,10,000 (223.16 Cr)
+  get annualPassengerJourneysCr() {
+    return this.annualPassengerJourneys / 1e7
+  },
+  dailyDigitalSessions: SOURCE_INPUTS.dailyPassengerJourneys * SOURCE_INPUTS.digitalAdoption, // 18,34,200 (18.342 lakh)
+  get dailyDigitalSessionsLakh() {
+    return this.dailyDigitalSessions / 1e5
+  },
+  get annualDigitalSessions() {
+    return this.dailyDigitalSessions * SOURCE_INPUTS.annualDays // 66,94,83,000
+  },
+  get dailyImpressions() {
+    return this.dailyDigitalSessions * SOURCE_INPUTS.impressionsPerTicket // 45,85,500 (45.855 lakh)
+  },
+  get dailyImpressionsLakh() {
+    return this.dailyImpressions / 1e5
+  },
+  get monthlyImpressions() {
+    return this.dailyImpressions * SOURCE_INPUTS.monthlyDays // 13,75,65,000 (13.7565 Cr)
+  },
+  get monthlyImpressionsCr() {
+    return this.monthlyImpressions / 1e7
+  },
+} as const
+
+// ── TGSRTC Financial Position & Potential Savings (Slide 04 & Slide 08) ────────
+export const TGSRTC_FINANCE = {
+  annualRevenueCr: SOURCE_INPUTS.annualOperatingRevenueCr, // 9639.50
+  annualExpenditureCr: SOURCE_INPUTS.annualOperatingExpenditureCr, // 8520.60
+  impliedOperatingSurplusCr:
+    SOURCE_INPUTS.annualOperatingRevenueCr - SOURCE_INPUTS.annualOperatingExpenditureCr, // 1118.90
+
+  subsidySensitivity: SOURCE_INPUTS.subsidySensitivityRates.map((rate) => ({
     rate,
     pctLabel: `${Math.round(rate * 100)}%`,
-    savingsCr: round2(MAHALAKSHMI.annualAllocationCr * rate),
-  }))
+    savingsCr: SOURCE_INPUTS.mahalakshmiAnnualAllocationCr * rate,
+  })),
+
+  minSubsidySavingCr: SOURCE_INPUTS.mahalakshmiAnnualAllocationCr * SOURCE_INPUTS.minSubsidyReduction, // 165.25
+  maxSubsidySavingCr: SOURCE_INPUTS.mahalakshmiAnnualAllocationCr * SOURCE_INPUTS.maxSubsidyReduction, // 264.40
+
+  // Calculated direct paper savings = annual journeys × replacement × unit cost
+  minPaperSavingCr:
+    (DERIVED_OPERATIONS.annualPassengerJourneys *
+      SOURCE_INPUTS.minPaperReplacement *
+      SOURCE_INPUTS.minPaperUnitCostInr) /
+    1e7, // 5.355864 -> 5.36 Cr
+  maxPaperSavingCr:
+    (DERIVED_OPERATIONS.annualPassengerJourneys *
+      SOURCE_INPUTS.maxPaperReplacement *
+      SOURCE_INPUTS.maxPaperUnitCostInr) /
+    1e7, // 13.38966 -> 13.39 Cr
+
+  minFareImprovementCr: SOURCE_INPUTS.minPaidFareImprovementCr, // 40
+  maxFareImprovementCr: SOURCE_INPUTS.maxPaidFareImprovementCr, // 75
+
+  // Illustrative combined annual improvement (no overlap; excludes commercial ad revenue)
+  get minCombinedImprovementCr() {
+    return this.minSubsidySavingCr + this.minPaperSavingCr + this.minFareImprovementCr // 210.605864 -> 210.61 Cr
+  },
+  get maxCombinedImprovementCr() {
+    return this.maxSubsidySavingCr + this.maxPaperSavingCr + this.maxFareImprovementCr // 352.78966 -> 352.79 Cr
+  },
+} as const
+
+// ── Revised Commercial Revenue Scenarios (Slide 06, Slide 08, Slide 12) ────────
+export type ScenarioKey = 'conservative' | 'moderate' | 'aggressive'
+
+export function computeScenario(key: ScenarioKey, label: string, yieldInr: number, accent: 'sky' | 'marigold' | 'emerald') {
+  const dailyInr = DERIVED_OPERATIONS.dailyDigitalSessions * yieldInr
+  const monthlyInr = dailyInr * SOURCE_INPUTS.monthlyDays
+  const annualInr = dailyInr * SOURCE_INPUTS.annualDays
+
+  const annualCrExact = annualInr / 1e7
+  const tgsrtcMinCrExact = annualCrExact * SOURCE_INPUTS.minTgsrtcRevenueShare
+  const tgsrtcMaxCrExact = annualCrExact * SOURCE_INPUTS.maxTgsrtcRevenueShare
+
+  return {
+    key,
+    label,
+    accent,
+    yieldInr,
+    yieldLabel: yieldInr >= 1 ? `₹${yieldInr.toFixed(2)}` : `${Math.round(yieldInr * 100)} Paise`,
+    dailyLakhExact: dailyInr / 1e5,
+    monthlyCrExact: monthlyInr / 1e7,
+    annualCrExact,
+    tgsrtcMinCrExact,
+    tgsrtcMaxCrExact,
+  }
 }
+
+export const COMMERCIAL_SCENARIOS = {
+  conservative: computeScenario('conservative', 'Conservative', SOURCE_INPUTS.conservativeYieldInr, 'sky'),
+  moderate: computeScenario('moderate', 'Moderate', SOURCE_INPUTS.moderateYieldInr, 'marigold'),
+  aggressive: computeScenario('aggressive', 'Aggressive', SOURCE_INPUTS.aggressiveYieldInr, 'emerald'),
+} as const
+
+export const SCENARIO_LIST = [
+  COMMERCIAL_SCENARIOS.conservative,
+  COMMERCIAL_SCENARIOS.moderate,
+  COMMERCIAL_SCENARIOS.aggressive,
+] as const
+
+// ── Pilot & Statewide Investment Totals (Slide 09 & Slide 10) ──────────────────
+export const INVESTMENT_TOTALS = {
+  pilotMinLakh:
+    SOURCE_INPUTS.pilotBreakdownLakh.appWhatsappQr[0] +
+    SOURCE_INPUTS.pilotBreakdownLakh.itimsDashboard[0] +
+    SOURCE_INPUTS.pilotBreakdownLakh.adServerCloudSecurity[0] +
+    SOURCE_INPUTS.pilotBreakdownLakh.onboardingFieldSupport[0], // 35
+  pilotMaxLakh:
+    SOURCE_INPUTS.pilotBreakdownLakh.appWhatsappQr[1] +
+    SOURCE_INPUTS.pilotBreakdownLakh.itimsDashboard[1] +
+    SOURCE_INPUTS.pilotBreakdownLakh.adServerCloudSecurity[1] +
+    SOURCE_INPUTS.pilotBreakdownLakh.onboardingFieldSupport[1], // 55
+
+  statewideMinCr:
+    SOURCE_INPUTS.statewideYear1BreakdownCr.cloudWhatsappApi[0] +
+    SOURCE_INPUTS.statewideYear1BreakdownCr.regionalAdSales[0] +
+    SOURCE_INPUTS.statewideYear1BreakdownCr.promotionDepotSupport[0], // 3.20
+  statewideMaxCr:
+    SOURCE_INPUTS.statewideYear1BreakdownCr.cloudWhatsappApi[1] +
+    SOURCE_INPUTS.statewideYear1BreakdownCr.regionalAdSales[1] +
+    SOURCE_INPUTS.statewideYear1BreakdownCr.promotionDepotSupport[1], // 4.80
+} as const
