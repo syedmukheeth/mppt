@@ -1,4 +1,4 @@
-# Client Questions: Source of Truth for the Deck
+# Client Questions — Source of Truth for the Deck
 
 > Verbatim brief from the client. Every one of these 10 questions must be answered in the
 > presentation with **clear answers, realistic financial estimates and a practical

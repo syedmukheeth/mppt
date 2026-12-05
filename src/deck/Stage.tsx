@@ -13,7 +13,7 @@ export function Stage({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('resize', fit)
   }, [])
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#1b2420]">
+    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#050608]">
       <div className="relative shrink-0 overflow-hidden" style={{ width: W * scale, height: H * scale }}>
         <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
           {children}

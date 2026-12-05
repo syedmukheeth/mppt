@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Government of Telangana and TGSRTC 12 slide proposal: Transit digital ticketing, verified Mahalakshmi travel and non-fare revenue",
+  "description": "Government of Telangana & TGSRTC 12-Slide Executive Presentation — Transit Digital Transformation & Non-Fare Revenue Blueprint",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -17,10 +17,9 @@
     "check": "npm run typecheck && npm run audit:telangana && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/source-serif-4": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@fontsource/noto-sans-telugu": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
     "lucide-react": "^1.84.0",
     "motion": "^14.14.0",
     "react": "^19.3.1",

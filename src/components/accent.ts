@@ -2,42 +2,49 @@ import type { Accent } from '../content/types'
 
 /** Literal class strings so Tailwind v4 can see every utility statically. */
 export const accentText: Record<Accent, string> = {
-  forest: 'text-forest',
-  brick: 'text-brick',
-  slate: 'text-slate',
-  ochre: 'text-ochre',
-  sage: 'text-sage',
+  marigold: 'text-marigold',
+  emerald: 'text-emerald',
+  teal: 'text-teal',
+  sky: 'text-sky',
+  rose: 'text-rose',
+  orange: 'text-orange',
 }
 
 export const accentBg: Record<Accent, string> = {
-  forest: 'bg-forest',
-  brick: 'bg-brick',
-  slate: 'bg-slate',
-  ochre: 'bg-ochre',
-  sage: 'bg-sage',
+  marigold: 'bg-marigold',
+  emerald: 'bg-emerald',
+  teal: 'bg-teal',
+  sky: 'bg-sky',
+  rose: 'bg-rose',
+  orange: 'bg-orange',
+}
+
+export const accentTint: Record<Accent, string> = {
+  marigold: 'bg-marigold/15 text-marigold border border-marigold/30',
+  emerald: 'bg-emerald/15 text-emerald border border-emerald/30',
+  teal: 'bg-teal/15 text-teal border border-teal/30',
+  sky: 'bg-sky/15 text-sky border border-sky/30',
+  rose: 'bg-rose/15 text-rose border border-rose/30',
+  orange: 'bg-orange/15 text-orange border border-orange/30',
 }
 
 export const accentBorder: Record<Accent, string> = {
-  forest: 'border-forest',
-  brick: 'border-brick',
-  slate: 'border-slate',
-  ochre: 'border-ochre',
-  sage: 'border-sage',
+  marigold: 'border-marigold/45',
+  emerald: 'border-emerald/45',
+  teal: 'border-teal/45',
+  sky: 'border-sky/45',
+  rose: 'border-rose/45',
+  orange: 'border-orange/45',
 }
 
-export const hex = {
-  paper: '#F6F3EC',
-  paper2: '#ECE7DC',
-  rule: '#D9D2C3',
-  ink: '#15211D',
-  ink2: '#48544F',
-  ink3: '#646D68',
-  forest: '#1E4A3D',
-  forestDeep: '#13291F',
-  brick: '#B3432A',
-  slate: '#5B6E7A',
-  ochre: '#C49536',
-  sage: '#8FA89A',
-  sand: '#D8CFBD',
-  onDarkAccent: '#D9B061',
-} as const
+export const accentHex: Record<Accent | 'faint' | 'mute' | 'paper', string> = {
+  marigold: '#F4B544',
+  emerald: '#49C69B',
+  teal: '#42BDB1',
+  sky: '#79A9F5',
+  rose: '#E58AA7',
+  orange: '#F28C48',
+  paper: '#F5F2E9',
+  mute: '#D0D5DB',
+  faint: '#B6BEC8',
+}

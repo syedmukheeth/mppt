@@ -1,51 +1,58 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: "Ivory and Forest" (see HANDOVER.md sections 5 to 8)
-   Canvas: fixed 1920x1080 stage, scaled to any viewport.
-   Light paper, one forest brand colour, one brick highlight per slide.
-   No gradients, glows, shadows, glass or grain.
+   Design tokens — Government of Telangana & TGSRTC Presentation
+   Canvas: fixed 1920x1080 stage, scaled responsively to any viewport.
+   High-contrast dark editorial palette engineered for conference rooms.
    ------------------------------------------------------------------- */
 @theme {
-  --color-paper: #f6f3ec;
-  --color-paper-2: #ece7dc;
-  --color-rule: #d9d2c3;
-  --color-ink: #15211d;
-  --color-ink-2: #48544f;
-  --color-ink-3: #646d68;
-  --color-forest: #1e4a3d;
-  --color-forest-deep: #13291f;
-  --color-brick: #b3432a;
-  --color-slate: #5b6e7a;
-  --color-ochre: #c49536;
-  --color-sage: #8fa89a;
-  --color-sand: #d8cfbd;
-  --color-on-dark-accent: #d9b061;
+  --color-ink: #0B0F12;
+  --color-ink-2: #14181D;
+  --color-ink-3: #1B2128;
+  --color-line: rgb(245 242 233 / 0.13);
+  --color-line-strong: rgb(245 242 233 / 0.24);
+  --color-paper: #F5F2E9;
+  --color-mute: #D0D5DB;
+  --color-faint: #B6BEC8;
 
-  --font-display: "Source Serif 4 Variable", Georgia, serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-telugu: "Noto Sans Telugu", "IBM Plex Sans", sans-serif;
+  /* Semantic accents specified in design system */
+  --color-marigold: #F4B544;
+  --color-gold: #F4B544;
+  --color-emerald: #49C69B;
+  --color-teal: #42BDB1;
+  --color-sky: #79A9F5;
+  --color-rose: #E58AA7;
+  --color-orange: #F28C48;
 
-  --text-cover: 150px;
-  --text-cover--line-height: 0.95;
-  --text-headline: 60px;
-  --text-headline--line-height: 1.08;
-  --text-hero: 128px;
-  --text-hero--line-height: 1;
-  --text-lead: 28px;
-  --text-lead--line-height: 1.4;
-  --text-body: 24px;
-  --text-body--line-height: 1.45;
-  --text-small: 20px;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --text-cover: 144px;
+  --text-cover--line-height: 0.9;
+  --text-h1: 72px;
+  --text-h1--line-height: 1.04;
+  --text-h2: 64px;
+  --text-h2--line-height: 1.06;
+  --text-h3: 40px;
+  --text-h3--line-height: 1.15;
+  --text-lead: 32px;
+  --text-lead--line-height: 1.38;
+  --text-body: 28px;
+  --text-body--line-height: 1.42;
+  --text-small: 22px;
   --text-small--line-height: 1.4;
-  --text-label: 16px;
-  --text-label--line-height: 1.3;
+  --text-footnote: 19px;
+  --text-footnote--line-height: 1.35;
+  --text-label: 18px;
+  --text-label--line-height: 1.2;
 
+  --radius-card: 24px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+
   html,
   body,
   #root {
@@ -54,16 +61,17 @@
 
   body {
     margin: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: #06080A;
+    color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
     overflow: hidden;
   }
 
   ::selection {
-    background: rgb(30 74 61 / 0.2);
+    background: rgb(244 181 68 / 0.35);
   }
 }
 
@@ -72,27 +80,35 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 45 degree hatch for hypothetical or unconfirmed values (same colour, hatched) */
-  .hatch-forest {
-    background: repeating-linear-gradient(45deg, var(--color-forest) 0 6px, transparent 6px 12px);
-    outline: 2px solid var(--color-forest);
-    outline-offset: -2px;
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
-  .hatch-slate {
-    background: repeating-linear-gradient(45deg, var(--color-slate) 0 6px, transparent 6px 12px);
-    outline: 2px solid var(--color-slate);
-    outline-offset: -2px;
+  .card {
+    background: linear-gradient(180deg, #171C22 0%, #14181D 100%);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
   }
 
-  .hatch-ink {
-    background: repeating-linear-gradient(45deg, var(--color-ink-3) 0 5px, transparent 5px 11px);
-    outline: 1.5px solid var(--color-ink-3);
-    outline-offset: -1.5px;
+  .card-highlight {
+    background: linear-gradient(180deg, #1E242B 0%, #14181D 100%);
+    border: 1.5px solid rgb(244 181 68 / 0.45);
+    border-radius: var(--radius-card);
   }
 
-  .telugu {
-    font-family: var(--font-telugu);
+  .glow-marigold {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(244 181 68 / 0.13), transparent 72%);
+  }
+
+  .glow-teal {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(66 189 177 / 0.10), transparent 72%);
+  }
+
+  .glow-emerald {
+    background: radial-gradient(60% 60% at 50% 50%, rgb(73 198 155 / 0.10), transparent 72%);
   }
 }
 
@@ -103,9 +119,10 @@
 }
 
 @media print {
+
   html,
   body {
-    background: var(--color-paper);
+    background: var(--color-ink);
     overflow: visible;
     height: auto;
     -webkit-print-color-adjust: exact;

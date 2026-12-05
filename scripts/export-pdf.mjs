@@ -2,8 +2,6 @@
  * Export the 12-slide Telangana presentation to a 16:9 PDF (one slide per page).
  *
  *   npm run export:pdf  → exports/transit-telangana-12-slides.pdf
- *
- * Uses installed Chrome or Edge via playwright-core against the built production bundle.
  */
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'

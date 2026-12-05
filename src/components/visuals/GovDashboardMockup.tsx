@@ -1,73 +1,82 @@
+import { Icon } from '../Icon'
+import { accentBorder, accentHex, accentText } from '../accent'
+import type { Accent } from '../../content/types'
+
 /**
- * Light admin screen for slide 4 (HANDOVER.md section 7). Real column names; no invented values:
- * cells are empty placeholders until the pilot produces data.
+ * Executive illustrative Government Monitoring Dashboard UI for Slide 11.
+ * Large projector-friendly numbers, trend bars, and clean audit indicator.
  */
 export function GovDashboardMockup({
-  title,
-  subtitle,
-  columns,
-  rows,
-  emptyNote,
+  metrics,
+  securityNote,
 }: {
-  title: string
-  subtitle: string
-  columns: string[]
-  rows: string[][]
-  emptyNote: string
+  metrics: { label: string; value: string; sub: string; accent: Accent }[]
+  securityNote: string
 }) {
-  const widths = [0.62, 0.38, 0.8, 0.5, 0.7, 0.44, 0.9, 0.56]
+  const trendBars = [22, 31, 44, 52, 68, 76, 89, 100]
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[6px] border border-rule bg-white">
-      <div className="flex items-center justify-between bg-forest-deep px-6 py-3.5 text-paper">
-        <div className="flex items-baseline gap-4">
-          <span className="text-[20px] font-medium">{title}</span>
-          <span className="font-mono text-[13px] text-paper/70">{subtitle}</span>
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-sky/45 bg-gradient-to-b from-[#131922] to-[#0E1319] p-6 shadow-2xl">
+      <div className="flex items-center justify-between border-b border-line pb-4">
+        <div className="flex items-center gap-3.5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky/18 text-sky">
+            <Icon name="barChart" size={24} />
+          </span>
+          <div>
+            <div className="text-[25px] font-bold leading-tight text-paper">TGSRTC Command Dashboard</div>
+            <div className="font-mono text-[14px] tracking-wider text-faint">ILLUSTRATIVE VIEW · PENDING PILOT DATA</div>
+          </div>
         </div>
-        <div className="flex gap-2 font-mono text-[12px] text-paper/70">
-          <span className="rounded-[4px] border border-paper/30 px-2 py-0.5">All depots</span>
-          <span className="rounded-[4px] border border-paper/30 px-2 py-0.5">Today</span>
+        <div className="flex items-center gap-3">
+          {/* Mini trajectory bars */}
+          <div className="flex h-7 items-end gap-1 rounded-lg border border-line bg-ink-2 px-2.5 py-1.5" aria-hidden>
+            {trendBars.map((h, i) => (
+              <span
+                key={i}
+                className="w-1.5 rounded-sm bg-emerald/85"
+                style={{ height: `${Math.round((h / 100) * 16)}px` }}
+              />
+            ))}
+          </div>
+          <span className="flex items-center gap-2 rounded-full border border-emerald/45 bg-emerald/15 px-3.5 py-1 font-mono text-[14px] font-bold text-emerald">
+            <span className="h-2 w-2 rounded-full bg-emerald" />
+            AUDIT LOGS
+          </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-px border-b border-rule bg-rule">
-        {[columns[2], columns[3], columns[4]].map((c) => (
-          <div key={c} className="bg-white px-6 py-4">
-            <div className="font-mono text-[13px] text-ink-3">{c}</div>
-            <div className="mt-3 h-[22px] w-[55%] rounded-[3px] bg-paper-2" />
+      {/* Top 4 KPI tiles */}
+      <div className="mt-4 grid grid-cols-2 gap-4">
+        {metrics.slice(0, 4).map((m) => (
+          <div
+            key={m.label}
+            className={`relative overflow-hidden rounded-xl border bg-ink-2 px-5 py-4 ${accentBorder[m.accent]}`}
+          >
+            <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: accentHex[m.accent] }} />
+            <div className="pl-2">
+              <div className="text-[19px] font-medium text-mute">{m.label}</div>
+              <div className={`mt-1.5 text-[42px] font-extrabold leading-none tracking-tight tnum ${accentText[m.accent]}`}>
+                {m.value}
+              </div>
+            </div>
           </div>
         ))}
       </div>
 
-      <table className="w-full table-fixed border-collapse text-left">
-        <thead>
-          <tr className="border-b border-rule">
-            {columns.map((c, i) => (
-              <th key={c} className={`px-6 py-3 font-mono text-[13px] font-normal text-ink-3 ${i > 1 ? 'text-right' : ''}`}>
-                {c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, ri) => (
-            <tr key={ri} className="border-b border-rule">
-              {columns.map((_, ci) => (
-                <td key={ci} className="px-6 py-[15px] text-[16px] text-ink">
-                  {r[ci] ? (
-                    r[ci]
-                  ) : (
-                    <div
-                      className={`h-[12px] rounded-[3px] bg-paper-2 ${ci > 1 ? 'ml-auto' : ''}`}
-                      style={{ width: `${Math.round(widths[(ri * 3 + ci) % widths.length] * 100)}%` }}
-                    />
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="mt-auto px-6 py-3.5 font-mono text-[13px] text-ink-3">{emptyNote}</div>
+      {/* Bottom 3 operational tiles */}
+      <div className="mt-4 grid grid-cols-3 gap-4">
+        {metrics.slice(4).map((m) => (
+          <div key={m.label} className="rounded-xl border border-line bg-ink-2 px-4 py-3.5">
+            <div className="text-[18px] text-mute">{m.label}</div>
+            <div className={`mt-1.5 text-[29px] font-extrabold leading-none tnum ${accentText[m.accent]}`}>{m.value}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Security & governance bar */}
+      <div className="mt-4 flex items-center gap-3.5 rounded-xl border border-sky/35 bg-sky/12 px-5 py-3.5 text-[20px] font-medium text-paper">
+        <Icon name="lock" size={22} className="shrink-0 text-sky" />
+        <span>{securityNote}</span>
+      </div>
     </div>
   )
 }

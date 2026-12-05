@@ -3,7 +3,7 @@ import { slides } from '../content'
 import { DeckContext, defaultShowDraft } from './context'
 import { SlideRenderer } from './SlideRenderer'
 
-/** ?print: every slide stacked at 1920x1080, one per page, no motion. Used by `npm run export:pdf`. */
+/** ?print — every slide stacked at 1920x1080, one per page, no motion. Used by `npm run export:pdf`. */
 export function PrintDeck() {
   useEffect(() => {
     document.body.style.overflow = 'visible'

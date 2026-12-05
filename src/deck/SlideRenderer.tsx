@@ -40,13 +40,13 @@ function Layout({ s }: { s: DeckSlide }) {
   }
 }
 
-/** Renders one slide on the 1920x1080 canvas with its footer and page meta. */
+/** Renders one slide on the 1920x1080 canvas with its section/page meta. */
 export function SlideRenderer({ slide, page, total }: { slide: DeckSlide; page: number; total: number }) {
   return (
     <SlideMetaContext.Provider
       value={{
-        footer: slide.footer,
-        source: slide.source,
+        sectionNum: slide.sectionNum,
+        sectionTitle: slide.sectionTitle,
         page,
         total,
       }}

@@ -16,7 +16,7 @@ const SHORTCUTS: [string, string][] = [
   ['→ / Space / PgDn', 'Next slide'],
   ['← / Shift+Space / PgUp', 'Previous slide'],
   ['Home / End', 'First / last slide'],
-  ['O', 'Overview grid'],
+  ['O', 'Overview grid (18 slides)'],
   ['N', 'Structured speaker notes'],
   ['F', 'Toggle fullscreen'],
   ['Esc', 'Exit fullscreen / close panel'],
@@ -152,20 +152,20 @@ export function Deck() {
       </div>
 
       {/* Subtle top slide progress indicator */}
-      <div className="fixed inset-x-0 top-0 z-20 h-[3px] bg-ink/10">
-        <div className="h-full bg-forest transition-[width] duration-300 ease-out" style={{ width: `${((index + 1) / total) * 100}%` }} />
+      <div className="fixed inset-x-0 top-0 z-20 h-[3px] bg-white/[0.05]">
+        <div className="h-full bg-marigold transition-[width] duration-300 ease-out" style={{ width: `${((index + 1) / total) * 100}%` }} />
       </div>
 
       {/* Subtle bottom-right presenter controls (reveals on hover/focus without obstructing slide text) */}
       <div className="group fixed bottom-0 right-0 z-20 p-3">
-        <div className="flex items-center gap-1.5 rounded-full border border-rule bg-paper px-2.5 py-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100">
+        <div className="flex items-center gap-1.5 rounded-full border border-line bg-ink-2/95 px-2.5 py-1.5 opacity-0 shadow-lg backdrop-blur transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100">
           {controls.map((b) => (
             <button
               key={b.title}
               title={b.title}
               aria-label={b.title}
               onClick={b.on}
-              className={`flex h-9 items-center justify-center rounded-full px-3 text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink ${b.mono ? 'font-mono text-[13px]' : 'text-[16px]'}`}
+              className={`flex h-9 items-center justify-center rounded-full px-3 text-mute transition-colors hover:bg-white/10 hover:text-paper ${b.mono ? 'font-mono text-[13px]' : 'text-[16px]'}`}
             >
               {b.label}
             </button>
@@ -186,12 +186,12 @@ export function Deck() {
         />
       )}
       {help && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-ink/60" onClick={() => setHelp(false)}>
-          <div className="w-[480px] rounded-[6px] bg-paper p-8 text-[16px] text-ink-2" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-5 font-mono text-[14px] uppercase tracking-[0.06em] text-ink-3">Presentation shortcuts</div>
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={() => setHelp(false)}>
+          <div className="card w-[480px] bg-ink-2 p-8 text-[16px] text-mute" onClick={(e) => e.stopPropagation()}>
+            <div className="eyebrow mb-5 text-marigold">Presentation Shortcuts</div>
             {SHORTCUTS.map(([k, v]) => (
-              <div key={k} className="flex justify-between border-b border-rule py-2.5">
-                <span className="font-mono text-ink">{k}</span>
+              <div key={k} className="flex justify-between border-b border-line py-2.5">
+                <span className="font-mono text-paper">{k}</span>
                 <span>{v}</span>
               </div>
             ))}

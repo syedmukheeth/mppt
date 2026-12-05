@@ -1,182 +1,207 @@
+import { Icon } from '../components/Icon'
 import { Grow, Reveal } from '../components/Reveal'
-import { SlideFrame, cols } from '../components/SlideFrame'
-import { hex } from '../components/accent'
-import type { DeckSlide } from '../content'
+import { SlideFrame } from '../components/SlideFrame'
+import { accentBg, accentBorder, accentHex, accentText } from '../components/accent'
+import type { SlideSpec } from '../content/types'
 
-type S<K extends DeckSlide['kind']> = Extract<DeckSlide, { kind: K }>
+type Of<K extends SlideSpec['kind']> = Extract<SlideSpec, { kind: K }>
 
-/** Chart series order (HANDOVER.md section 5). */
-const series = [hex.forest, hex.slate, hex.ochre, hex.sage]
-
-/** Slide 9 (Q8, Q10): pilot and statewide year 1 as stacked cost bars; unconfirmed running costs hatched; ₹0 State capital. */
-export function TgCsrInvestment({ s }: { s: S<'tg-csr-investment'> }) {
-  const W = cols(8) - 40
+/* ── Slide 09 — CSR Funding & Investment Model ────────────────────────────────── */
+export function TgCsrInvestment({ s }: { s: Of<'tg-csr-investment'> }) {
+  const swWidths = [100, 59, 59] // 2.20 / 1.30 / 1.30 Cr relative bar lengths
   return (
-    <SlideFrame headline={s.headline} headlineCols={11}>
-      <div className="flex h-full gap-8">
-        <div className="flex shrink-0 flex-col" style={{ width: cols(8) }}>
-          {s.bars.map((b, bi) => {
-            const scale = (v: number) => (v / b.max) * W
-            let left = 0
-            return (
-              <Reveal key={b.label} delay={0.06 + bi * 0.1} className={bi === 0 ? '' : 'mt-10'}>
-                <div className="flex items-baseline justify-between" style={{ width: W }}>
-                  <span className="text-[24px] font-medium text-ink">{b.label}</span>
-                  <span className="flex items-baseline gap-2.5">
-                    <span className="text-[40px] font-light leading-none text-ink tnum">{b.total}</span>
-                    <span className="font-mono text-[20px] text-ink-3">{b.unit}</span>
-                  </span>
-                </div>
-                <div className="relative mt-3 h-[48px]" style={{ width: W }}>
-                  {b.parts.map((p, i) => {
-                    const x = left
-                    left += scale(p.max)
-                    return (
-                      <Grow
-                        key={p.label}
-                        delay={0.1 + bi * 0.1 + i * 0.04}
-                        className="absolute inset-y-0 border-r-2 border-paper"
-                        style={{ left: x, width: scale(p.max), background: series[i] }}
-                      />
-                    )
-                  })}
-                  <div className="absolute -top-2 -bottom-2 w-0.5 bg-ink" style={{ left: scale(b.min) }} />
-                </div>
-                <div className="relative mt-2 h-[64px]" style={{ width: W }}>
-                  {(() => {
-                    let lx = 0
-                    return b.parts.map((p) => {
-                      const x = lx
-                      lx += scale(p.max)
-                      return (
-                        <div key={p.label} className="absolute top-0 pr-3" style={{ left: x, width: scale(p.max) }}>
-                          <div className="text-[15px] leading-tight text-ink-2">{p.label}</div>
-                          <div className="mt-0.5 font-mono text-[13px] text-ink-3">{p.range}</div>
-                        </div>
-                      )
-                    })
-                  })()}
-                </div>
-              </Reveal>
-            )
-          })}
-
-          <Reveal delay={0.3} className="mt-10" style={{ width: W }}>
-            <div className="flex items-baseline justify-between">
-              <span className="text-[24px] font-medium text-ink">{s.unconfirmed.label}</span>
-              <span className="font-mono text-[15px] text-ink-3">{s.unconfirmed.status}</span>
+    <SlideFrame
+      eyebrow="09 · CSR Funding & Capital Structure"
+      headline={s.headline}
+      footnote={s.footnote}
+      badge={{ label: 'Proposed CSR + External Funding · Not Committed Yet', tone: 'emerald' }}
+      dense
+      backdrop="a"
+    >
+      <div className="flex h-full flex-col justify-between gap-4">
+        {/* Top Hero ₹0 Banner + Funding Mechanism Flow */}
+        <div className="grid grid-cols-[0.86fr_1.14fr] gap-5">
+          <Reveal className="card-highlight flex items-center gap-6 px-7 py-4">
+            <div className="text-[96px] font-extrabold leading-none tracking-tight text-emerald tnum">
+              {s.heroZero.value}
             </div>
-            <div className="hatch-slate mt-3 flex h-[48px] items-center gap-10 px-5">
-              {s.unconfirmed.items.map((it) => (
-                <span key={it} className="bg-paper px-2 text-[18px] text-ink-2">
-                  {it}
+            <div>
+              <div className="text-[27px] font-bold leading-snug text-paper">{s.heroZero.label}</div>
+              <div className="mt-1 text-[19px] leading-snug text-mute">{s.heroZero.sub}</div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="card flex flex-col justify-between px-6 py-4">
+            <div className="eyebrow text-teal">Proposed CSR Funding Flow</div>
+            <div className="mt-2 flex items-center justify-between gap-2">
+              {s.csrFlow.map((step, idx) => (
+                <span key={step} className="flex items-center gap-2">
+                  <span
+                    className={`rounded-xl border px-3.5 py-2 text-[18px] font-semibold ${
+                      idx === 0
+                        ? 'border-emerald/45 bg-emerald/15 text-emerald'
+                        : idx === s.csrFlow.length - 1
+                          ? 'border-marigold/45 bg-marigold/12 text-marigold'
+                          : 'border-line bg-ink text-paper'
+                    }`}
+                  >
+                    {step}
+                  </span>
+                  {idx < s.csrFlow.length - 1 && <Icon name="arrowRight" size={16} className="shrink-0 text-marigold" />}
+                </span>
+              ))}
+            </div>
+            <div className="mt-2.5 flex items-center gap-2.5">
+              {s.socialOutcomes.map((o) => (
+                <span key={o} className="rounded-lg border border-teal/35 bg-teal/10 px-3 py-1 text-[16px] font-medium text-paper/90">
+                  {o}
                 </span>
               ))}
             </div>
           </Reveal>
-
-          <p className="mt-auto font-mono text-[14px] text-ink-3" style={{ width: W }}>
-            {s.barNote}
-          </p>
         </div>
 
-        <Reveal delay={0.2} className="flex flex-1 flex-col border-l border-rule pl-12">
-          <div className="text-[150px] font-light leading-none text-brick tnum">{s.govCapital.value}</div>
-          <div className="mt-3 text-[26px] text-ink">{s.govCapital.label}</div>
-          <div className="mt-1 text-[20px] text-ink-2">{s.govCapital.condition}</div>
-          <p className="mt-auto border-t border-rule pt-4 text-[20px] leading-snug text-ink-2">{s.csrNote}</p>
+        {/* Middle Row: Phase 1 Pilot Breakdown + Phase 2 Statewide */}
+        <div className="grid min-h-0 flex-1 grid-cols-[1.18fr_0.82fr] gap-5">
+          <Reveal delay={0.14} className="card flex flex-col justify-between border-emerald/45 p-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <div>
+                <div className="eyebrow text-emerald">{s.phase1.title}</div>
+                <div className="mt-1 text-[19px] text-mute">{s.phase1.fundingBullets.join(' · ')}</div>
+              </div>
+              <div className="whitespace-nowrap text-[48px] font-extrabold leading-none text-emerald tnum">
+                {s.phase1.total}
+              </div>
+            </div>
+
+            <div className="my-2 space-y-3.5">
+              {s.phase1.breakdown.map((b, i) => (
+                <div key={b.label}>
+                  <div className="flex items-baseline justify-between gap-4 text-[22px]">
+                    <span className="font-medium text-paper">{b.label}</span>
+                    <span className={`shrink-0 text-[24px] font-extrabold tnum ${accentText[b.accent]}`}>{b.range}</span>
+                  </div>
+                  <div className="mt-1.5 h-4 overflow-hidden rounded-full bg-white/[0.06]">
+                    <Grow
+                      delay={0.2 + i * 0.05}
+                      className={`h-full rounded-full ${accentBg[b.accent]}`}
+                      style={{ width: `${(b.maxLakh / 22) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.2} className="card flex flex-col justify-between border-sky/45 p-6">
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="eyebrow text-sky">{s.phase2.title}</div>
+                <div className="whitespace-nowrap text-[44px] font-extrabold leading-none text-sky tnum">{s.phase2.total}</div>
+              </div>
+              <div className="mt-1 text-[18px] text-mute">Indicative Year-1 operational &amp; rollout capital</div>
+              <div className="mt-4 space-y-3.5 border-t border-line pt-4">
+                {s.phase2.items.map((it, i) => (
+                  <div key={it.label}>
+                    <div className="flex items-baseline justify-between gap-3 text-[21px]">
+                      <span className="font-medium text-paper">{it.label}</span>
+                      <span className="shrink-0 text-[23px] font-extrabold text-sky tnum">{it.range}</span>
+                    </div>
+                    <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-white/[0.06]">
+                      <div className="h-full rounded-full bg-sky/80" style={{ width: `${swWidths[i] ?? 60}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-3 rounded-xl border border-line bg-ink/80 px-4 py-3 text-[18px] leading-snug text-paper/85">
+              {s.phase2.note}
+            </div>
+          </Reveal>
+        </div>
+
+        {/* CSR Legal & Commercial Separation Guardrail */}
+        <Reveal delay={0.28} className="flex items-center gap-3 rounded-xl border border-orange/45 bg-orange/12 px-6 py-3 text-[20px] font-medium text-paper">
+          <Icon name="shield" size={22} className="shrink-0 text-orange" />
+          <span>
+            <strong className="text-orange">CSR Governance:</strong> {s.governanceNote}
+          </span>
         </Reveal>
       </div>
     </SlideFrame>
   )
 }
 
-const phaseColour = [hex.forest, hex.slate, hex.ochre, hex.sage]
-
-/** Slide 10 (Q10, Q9): 60 day Gantt with approval gates, then the data verification matrix. */
-export function TgPilot60({ s }: { s: S<'tg-pilot-60'> }) {
-  const labelW = 470
-  const TW = 1728 - labelW
-  const x = (d: number) => (d / s.days) * (TW - 20)
-  const ticks = Array.from({ length: s.days / 10 + 1 }, (_, i) => i * 10)
+/* ── Slide 10 — 60-Day Pilot Implementation ───────────────────────────────────── */
+export function TgPilot60({ s }: { s: Of<'tg-pilot-60'> }) {
   return (
-    <SlideFrame headline={s.headline} headlineCols={10}>
-      <div className="flex h-full flex-col">
-        <Reveal className="relative">
-          <div className="relative h-[66px]" style={{ marginLeft: labelW }}>
-            {s.gates.map((g) => {
-              const end = g.day === s.days
-              return (
-                <div
-                  key={g.day}
-                  className="absolute bottom-0 flex flex-col"
-                  style={{ left: x(g.day), alignItems: end ? 'flex-end' : 'flex-start', transform: end ? 'translateX(-100%)' : 'translateX(-7px)' }}
-                >
-                  <div className="whitespace-nowrap text-[15px] leading-tight text-ink">{g.label}</div>
-                  <div className="whitespace-nowrap font-mono text-[13px] text-ink-3">{g.body}</div>
-                  <div className="mt-1.5 h-3.5 w-3.5 rotate-45 bg-forest-deep" />
-                </div>
-              )
-            })}
-          </div>
-          <div className="mt-1.5">
-            {s.phases.map((p, i) => (
-              <div key={p.title} className="flex items-center border-t border-rule py-3">
-                <div className="flex shrink-0 items-baseline gap-3 pr-6" style={{ width: labelW }}>
-                  <span className="whitespace-nowrap text-[19px] font-medium text-ink">{p.title}</span>
-                </div>
-                <div className="relative h-[30px]" style={{ width: TW }}>
-                  <Grow
-                    delay={0.1 + i * 0.08}
-                    className="absolute inset-y-0"
-                    style={{ left: x(p.start - 1), width: x(p.end) - x(p.start - 1), background: phaseColour[i] }}
-                  />
-                  <span
-                    className="absolute top-1 whitespace-nowrap text-[15px] text-ink-2"
-                    style={p.end > s.days * 0.6 ? { right: TW - x(p.start - 1) + 12 } : { left: x(p.end) + 12 }}
-                  >
-                    <span className="font-mono text-[13px] text-ink-3">{`Day ${p.start} to ${p.end}`}</span> {p.detail}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="relative h-6 border-t border-ink-3" style={{ marginLeft: labelW, width: TW }}>
-            {ticks.map((t) => (
-              <span key={t} className="absolute top-1 -translate-x-1/2 font-mono text-[13px] text-ink-3" style={{ left: x(t) }}>
-                {t}
-              </span>
-            ))}
-          </div>
-          <p className="mt-2 text-[19px] text-ink">{s.scope}</p>
-        </Reveal>
+    <SlideFrame
+      eyebrow="10 · Accelerated Hyderabad Proof of Concept"
+      headline={s.headline}
+      footnote={s.footnote}
+      badge={{ label: 'Proposed 60-Day Pilot Schedule', tone: 'gold' }}
+      dense
+      backdrop="b"
+    >
+      <div className="flex h-full flex-col justify-between gap-4">
+        {/* Top 5 Pilot Scope Indicators */}
+        <div className="grid grid-cols-5 gap-4">
+          {s.indicators.map((ind, i) => (
+            <Reveal key={ind.label} delay={0.05 + i * 0.04} className={`card relative overflow-hidden px-5 py-4 ${accentBorder[ind.accent]}`}>
+              <span className="absolute inset-x-0 top-0 h-1" style={{ background: accentHex[ind.accent] }} />
+              <div className={`text-[42px] font-extrabold leading-none tnum ${accentText[ind.accent]}`}>{ind.value}</div>
+              <div className="mt-2 text-[21px] font-bold leading-tight text-paper">{ind.label}</div>
+              <div className="mt-0.5 text-[17px] text-mute">{ind.sub}</div>
+            </Reveal>
+          ))}
+        </div>
 
-        <Reveal delay={0.2} className="mt-auto">
-          <div className="font-mono text-[16px] text-ink-3">{s.matrixTitle}</div>
-          <table className="mt-1 w-full table-fixed border-collapse text-left">
-            <thead>
-              <tr className="border-b border-rule font-mono text-[14px] text-ink-3">
-                <th className="w-[300px] py-2 font-normal" />
-                {s.matrix.columns.map((c) => (
-                  <th key={c} className="py-2 pr-6 font-normal">
-                    {c}
-                  </th>
+        {/* Horizontal 4-Stage Timeline */}
+        <div className="grid min-h-0 flex-1 grid-cols-4 gap-5">
+          {s.stages.map((st, i) => (
+            <Reveal key={st.days} delay={0.12 + i * 0.05} className={`card relative flex flex-col overflow-hidden p-6 ${accentBorder[st.accent]}`}>
+              <span className="absolute inset-x-0 top-0 h-1" style={{ background: accentHex[st.accent] }} />
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <span className={`font-mono text-[22px] font-extrabold tnum ${accentText[st.accent]}`}>{st.days}</span>
+                <span className={`flex h-8 w-8 items-center justify-center rounded-full border border-line bg-ink font-mono text-[15px] font-bold ${accentText[st.accent]}`}>
+                  0{i + 1}
+                </span>
+              </div>
+              <h3 className="mt-4 text-[26px] font-bold leading-tight text-paper">{st.title}</h3>
+              <ul className="mt-4 space-y-3">
+                {st.items.map((it) => (
+                  <li key={it} className="flex items-start gap-3 text-[21px] leading-snug text-paper/95">
+                    <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full" style={{ background: accentHex[st.accent] }} />
+                    <span>{it}</span>
+                  </li>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {s.matrix.rows.map((r) => (
-                <tr key={r.item} className="border-b border-rule align-top">
-                  <td className="py-2.5 pr-4 text-[19px] font-medium leading-snug text-ink">{r.item}</td>
-                  {r.cells.map((c, i) => (
-                    <td key={i} className="py-2.5 pr-6 text-[17px] leading-snug text-ink-2">
-                      {c}
-                    </td>
-                  ))}
-                </tr>
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Bottom Success Indicators + Authentic Conductor QR Validation Visual */}
+        <Reveal delay={0.28}>
+          <div className="flex items-center justify-between gap-5 rounded-2xl border border-line-strong bg-ink-2 px-5 py-3">
+            <div className="flex shrink-0 items-center gap-4">
+              <img
+                src="/images/conductor-qr-scan.jpg"
+                alt="TGSRTC bus conductor validating digital QR ticket"
+                className="h-[58px] w-[96px] rounded-xl border border-white/10 object-cover"
+              />
+              <div>
+                <div className="font-mono text-[14px] uppercase tracking-wider text-marigold">Pilot Success Indicators</div>
+                <div className="text-[20px] font-semibold text-paper">{s.locationsNote}</div>
+              </div>
+            </div>
+            <div className="flex flex-wrap justify-end gap-2">
+              {s.successIndicators.map((kpi) => (
+                <span key={kpi} className="rounded-xl border border-emerald/40 bg-emerald/12 px-3.5 py-1.5 text-[18px] font-semibold text-paper">
+                  {kpi}
+                </span>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
         </Reveal>
       </div>
     </SlideFrame>

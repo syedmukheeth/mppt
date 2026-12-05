@@ -1,61 +1,59 @@
 import { Icon } from '../components/Icon'
 import { Reveal } from '../components/Reveal'
-import { SlideFrame, cols } from '../components/SlideFrame'
+import { SlideFrame } from '../components/SlideFrame'
+import { accentBorder, accentHex, accentText } from '../components/accent'
 import { GovDashboardMockup } from '../components/visuals/GovDashboardMockup'
 import { TelanganaMap } from '../components/visuals/TelanganaMap'
-import type { DeckSlide } from '../content'
+import type { SlideSpec } from '../content/types'
 
-type S<K extends DeckSlide['kind']> = Extract<DeckSlide, { kind: K }>
+type Of<K extends SlideSpec['kind']> = Extract<SlideSpec, { kind: K }>
 
-const phaseFill = { forest: 'bg-forest', slate: 'bg-slate', sage: 'bg-sage' } as const
-
-/** Slide 11 (Q5, Q4): real Telangana map with rollout phases (left), the scale flow and the dashboard (right). */
-export function TgScaleMonitoring({ s }: { s: S<'tg-scale-monitoring'> }) {
+/* ── Slide 11 — Statewide Expansion & Government Monitoring ───────────────────── */
+export function TgScaleMonitoring({ s }: { s: Of<'tg-scale-monitoring'> }) {
   return (
-    <SlideFrame headline={s.headline} headlineCols={10}>
-      <div className="flex h-full gap-8">
-        <div className="flex shrink-0 flex-col" style={{ width: cols(6) }}>
-          <Reveal className="relative flex min-h-0 flex-1 items-start justify-center">
-            <TelanganaMap cities={s.cities} height={500} />
-            <div className="absolute bottom-0 left-0 flex gap-10">
-              {s.annotations.map((a) => (
-                <div key={a.label} className="flex items-baseline gap-2">
-                  <span className="text-[40px] font-light leading-none text-ink tnum">{a.value}</span>
-                  <span className="font-mono text-[18px] text-ink-3">{a.label}</span>
-                </div>
+    <SlideFrame
+      eyebrow="11 · Statewide Rollout & Oversight"
+      headline={s.headline}
+      footnote={s.footnote}
+      badge={{ label: 'Pilot-Gated Statewide Expansion', tone: 'sky' }}
+      dense
+      backdrop="b"
+    >
+      <div className="grid h-full grid-cols-[0.95fr_1.05fr] gap-7">
+        {/* Left: Telangana Expansion Map + 4 Large Statewide Stats */}
+        <div className="flex flex-col justify-between gap-3.5">
+          <TelanganaMap cities={s.cities} height={335} caption="Telangana Rollout: Hyderabad → Corridors → Statewide" />
+
+          <Reveal delay={0.14} className="card flex items-center justify-between gap-4 px-5 py-3">
+            <span className="eyebrow shrink-0 text-marigold">Rollout Gate</span>
+            <div className="flex items-center gap-2.5 text-[20px] font-bold text-paper">
+              {s.phases.map((p, idx) => (
+                <span key={p} className="flex items-center gap-2">
+                  <span className={idx === 0 ? 'text-marigold' : 'text-paper'}>{p}</span>
+                  {idx < s.phases.length - 1 && <Icon name="arrowRight" size={16} className="text-marigold" />}
+                </span>
               ))}
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="mt-4 flex gap-8 border-t border-rule pt-3">
-            {s.phases.map((p, i) => (
-              <div key={p.name} className="flex items-center gap-2.5">
-                <span className={`h-4 w-4 shrink-0 ${phaseFill[p.tone]}`} />
-                <span className="text-[17px] text-ink">
-                  <span className="font-mono text-[13px] text-ink-3">{`${i + 1}`}</span> {p.name}
-                </span>
-              </div>
-            ))}
-          </Reveal>
-        </div>
 
-        <div className="flex min-w-0 flex-1 flex-col border-l border-rule pl-12">
-          <ol>
-            {s.flow.map((f, i) => (
-              <Reveal key={f.title} delay={0.08 + i * 0.06} className="flex items-start gap-4 border-b border-rule py-2.5 first:pt-0">
-                <span className="mt-0.5 font-mono text-[14px] text-ink-3 tnum">{String(i + 1).padStart(2, '0')}</span>
-                <Icon name={f.icon} size={24} className="mt-0.5 shrink-0 text-ink-2" />
-                <div className="min-w-0">
-                  <span className="text-[20px] font-medium text-ink">{f.title}</span>
-                  <span className="ml-3 text-[17px] text-ink-2">{f.line}</span>
-                </div>
+          <div className="grid grid-cols-2 gap-3.5">
+            {s.statewideStats.map((st, i) => (
+              <Reveal key={st.label} delay={0.2 + i * 0.04} className={`card relative overflow-hidden px-5 py-3.5 ${accentBorder[st.accent]}`}>
+                <span className="absolute inset-x-0 top-0 h-1" style={{ background: accentHex[st.accent] }} />
+                <div className={`text-[38px] font-extrabold leading-none tnum ${accentText[st.accent]}`}>{st.value}</div>
+                <div className="mt-1.5 text-[19px] font-medium text-paper">{st.label}</div>
               </Reveal>
             ))}
-          </ol>
-          <Reveal delay={0.32} className="mt-5 min-h-0 flex-1">
-            <GovDashboardMockup {...s.dashboard} />
-          </Reveal>
-          <Reveal delay={0.36} className="mt-3">
-            <p className="text-[18px] leading-snug text-ink">{s.note}</p>
+          </div>
+        </div>
+
+        {/* Right: Simplified Illustrative Government Monitoring Dashboard + Approval Gate */}
+        <div className="flex flex-col justify-between gap-4">
+          <Reveal delay={0.18} className="min-h-0 flex-1">
+            <GovDashboardMockup
+              metrics={s.dashboardMetrics.map((m) => ({ ...m, sub: '' }))}
+              securityNote={s.approvalStatement}
+            />
           </Reveal>
         </div>
       </div>
