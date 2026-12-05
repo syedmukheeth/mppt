@@ -2,9 +2,6 @@
 
 A 12-slide, 16:9 executive web presentation built for the **Government of Telangana**, **Transport Department**, and **TGSRTC leadership** (Vite + React 19 + TypeScript + Tailwind CSS v4 + Motion).
 
-> **Next developer:** the redesign of these 12 slides on a light "Ivory and Forest" theme with
-> real visuals is specified in [`HANDOVER.md`](HANDOVER.md). Start there.
-
 ## Slide Structure (12 Slides)
 
 1. **Transit: Integrated Public Transport Platform** — Cover page (Telangana scope, CSR-supported pilot model, 60-day pilot)
